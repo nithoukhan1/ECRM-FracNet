@@ -1,6 +1,6 @@
 # ECRM-FracNet progress
 
-Current milestone: **D03 verified; nearest-method review in progress**. Full study training runs completed: **1**. Next saved run: the augmentation-only engineering precheck for the flat C05 and C06 controls.
+Current milestone: **ENG00 FP32 augmentation fixture verified on Kaggle; matched pilot precision check next**. Full study training runs completed: **1**. The nearest-method review remains open.
 
 | Phase | Deliverable | Status | Evidence or exit condition |
 |---|---|---|---|
@@ -50,7 +50,11 @@ The successful retry is archived in `07_runs/D03/`. ZIP SHA-256 `b9c27139d8d2bdb
 
 ### Augmentation precheck
 
-The initial local FP16 mixed-precision paired run produced nonfinite gradients on the GTX 1660 Ti. Lowering the loss scale and running the detection criterion in FP32 still triggered the gradient check. The explicitly FP32 fixture passed on the same device for both arms, each with eight optimizer steps, 32 clean views, 20 mildly perturbed supervised views and a weight reload. Kaggle FP32 verification is next. Mixed-precision backward on the paired objective requires a separate investigation before any AMP full-budget comparison.
+The initial local FP16 mixed-precision paired run produced nonfinite gradients on the GTX 1660 Ti. Lowering the loss scale and running the detection criterion in FP32 still triggered the gradient check. The explicitly FP32 fixture passed on the same device for both arms.
+
+2026-12-03: Verified the Kaggle FP32 precheck under `07_runs/ENG00/`. ZIP SHA-256 `985f6f2417cd858e9bdc31b98dc71f67b7d26fe1762daeabc938726b2b81d6e6`; executed notebook SHA-256 `21d054845173ac5ba8b321ea13e1eb89619bae8657e53b715abd4e51522c4d43`. Notebook source, output checksum, both archive members, 16 training filenames per epoch, fracture flags, common initial state, per-step view counts, finite positive losses and gradient norms, and reload checks verified. C05 and C06 each took 8 SGD steps on a Tesla T4, with 32 clean views and 20 supervised mild views. No validation AP was evaluated. Saved run URL unrecorded.
+
+Local precision diagnostic replayed the Kaggle fixture on the GTX 1660 Ti. Both FP16-autocast arms reported a nonfinite clean loss before their first optimizer update; the mild loss was finite on that batch. The FP32 C05 regression check still passed all eight updates and the reload check. T4 AMP qualification pending.
 
 ### BL00 selection and clean error analysis
 

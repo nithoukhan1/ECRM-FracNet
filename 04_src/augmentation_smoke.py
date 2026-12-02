@@ -83,12 +83,13 @@ def detection_loss(model, items):
     return model.loss(batch(items))[0].sum()
 
 
-def run_arm(arm, root, cfg, labels, plan, cache):
+def run_arm(arm, root, cfg, labels, plan, cache, *, amp=False):
     torch.manual_seed(0)
     model = DetectionModel(cfg["model"],nc=10,verbose=False).cuda().train()
     model.args = get_cfg(overrides=cfg)
     initial = hashlib.sha256(b"".join(v.cpu().numpy().tobytes() for v in model.state_dict().values())).hexdigest()
     optimizer = torch.optim.SGD(model.parameters(),lr=0.001,momentum=cfg["momentum"])
+    scaler = torch.amp.GradScaler("cuda", init_scale=1.0, enabled=amp)
     steps = []
     for offset in range(0,len(plan),4):
         clean, mild = [], []
@@ -98,15 +99,27 @@ def run_arm(arm, root, cfg, labels, plan, cache):
             if paired is not None and sample["severity"]=="mild":
                 mild.append((paired,lab))
         optimizer.zero_grad(set_to_none=True)
-        loss = detection_loss(model,clean)
-        if mild:
-            loss = loss + 0.5*detection_loss(model,mild)
-        loss = loss/len(clean)
-        loss.backward()
+        with torch.autocast("cuda", enabled=amp):
+            clean_loss = detection_loss(model,clean)
+            mild_loss = detection_loss(model,mild) if mild else clean_loss.new_zeros(())
+            loss = (clean_loss + 0.5*mild_loss)/len(clean)
+        scaler.scale(loss).backward()
+        scaler.unscale_(optimizer)
+        if amp:
+            gradients = [(name,p.grad) for name,p in model.named_parameters() if p.grad is not None]
+            total = torch.stack([g.norm() for _,g in gradients]).norm()
+            if not torch.isfinite(loss) or not torch.isfinite(total) or total <= 0:
+                return {"initial_sha256":initial,"steps":steps,"status":"NUMERIC_FAILURE",
+                        "failed_step":len(steps)+1,"epoch":plan[offset]["epoch"],
+                        "clean_loss":str(float(clean_loss.detach())),"mild_loss":str(float(mild_loss.detach())),
+                        "preclip_gradient_norm":str(float(total)),"scale":scaler.get_scale(),
+                        "nonfinite_gradients":[name for name,g in gradients if not g.isfinite().all()],
+                        "clean_views":len(clean),"mild_views":len(mild)}
         norm = torch.nn.utils.clip_grad_norm_(model.parameters(),10.,error_if_nonfinite=True)
-        if not torch.isfinite(loss) or norm<=0:
+        if not torch.isfinite(loss) or not torch.isfinite(norm) or norm<=0:
             raise RuntimeError("Invalid loss or gradient")
-        optimizer.step()
+        scaler.step(optimizer)
+        scaler.update()
         steps.append({"epoch":plan[offset]["epoch"],"clean_views":len(clean),"mild_views":len(mild),
                       "loss":float(loss.detach()),"gradient_norm":float(norm)})
     state = cache/f"{arm}.pt"

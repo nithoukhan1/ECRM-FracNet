@@ -36,3 +36,5 @@
 !/04_src/augmentation_smoke.py
 !/08_analysis/BL00_D03.json
 !/06_notebooks/ECRM_ENG00_Augmentation.ipynb
+!/04_src/qualify_paired_amp.py
+!/06_notebooks/ECRM_ENG00_AMP.ipynb
