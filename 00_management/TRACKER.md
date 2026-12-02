@@ -44,6 +44,8 @@ D03 local engineering check used the frozen seed-zero checkpoint and the clean, 
 
 ### BL00 selection and clean error analysis
 
+D03 Kaggle attempt `125ed62f` stopped during input discovery after Ultralytics installed. The old runner required the literal filename `BL00_results.zip`. The pasted log is archived locally under `07_runs/D03/kaggle-125ed62f/`; the printed ZIP is a failure report. The revised notebook checks the supplied BL00 dataset mount for the verified checkpoint before setup. Local checks passed for an expanded package, a renamed ZIP, the original saved-run archive and rejection of altered weights. Kaggle retry pending.
+
 The trainer selected epoch 210 at validation fitness 0.50647. The final standalone FP32 best-checkpoint evaluation produced 0.48961. The trainer uses AMP and rectangular validation batches, while the standalone evaluator requests FP32 and rect=False. Use the latter run for the clean reference in D02. No test predictions were used.
 
 D01 used the archived post-NMS predictions, archived category mapping and hash-verified validation labels. All four confidence/IoU settings yielded zero within-family errors. Per-image matches are in `07_runs/D01/BL00-seed0/`. D02 local engineering replay checked all corruption implementations and exercised one mild contrast condition; use the full Kaggle run for the study summary.

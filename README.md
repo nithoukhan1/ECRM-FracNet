@@ -23,7 +23,7 @@ D01 found zero within-family errors among the 102 paired boxes matched at confid
 
 ## Step 5 · Compare fracture-region and context sensitivity
 
-Import [the D03 notebook](06_notebooks/ECRM_D03_Spatial.ipynb). Attach the same two inputs used in D02, the HBFMID dataset and the saved **BL00** output containing `BL00_results.zip`. Select T4, enable Internet and choose **Save Version → Save & Run All**. The notebook compares matched spatial masks across four operators, using one clean reference and twenty degraded conditions. Save `D03_results.zip` and the executed notebook under `07_runs/D03/`.
+Import [the D03 notebook](06_notebooks/ECRM_D03_Spatial.ipynb). Attach `nithoukhan2/hbfmid` and `nithoukhan1/bl00-result-package`. The runner checks the supplied package for the original checkpoint, either expanded or in a ZIP, and also supports the saved BL00 notebook output. It verifies the checkpoint SHA-256 before installing dependencies. Select T4, enable Internet and choose **Save Version → Save & Run All**. The notebook compares matched spatial masks across four operators, using one clean reference and twenty degraded conditions. After D03 PASS, save `D03_results.zip` and the executed notebook under `07_runs/D03/`.
 
 ## Where records live
 
