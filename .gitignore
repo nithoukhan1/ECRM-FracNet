@@ -29,3 +29,6 @@
 !/08_analysis/
 /08_analysis/*
 !/08_analysis/BL00_D01.json
+!/08_analysis/BL00_D02.json
+!/04_src/check_spatial.py
+!/06_notebooks/ECRM_D03_Spatial.ipynb
