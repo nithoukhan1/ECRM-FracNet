@@ -13,6 +13,10 @@ ECRM-FracNet investigates whether separate reliability weights for fracture loca
 
 P01 has passed on Kaggle. Import the [P02 notebook](06_notebooks/ECRM_P02_Baseline_Check.ipynb), attach the same HBFMID input, select a T4 GPU, turn Internet on and choose **Save Version → Save & Run All**. Leave the cells as supplied. Download the executed notebook and `P02_results.zip` to `07_runs/P02/`. The archive records the resolved BL00 configuration, actual GPU and library versions, source hashes and a ten-class synthetic forward check. Compare the printed archive hash with the download and review the receipt before beginning BL00.
 
+## Step 3 · Train BL00 on Kaggle
+
+P02 passed and the downloaded evidence matched the committed protocol. Import the [BL00 notebook](06_notebooks/ECRM_BL00_Train.ipynb), attach `nithoukhan2/hbfmid`, select T4, enable Internet and choose **Save Version → Save & Run All**. The notebook uses seed 0 and the frozen 300-epoch scratch configuration. Training uses GPU 0. Progress appears once per epoch. After `BL00 PASS`, save `BL00_results.zip` and the executed notebook under `07_runs/BL00/`. The archive includes the native checkpoints, recovery files, metrics, validation predictions, runtime, logs and member hashes. If interrupted, preserve the available output for review before restarting. Exact resumption has not been validated.
+
 ## Where records live
 
 | Material | Local location | GitHub |
