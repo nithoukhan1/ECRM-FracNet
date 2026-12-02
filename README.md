@@ -1,6 +1,6 @@
 # ECRM-FracNet
 
-ECRM-FracNet investigates whether separate reliability weights for fracture localization, family and variant recognition improve detection on the original HBFMID split. The current stage is dataset verification. Start with the [progress tracker](00_management/TRACKER.md) and [decision log](00_management/DECISIONS.md).
+ECRM-FracNet investigates whether separate reliability weights for fracture localization, family and variant recognition improve detection on the original HBFMID split. The current stage is spatial robustness evaluation of the verified baseline. Start with the [progress tracker](00_management/TRACKER.md) and [decision log](00_management/DECISIONS.md).
 
 ## Step 1 · Verify the Kaggle input
 
@@ -20,6 +20,10 @@ P02 passed and the downloaded evidence matched the committed protocol. Import th
 ## Step 4 · Evaluate the frozen baseline on degraded validation images
 
 D01 found zero within-family errors among the 102 paired boxes matched at confidence 0.25 and IoU 0.50. Import [the D02 notebook](06_notebooks/ECRM_D02_Robustness.ipynb). Attach both `nithoukhan2/hbfmid` and the saved BL00 notebook output containing `BL00_results.zip`. Select T4, enable Internet and use **Save Version → Save & Run All**. D02 verifies the checkpoint, reproduces clean AP and evaluates the same 128 images under 12 fixed whole-image corruptions. Save the executed notebook and `D02_results.zip` in `07_runs/D02/`. Review localization and family/variant errors together before deciding whether to proceed to spatial tests.
+
+## Step 5 · Compare fracture-region and context sensitivity
+
+Import [the D03 notebook](06_notebooks/ECRM_D03_Spatial.ipynb). Attach the same two inputs used in D02, the HBFMID dataset and the saved **BL00** output containing `BL00_results.zip`. Select T4, enable Internet and choose **Save Version → Save & Run All**. The notebook compares matched spatial masks across four operators, using one clean reference and twenty degraded conditions. Save `D03_results.zip` and the executed notebook under `07_runs/D03/`.
 
 ## Where records live
 
