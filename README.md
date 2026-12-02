@@ -1,6 +1,6 @@
 # ECRM-FracNet
 
-ECRM-FracNet investigates whether separate reliability weights for fracture localization, family and variant recognition improve detection on the original HBFMID split. The current stage is spatial robustness evaluation of the verified baseline. Start with the [progress tracker](00_management/TRACKER.md) and [decision log](00_management/DECISIONS.md).
+ECRM-FracNet investigates whether separate reliability weights for fracture localization, family and variant recognition improve detection on the original HBFMID split. D03 spatial evaluation is complete. The current experiment checks the two supervised augmentation controls. Start with the [progress tracker](00_management/TRACKER.md) and [decision log](00_management/DECISIONS.md).
 
 ## Step 1 · Verify the Kaggle input
 
@@ -24,6 +24,10 @@ D01 found zero within-family errors among the 102 paired boxes matched at confid
 ## Step 5 · Compare fracture-region and context sensitivity
 
 Import [the D03 notebook](06_notebooks/ECRM_D03_Spatial.ipynb). Attach `nithoukhan2/hbfmid` and `nithoukhan1/bl00-result-package`. The runner checks the supplied package for the original checkpoint, either expanded or in a ZIP, and also supports the saved BL00 notebook output. It verifies the checkpoint SHA-256 before installing dependencies. Select T4, enable Internet and choose **Save Version → Save & Run All**. The notebook compares matched spatial masks across four operators, using one clean reference and twenty degraded conditions. After D03 PASS, save `D03_results.zip` and the executed notebook under `07_runs/D03/`.
+
+## Step 6 · Check matched paired-view training
+
+Import the [ENG00 augmentation precheck](06_notebooks/ECRM_ENG00_Augmentation.ipynb). Attach `nithoukhan2/hbfmid`, select T4, enable Internet and choose **Save Version → Save & Run All**. Both flat-detector arms start from the same scratch weights and run two FP32 epochs on a 16-image engineering fixture. The report records view counts, gradients, optimizer steps and reload checks. Save the executed notebook and `ENG00_augmentation_results.zip` under `07_runs/ENG00/`. Mixed-precision qualification and the full training comparison follow review of this fixture.
 
 ## Where records live
 
