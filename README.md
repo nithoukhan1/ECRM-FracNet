@@ -4,7 +4,7 @@ ECRM-FracNet investigates whether separate reliability weights for fracture loca
 
 ## Step 1 · Verify the Kaggle input
 
-1. Import [the P01 notebook](06_notebooks/ECRM_P01_Preflight.ipynb) into a new Kaggle notebook. Attach `nithoukhan2/hbfmid` as input. Read the attached Kaggle dataset version number and enter it in the notebook's settings cell.
+1. Import [the P01 notebook](06_notebooks/ECRM_P01_Preflight.ipynb) into a new Kaggle notebook. Attach `nithoukhan2/hbfmid` as input and leave the settings cell as supplied. The notebook identifies the mounted training and validation files by comparing their fingerprint with the local reference. An unknown Kaggle version stays unrecorded.
 2. Enable internet for the public Git clone. CPU is sufficient. Choose **Save Version** and **Save & Run All**. The notebook checks out its pinned code commit and audits the specified mount. Each execution writes a fresh directory under `/kaggle/working/ECRM_FRACNET/P01/`.
 3. Open the finished saved version. Download its `P01_results.zip` and the executed notebook with outputs. Save both in `07_runs/P01/kaggle-v<N>/` locally, using the **notebook** version for N. Preserve the saved version URL and its dataset input version.
 4. Before marking P01 complete, check the zip CRC, verify every entry against `checksums.json`, match the script and source commit to the pinned revision, and match `identity.json` to the [local reference](02_dataset/p01_reference.json). Read `receipt.json` for PASS and `reference_match: true`; check counts and warnings in the notebook output. Record the version URL, hashes and outcome in the tracker and commit the update. Preserve the logs and record the failure if a check fails. P02 follows the verified saved run.
