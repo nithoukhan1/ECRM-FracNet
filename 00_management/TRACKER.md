@@ -1,0 +1,27 @@
+# ECRM-FracNet progress
+
+Current milestone: **P01 in progress**. The local data audit passed. The next evidence is a Kaggle Save Version receipt that matches the committed dataset fingerprint. Training runs completed: **0**.
+
+| Phase | Deliverable | Status | Evidence or exit condition |
+|---|---|---|---|
+| P00 | Unified research design | Draft ready | Local master file `HBFMID_ECRM_FracNet`; pilot decisions recorded in [decisions](DECISIONS.md) |
+| P01 | Original-split preflight | Local pass; Kaggle pending | [Reference](../02_dataset/p01_reference.json); local archive under `07_runs/P01/`; verify Kaggle output and record version |
+| P02 | Frozen baseline protocol | Pending | Exact environment, training config, seeds, metrics and checkpoint selection |
+| P03 | Fresh flat YOLO11n baseline (BL00) | Pending | Checkpoints, validation predictions, runtime and training receipt |
+| P04 | Error diagnostics and novelty review | Pending | Within-family errors, equal-area perturbations and nearest-method comparison |
+| P05 | Compositional head | Pending | Native parity, tests and matched head controls |
+| P06 | Paired views and flat teacher transfer | Pending | Verified geometry, frozen teacher and exposure-matched controls |
+| P07 | Hierarchical reliability weighting | Pending | Full method versus uniform, shared and non-nested controls |
+| P08 | Model selection | Pending | Frozen validation decision and rationale |
+| P09 | Repeated seeds and efficiency | Pending | Paired runs and student-only profiling |
+| P10 | Frozen publisher test evaluation | Pending | Model list and protocol locked before test inference |
+| P11 | Manuscript and reproducibility archive | Pending | Tables traceable to saved runs; target journal eligibility checked |
+
+## Run log
+
+| Run | Environment | Result | Evidence |
+|---|---|---|---|
+| P01/local-reference-001 | Local | PASS | 1,347 training images / 1,548 boxes, 128 validation images / 157 boxes, 64 test file pairs. Three empty train labels. Full receipt, support and manifest in `07_runs/P01/local-reference-001/`. |
+| P01/Kaggle | Kaggle | Awaiting execution | Record the saved version link, dataset version, source commit, archive SHA-256, local relative archive path and review outcome here after verification. |
+
+For every subsequent run append a row, including failures. Update the phase status only after reviewing its deliverable. Keep unsuccessful attempts under their original run IDs.

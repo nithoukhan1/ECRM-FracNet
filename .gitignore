@@ -1,0 +1,18 @@
+# Public repository is opt-in. Keep original research material and run archives local.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/00_management/
+/00_management/*
+!/00_management/TRACKER.md
+!/00_management/DECISIONS.md
+!/02_dataset/
+/02_dataset/*
+!/02_dataset/p01_reference.json
+!/04_src/
+/04_src/*
+!/04_src/preflight.py
+!/06_notebooks/
+/06_notebooks/*
+!/06_notebooks/ECRM_P01_Preflight.ipynb

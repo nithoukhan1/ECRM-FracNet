@@ -1,0 +1,5 @@
+{
+  "train_valid_manifest_sha256": "373e5a6f7df005aec272228b016d37069a93ffb76028848ca15e8c1e081efcc0",
+  "publisher_yaml_sha256": "a5395b10d4015ff0dc2c8c393e738f83d26530a369af132edf31a24e28e44ce5",
+  "images": {"train": 1347, "valid": 128, "test": 64}
+}

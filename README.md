@@ -1,0 +1,31 @@
+# ECRM-FracNet
+
+ECRM-FracNet investigates whether separate reliability weights for fracture localization, family and variant recognition improve detection on the original HBFMID split. The current stage is dataset verification. Start with the [progress tracker](00_management/TRACKER.md) and [decision log](00_management/DECISIONS.md).
+
+## Step 1 · Verify the Kaggle input
+
+1. Import [the P01 notebook](06_notebooks/ECRM_P01_Preflight.ipynb) into a new Kaggle notebook. Attach `nithoukhan2/hbfmid` as input. Read the attached Kaggle dataset version number and enter it in the notebook's settings cell.
+2. Enable internet for the public Git clone. CPU is sufficient. Choose **Save Version** and **Save & Run All**. The notebook checks out its pinned code commit and audits the specified mount. Each execution writes a fresh directory under `/kaggle/working/ECRM_FRACNET/P01/`.
+3. Open the finished saved version. Download its `P01_results.zip` and the executed notebook with outputs. Save both in `07_runs/P01/kaggle-v<N>/` locally, using the **notebook** version for N. Preserve the saved version URL and its dataset input version.
+4. Before marking P01 complete, check the zip CRC, verify every entry against `checksums.json`, match the script and source commit to the pinned revision, and match `identity.json` to the [local reference](02_dataset/p01_reference.json). Read `receipt.json` for PASS and `reference_match: true`; check counts and warnings in the notebook output. Record the version URL, hashes and outcome in the tracker and commit the update. Preserve the logs and record the failure if a check fails. P02 follows the verified saved run.
+
+## Where records live
+
+| Material | Local location | GitHub |
+|---|---|---|
+| Overall progress and run index | `00_management/TRACKER.md` | Same file |
+| Method or protocol decisions | `00_management/DECISIONS.md` | Same file |
+| Versioned implementation, notebook source, compact dataset fingerprint | `04_src/`, `06_notebooks/`, `02_dataset/` | Reviewed files explicitly included |
+| Original HBFMID input, article, literature inventory and working design | Existing paths at project root | Local archive |
+| Executed notebooks, manifests, predictions, logs, models and result archives | `07_runs/<stage>/<run-id>/` | Selected summaries and hashes in the tracker |
+
+The repository uses an opt-in ignore file. Add a specific rule when a new source, config or summary is intended for publication. Review the staged filenames and diff before pushing. The GitHub copy backs up tracked files only. Retain an additional private copy of irreplaceable run archives before discarding their Kaggle outputs.
+
+## Every later experiment
+
+1. Record the question, comparator, split, metrics and selection rule. Commit the reviewed source, config and notebook locally, then push. Pin the preparing commit in the Kaggle runner.
+2. Start a new saved Kaggle version. Record the exact dataset version, environment, code and config hashes, seed, effective arguments and hardware. Write results under a unique run ID. Save training checkpoints separately when the report archive omits weights.
+3. Download and verify the output and executed notebook. Preserve each attempt. Enter the actual result, source commit, Kaggle version, artifact hashes and local archive path in the tracker. Log any protocol change with its reason before the next run. Commit and push the compact record.
+4. Derive manuscript tables from identified run artifacts. Separate execution success from evidence for a research hypothesis.
+
+Dataset source: [HBFMID v1 on Mendeley Data](https://data.mendeley.com/datasets/xwfs6xbk47/1).
