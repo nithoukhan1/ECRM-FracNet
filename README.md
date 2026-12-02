@@ -9,6 +9,10 @@ ECRM-FracNet investigates whether separate reliability weights for fracture loca
 3. Open the finished saved version. Download its `P01_results.zip` and the executed notebook with outputs. Save both in `07_runs/P01/kaggle-v<N>/` locally, using the **notebook** version for N. Preserve the saved version URL and its dataset input version.
 4. Before marking P01 complete, check the zip CRC, verify every entry against `checksums.json`, match the script and source commit to the pinned revision, and match `identity.json` to the [local reference](02_dataset/p01_reference.json). Read `receipt.json` for PASS and `reference_match: true`; check counts and warnings in the notebook output. Record the version URL, hashes and outcome in the tracker and commit the update. Preserve the logs and record the failure if a check fails. P02 follows the verified saved run.
 
+## Step 2 · Check the baseline GPU environment
+
+P01 has passed on Kaggle. Import the [P02 notebook](06_notebooks/ECRM_P02_Baseline_Check.ipynb), attach the same HBFMID input, select a T4 GPU, turn Internet on and choose **Save Version → Save & Run All**. Leave the cells as supplied. Download the executed notebook and `P02_results.zip` to `07_runs/P02/`. The archive records the resolved BL00 configuration, actual GPU and library versions, source hashes and a ten-class synthetic forward check. Compare the printed archive hash with the download and review the receipt before beginning BL00.
+
 ## Where records live
 
 | Material | Local location | GitHub |
