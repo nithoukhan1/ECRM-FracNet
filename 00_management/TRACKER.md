@@ -22,6 +22,8 @@ Current milestone: **P01 in progress**. The local data audit passed. The next ev
 | Run | Environment | Result | Evidence |
 |---|---|---|---|
 | P01/local-reference-001 | Local | PASS | 1,347 training images / 1,548 boxes, 128 validation images / 157 boxes, 64 test file pairs. Three empty train labels. Full receipt, support and manifest in `07_runs/P01/local-reference-001/`. |
+| P01/local-verified-002 | Local, pinned code | PASS | Reference matched; zip CRC and every member checksum verified. Source `f833e45ab9ac3270f4b6971f24783c482a0c6f8e`. Archive `07_runs/P01/local-verified-002/P01_results.zip`, SHA-256 `9b541475b9b8cc574ce6d55ab238c94b681ae2f3a8444e57dc705a7c94a5ae0c`. |
+| P01/notebook integration | Local simulation | PASS | Tested a fresh clone, pinned checkout, data scan and archive verification with local input and temporary output. Missing version stopped execution; missing input produced a failure receipt. |
 | P01/Kaggle | Kaggle | Awaiting execution | Record the saved version link, dataset version, source commit, archive SHA-256, local relative archive path and review outcome here after verification. |
 
 For every subsequent run append a row, including failures. Update the phase status only after reviewing its deliverable. Keep unsuccessful attempts under their original run IDs.
