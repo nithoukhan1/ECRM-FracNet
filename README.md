@@ -29,6 +29,10 @@ Import [the D03 notebook](06_notebooks/ECRM_D03_Spatial.ipynb). Attach `nithoukh
 
 Import the [ENG00 augmentation precheck](06_notebooks/ECRM_ENG00_Augmentation.ipynb). Attach `nithoukhan2/hbfmid`, select T4, enable Internet and choose **Save Version → Save & Run All**. Both flat-detector arms start from the same scratch weights and run two FP32 epochs on a 16-image engineering fixture. The report records view counts, gradients, optimizer steps and reload checks. Save the executed notebook and `ENG00_augmentation_results.zip` under `07_runs/ENG00/`. Mixed-precision qualification and the full training comparison follow review of this fixture.
 
+## Step 7 · Choose the precision for the augmentation pilot
+
+The Kaggle FP32 precheck passed. Import the [paired AMP diagnostic](06_notebooks/ECRM_ENG00_AMP.ipynb), attach `nithoukhan2/hbfmid`, select T4, enable Internet and choose **Save Version → Save & Run All**. The notebook verifies the original 16-image fixture and initial state. It records either `AMP_PILOT_ELIGIBLE` or `USE_MATCHED_FP32`. Save `ENG00_AMP_results.zip` and the executed notebook in `07_runs/ENG00/AMP/` for review before the matched pilot.
+
 ## Where records live
 
 | Material | Local location | GitHub |
