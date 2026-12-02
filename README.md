@@ -17,6 +17,10 @@ P01 has passed on Kaggle. Import the [P02 notebook](06_notebooks/ECRM_P02_Baseli
 
 P02 passed and the downloaded evidence matched the committed protocol. Import the [BL00 notebook](06_notebooks/ECRM_BL00_Train.ipynb), attach `nithoukhan2/hbfmid`, select T4, enable Internet and choose **Save Version → Save & Run All**. The notebook uses seed 0 and the frozen 300-epoch scratch configuration. Training uses GPU 0. Progress appears once per epoch. After `BL00 PASS`, save `BL00_results.zip` and the executed notebook under `07_runs/BL00/`. The archive includes the native checkpoints, recovery files, metrics, validation predictions, runtime, logs and member hashes. If interrupted, preserve the available output for review before restarting. Exact resumption has not been validated.
 
+## Step 4 · Evaluate the frozen baseline on degraded validation images
+
+D01 found zero within-family errors among the 102 paired boxes matched at confidence 0.25 and IoU 0.50. Import [the D02 notebook](06_notebooks/ECRM_D02_Robustness.ipynb). Attach both `nithoukhan2/hbfmid` and the saved BL00 notebook output containing `BL00_results.zip`. Select T4, enable Internet and use **Save Version → Save & Run All**. D02 verifies the checkpoint, reproduces clean AP and evaluates the same 128 images under 12 fixed whole-image corruptions. Save the executed notebook and `D02_results.zip` in `07_runs/D02/`. Review localization and family/variant errors together before deciding whether to proceed to spatial tests.
+
 ## Where records live
 
 | Material | Local location | GitHub |
