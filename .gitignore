@@ -21,3 +21,5 @@
 !/03_environment/BL00.json
 !/04_src/check_baseline.py
 !/06_notebooks/ECRM_P02_Baseline_Check.ipynb
+!/04_src/train_baseline.py
+!/06_notebooks/ECRM_BL00_Train.ipynb
