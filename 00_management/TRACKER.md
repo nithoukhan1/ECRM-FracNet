@@ -1,14 +1,14 @@
 # ECRM-FracNet progress
 
-Current milestone: **P03, the BL00 seed-0 baseline**. P01 and P02 passed on Kaggle and their downloaded evidence passed local review. Full study training runs completed: **0**.
+Current milestone: **P04, baseline diagnostics**. BL00 and its clean D01 analysis are verified. Full study training runs completed: **1**. Next saved run: D02 whole-image validation stress tests with the frozen baseline checkpoint.
 
 | Phase | Deliverable | Status | Evidence or exit condition |
 |---|---|---|---|
 | P00 | Unified research design | Draft ready | Local master file `HBFMID_ECRM_FracNet`; pilot decisions recorded in [decisions](DECISIONS.md) |
 | P01 | Original-split preflight | Verified | Local and downloaded Kaggle fingerprints match the [reference](../02_dataset/p01_reference.json). |
 | P02 | Frozen baseline protocol | Verified on Kaggle | [BL00 settings](../03_environment/BL00.json); ten-class FP32/AMP inference and CUDA NMS passed. |
-| P03 | Fresh flat YOLO11n baseline (BL00) | Ready for Kaggle | Seed 0, 300 epochs. Review the completed epoch log, checkpoints, validation predictions, runtime and training receipt. |
-| P04 | Error diagnostics and novelty review | Pending | Within-family errors, equal-area perturbations and nearest-method comparison |
+| P03 | Fresh flat YOLO11n baseline (BL00) | Verified | Seed 0, 300 epochs, 6,427 optimizer steps. Epoch 210 selected. Clean final FP32 mAP50 0.90602, mAP50–95 0.48961. |
+| P04 | Error diagnostics and novelty review | D01 complete; D02 ready | [D01 aggregate counts](../08_analysis/BL00_D01.json). G2 clean confusion criterion unmet. D03 spatial controls and N00 full novelty audit pending. |
 | P05 | Compositional head | Pending | Native parity, tests and matched head controls |
 | P06 | Paired views and flat teacher transfer | Pending | Verified geometry, frozen teacher and exposure-matched controls |
 | P07 | Hierarchical reliability weighting | Pending | Full method versus uniform, shared and non-nested controls |
@@ -31,3 +31,11 @@ Current milestone: **P03, the BL00 seed-0 baseline**. P01 and P02 passed on Kagg
 | BL00/local integration | Reduced train/valid fixture, GTX 1660 Ti | Engineering check | First check caught dictionary-valued native losses in the epoch callback. Corrected and reran the train, checkpoint, best-validation and recovery paths for one epoch. Excluded from study results. |
 
 For every subsequent run append a row, including failures. Update the phase status only after reviewing its deliverable. Keep unsuccessful attempts under their original run IDs.
+
+### BL00 and D01 evidence
+
+The executed notebook and archive are in `07_runs/BL00/`. Archive SHA-256 `fc0d154813e9df0a8964f035371038e328159d6c92f3ec34531b5eefc6c6b529`; notebook SHA-256 `05c99daf977416699fcf9ae9da987dc0e05476b8f6bd2072c43d475ed017bdae`; best checkpoint SHA-256 `2c9424fc014dd9224444302e9f7eb2456e7b428e0387485af28277ad7281fd2d`. All 66 checksummed files, notebook source/output, epoch history, configuration, runtime and dataset reference verified. Saved Kaggle version URL unrecorded. A local FP32 replay on all 128 validation images reproduced the reported clean mAP50–95.
+
+The trainer selected epoch 210 at validation fitness 0.50647. The final standalone FP32 best-checkpoint evaluation produced 0.48961. The trainer uses AMP and rectangular validation batches, while the standalone evaluator requests FP32 and rect=False. Use the latter run for the clean reference in D02. No test predictions were used.
+
+D01 used the archived post-NMS predictions, archived category mapping and hash-verified validation labels. All four confidence/IoU settings yielded zero within-family errors. Per-image matches are in `07_runs/D01/BL00-seed0/`. D02 local engineering replay checked all corruption implementations and exercised one mild contrast condition; use the full Kaggle run for the study summary.

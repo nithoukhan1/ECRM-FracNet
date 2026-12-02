@@ -23,3 +23,9 @@
 !/06_notebooks/ECRM_P02_Baseline_Check.ipynb
 !/04_src/train_baseline.py
 !/06_notebooks/ECRM_BL00_Train.ipynb
+!/04_src/diagnose_clean.py
+!/04_src/check_robustness.py
+!/06_notebooks/ECRM_D02_Robustness.ipynb
+!/08_analysis/
+/08_analysis/*
+!/08_analysis/BL00_D01.json

@@ -14,4 +14,6 @@ Select each checkpoint by highest clean validation mAP50–95. The pinned traine
 
 ## Open scientific decisions
 
+D01 found zero wrong variants among 102 correctly localized, correct-family paired boxes at confidence 0.25 and IoU 0.50. Fourteen paired GT boxes were missed. Across all fracture classes 128/150 boxes matched at IoU 0.50 and 55/150 at IoU 0.75. G2 meets its label-support criterion but fails its clean confusion criterion. Defer CMH/HECC training. Keep the existing D02 four-operator, three-severity grid to test whether degradation changes the error pattern. Report missed boxes, conditional errors and denominators together. The clean result favors investigating localization and does not establish a cause for its errors.
+
 Before implementing HECC, resolve the duplicated Jensen–Shannon normalization and test endpoint behavior. Evaluate whether a mean-weight-matched control isolates selective transfer. Before full training, freeze all decisions in the tracker’s P02 and subsequent design milestones as appropriate. These are open items, not measured results.
