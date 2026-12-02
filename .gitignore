@@ -16,3 +16,8 @@
 !/06_notebooks/
 /06_notebooks/*
 !/06_notebooks/ECRM_P01_Preflight.ipynb
+!/03_environment/
+/03_environment/*
+!/03_environment/BL00.json
+!/04_src/check_baseline.py
+!/06_notebooks/ECRM_P02_Baseline_Check.ipynb
