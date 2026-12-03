@@ -1,6 +1,6 @@
 # ECRM-FracNet progress
 
-Current milestone: **P06 augmentation controls. The seed-0 clean-repeat result is verified. The seed-42 clean repeat is next**. Full study training runs completed: **1**. Matched 30-epoch pilot pairs completed on Kaggle: **2** (seeds 0 and 42). The nearest-method review remains open.
+Current milestone: **P06 frozen-teacher engineering. All six augmentation pilots are verified**. Full study training runs completed: **1**. Matched 30-epoch pilot pairs completed on Kaggle: **2** (seeds 0 and 42). The nearest-method review remains open.
 
 | Phase | Deliverable | Status | Evidence or exit condition |
 |---|---|---|---|
@@ -10,7 +10,7 @@ Current milestone: **P06 augmentation controls. The seed-0 clean-repeat result i
 | P03 | Fresh flat YOLO11n baseline (BL00) | Verified | Seed 0, 300 epochs, 6,427 optimizer steps. Epoch 210 selected. Clean final FP32 mAP50 0.90602, mAP50–95 0.48961. |
 | P04 | Error diagnostics and novelty review | D01–D03 complete; N00 partial | [D03 paired results](../08_analysis/BL00_D03.json). Spatial sensitivity supports a matched augmentation pilot. Clean variant-confusion criterion unmet. Full HECC novelty audit pending. |
 | P05 | Compositional head | Pending | Native parity, tests and matched head controls |
-| P06 | Paired views and flat teacher transfer | Augmentation controls piloted | C05/C06 verified at seeds 0 and 42. Clean repeat verified at seed 0. Teacher transfer remains pending. |
+| P06 | Paired views and flat teacher transfer | Augmentation controls piloted | C05/C06 verified at seeds 0 and 42. Clean repeat verified at both seeds. Frozen-teacher alignment passed locally. Kaggle check pending. |
 | P07 | Hierarchical reliability weighting | Pending | Full method versus uniform, shared and non-nested controls |
 | P08 | Model selection | Pending | Frozen validation decision and rationale |
 | P09 | Repeated seeds and efficiency | Pending | Paired runs and student-only profiling |
@@ -19,7 +19,7 @@ Current milestone: **P06 augmentation controls. The seed-0 clean-repeat result i
 
 ## How to read project progress
 
-The first ten numbered Kaggle workflow steps in the README are verified. D01 was a separate local analysis of saved predictions. The 12 research milestones above cover the full study. Three are verified (P01–P03), three are drafted or partly complete (P00, P04, P06), and six are pending (P05, P07–P11). There is one full-budget detector and five 30-epoch pilot detectors. The FP32 and AMP engineering fixtures are separate.
+The first eleven numbered Kaggle workflow steps in the README are verified. D01 was a separate local analysis of saved predictions. The 12 research milestones above cover the full study. Three are verified (P01–P03), three are drafted or partly complete (P00, P04, P06), and six are pending (P05, P07–P11). There is one full-budget detector and six 30-epoch pilot detectors. The FP32 and AMP engineering fixtures are separate.
 
 An epoch visits all 1,347 original training images once. The pilot budget was fixed at 30 epochs to screen augmentation choices at equal cost before longer comparisons. Each pilot uses 40,410 primary image presentations and 10,110 optimizer updates. The checkpoint with highest clean validation mAP50–95 is selected, with the earliest epoch breaking ties. The budget does not establish convergence. The 300-epoch BL00 baseline uses a different optimizer schedule and batch configuration.
 
@@ -70,7 +70,8 @@ Local precision diagnostic replayed the Kaggle fixture on the GTX 1660 Ti. Both 
 | C05/C06 pilot, seed 0 | PASS, locally verified | 30 epochs and 10,110 updates per arm. See the [condition scores and artifact hashes](../08_analysis/PAIRED_PILOT_S0.json). |
 | C05/C06 pilot, seed 42 | PASS, locally verified | [Condition scores and artifact hashes](../08_analysis/PAIRED_PILOT_S42.json). |
 | Clean-repeat pilot, seed 0 | PASS, locally verified | [Condition scores, deltas and artifact hashes](../08_analysis/CLEAN_REPEAT_S0.json). |
-| Clean-repeat pilot, seed 42 | Awaiting saved Kaggle run | Complete the three-arm comparison at the second seed. |
+| Clean-repeat pilot, seed 42 | PASS, locally verified | [Condition scores, comparisons and hashes](../08_analysis/CLEAN_REPEAT_S42.json). |
+| Frozen BL00 teacher alignment, seed 0 | Local check passed, Kaggle pending | Verify dense teacher outputs and clean foreground assignments on paired training views. Zero training epochs. |
 
 The verified files are under `07_runs/ENG00/AMP/`. ZIP SHA-256 `3650d282ad7dd19f3a37af9e32dbe711b948455a84973a3d89277848e78210b4`. Executed notebook SHA-256 `c1455636859e7b7c7b9b6216c8772e5c59d9825d569f1014f6a1905725a90b95`. Notebook cell text, printed ZIP hash, archive CRC and all four member hashes in the manifest matched. Saved version URL unrecorded.
 
@@ -96,6 +97,22 @@ The clean-repeat local FP32 check reproduced the complete seed-0 plan. On a four
 ### Clean-repeat pilot, seed 0
 
 Verified the saved notebook source and printed ZIP hash, archive CRC and 49 member hashes, dataset fingerprint, exact seed-0 plan and initial state, per-epoch secondary views, optimizer steps, checkpoint selection, 13 condition summaries and both signed comparisons. Evidence is archived in `07_runs/CLEAN_REPEAT_S0/`. The control selected epoch 30, after 40,410 primary clean views and 27,190 repeated clean views. Clean validation mAP50–95 was 33.43%. The mean across 12 corruptions was 29.21%. C06 exceeded this control by 1.85 points clean and 1.99 points on corruptions. C05 scored 0.97 and 2.59 points lower, respectively. Kaggle dataset source IDs 22249040 and 23306682. Saved version URL unrecorded.
+
+### Completed augmentation pilot
+
+The seed-42 clean control selected epoch 30. The downloaded notebook and ZIP under `07_runs/CLEAN_REPEAT_S42/` matched the pinned notebook cells, printed archive hash, archive CRC, 49 member hashes, original dataset fingerprint, seed-42 initialization, ordered plan, epoch histories and the 13 condition metrics. There were 40,410 primary views, 27,118 repeated clean views and 10,110 updates. The saved Kaggle version URL is unrecorded.
+
+| Training arm | Seed 0 clean / corrupted | Seed 42 clean / corrupted | Mean clean / corrupted |
+|---|---:|---:|---:|
+| Whole-image augmentation (C05) | 32.46 / 26.61 | 31.73 / 28.01 | 32.10 / 27.31 |
+| Region-selective augmentation (C06) | 35.28 / 31.19 | 35.22 / 30.86 | 35.25 / 31.02 |
+| Repeated clean view | 33.43 / 29.21 | 32.93 / 25.46 | 33.18 / 27.33 |
+
+Entries are validation mAP50–95 in percent. Corrupted scores are the mean across 12 fixed conditions on the same 128 images. The two-seed mean C06 gains over clean repeat were 2.07 percentage points clean and 3.69 points corrupted. C05's corrupted difference from clean repeat changed sign across seeds. Both clean controls selected the final pilot epoch. The pilot supports carrying C06 forward as the supervised comparator for teacher experiments.
+
+### Frozen-teacher engineering check
+
+The local GTX 1660 Ti FP32 run used the hash-verified seed-0 BL00 checkpoint and the first 16-image training pass from the existing ENG00 fixture. The native clean assignment covered 14 of 14 fracture boxes with 140 foreground fracture anchors. Both views had the same 8,400 grid locations. Healthy-only and empty examples used an identity second view. Registered weights and buffers matched before and after inference, with gradients disabled. The T4 notebook replays this check. A student update and teacher-transfer loss are subsequent work.
 
 ### BL00 selection and clean error analysis
 

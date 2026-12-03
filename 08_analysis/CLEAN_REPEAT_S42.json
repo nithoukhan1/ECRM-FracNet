@@ -1,0 +1,63 @@
+{
+  "stage": "CLEAN_REPEAT_S42",
+  "status": "PASS",
+  "seed": 42,
+  "source_commit": "18cb2522b717a42c74bcebaa9ed54e87e3787a6d",
+  "precision": "FP16 autocast, FP32 weights, fixed loss scale 1",
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "epochs_per_arm": 30,
+  "validation_images": 128,
+  "reference_archive_sha256": "f24370951e6e9eeb6b3abd57bb0e4adb64ebc7af5b7b30a832f393ac3a59b4dd",
+  "arm_minus_clean_repeat": {
+    "C05": {
+      "best_clean_map50_95": -0.011932917649701613,
+      "mean_corrupted_map50_95": 0.02549536136301178
+    },
+    "C06": {
+      "best_clean_map50_95": 0.022963493148773717,
+      "mean_corrupted_map50_95": 0.05395513189242074
+    }
+  },
+  "archive_sha256": "e352706a4366e9a4fcbd43598ea97617632832ea52e61be7738dcbedfc45350b",
+  "notebook_sha256": "9b440c0d053afa85f84319dd1337b005be30065f78d10cd214ece8c7d1713782",
+  "verified_member_hashes": 49,
+  "plan_sha256": "8ad4bff8cda4cdce4fabbc0878dc765b2308669f3a92e996e004ccda24d4cd5b",
+  "best_checkpoint_sha256": "3ac605df50572872edad3de06cf67f714ce024528c7dfed0ecfb06c9642b8ad0",
+  "last_checkpoint_sha256": "3ac605df50572872edad3de06cf67f714ce024528c7dfed0ecfb06c9642b8ad0",
+  "initial_sha256": "aa826a8f5e3345e148f4ec18f14ec5f998e04d1e139d0a1effeaa5fa6de3cb16",
+  "best_epoch": 30,
+  "optimizer_steps": 10110,
+  "primary_views": 40410,
+  "repeated_clean_views": 27118,
+  "scores": {
+    "clean": 0.32926162428217187,
+    "blur_0.8": 0.3202648070727032,
+    "blur_1.6": 0.306191884195125,
+    "blur_3.2": 0.19209163907593907,
+    "noise_0.01": 0.32308526792782033,
+    "noise_0.03": 0.3095817346081598,
+    "noise_0.06": 0.17510507560673572,
+    "contrast_0.85": 0.29077918736108876,
+    "contrast_0.65": 0.18854828729626913,
+    "contrast_0.4": 0.05507539249082098,
+    "resample_0.75": 0.32094224255369347,
+    "resample_0.5": 0.3149854013245896,
+    "resample_0.25": 0.2585642679903374
+  },
+  "mean_corrupted_map50_95": 0.2546012656252735,
+  "clean_per_class_ap50_95": {
+    "0": 0.22786156580558337,
+    "1": 0.09902549107812264,
+    "2": 0.7311428571428572,
+    "3": 0.49749999999999994,
+    "4": 0.3254005629272566,
+    "5": 0.2569426961926961,
+    "6": 0.23450000000000001,
+    "7": 0.37716666666666665,
+    "8": 0.2696448345769681,
+    "9": 0.27343156843156846
+  },
+  "clean_fracture_macro_ap50_95": 0.284608153964318,
+  "mean_corrupted_fracture_macro_ap50_95": 0.2157169575971053
+}

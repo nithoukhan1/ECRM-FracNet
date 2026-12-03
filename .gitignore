@@ -47,3 +47,6 @@
 !/06_notebooks/ECRM_Clean_Repeat_S0.ipynb
 !/08_analysis/CLEAN_REPEAT_S0.json
 !/06_notebooks/ECRM_Clean_Repeat_S42.ipynb
+!/08_analysis/CLEAN_REPEAT_S42.json
+!/04_src/check_teacher_alignment.py
+!/06_notebooks/ECRM_Teacher_Align_S0.ipynb
