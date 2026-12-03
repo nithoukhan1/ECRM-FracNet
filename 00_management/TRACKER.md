@@ -1,6 +1,6 @@
 # ECRM-FracNet progress
 
-Current milestone: **ENG00 FP32 augmentation fixture verified on Kaggle; matched pilot precision check next**. Full study training runs completed: **1**. The nearest-method review remains open.
+Current milestone: **T4 AMP qualification verified. The 30-epoch C05/C06 pilot is next**. Full study training runs completed: **1**. Matched pilot arms completed on Kaggle: **0 of 2**. The nearest-method review remains open.
 
 | Phase | Deliverable | Status | Evidence or exit condition |
 |---|---|---|---|
@@ -55,6 +55,17 @@ The initial local FP16 mixed-precision paired run produced nonfinite gradients o
 2026-12-03: Verified the Kaggle FP32 precheck under `07_runs/ENG00/`. ZIP SHA-256 `985f6f2417cd858e9bdc31b98dc71f67b7d26fe1762daeabc938726b2b81d6e6`; executed notebook SHA-256 `21d054845173ac5ba8b321ea13e1eb89619bae8657e53b715abd4e51522c4d43`. Notebook source, output checksum, both archive members, 16 training filenames per epoch, fracture flags, common initial state, per-step view counts, finite positive losses and gradient norms, and reload checks verified. C05 and C06 each took 8 SGD steps on a Tesla T4, with 32 clean views and 20 supervised mild views. No validation AP was evaluated. Saved run URL unrecorded.
 
 Local precision diagnostic replayed the Kaggle fixture on the GTX 1660 Ti. Both FP16-autocast arms reported a nonfinite clean loss before their first optimizer update; the mild loss was finite on that batch. The FP32 C05 regression check still passed all eight updates and the reload check. T4 AMP qualification pending.
+
+### T4 qualification and matched pilot
+
+| Run | Outcome | Evidence |
+|---|---|---|
+| ENG00-AMP, Kaggle | AMP_PILOT_ELIGIBLE | Source `7532f39f2491b88bcb5df82cbcd23c62f2a18664`. Both arms passed 8 updates with 32 clean and 20 supervised mild views each. The initial weights, ordered plan and per-step budgets matched the FP32 fixture. Finite losses and gradients and checkpoint reload verified. |
+| C05/C06 pilot, seed 0 | Awaiting saved Kaggle run | 30 epochs per arm. Select on clean validation mAP50–95, then evaluate 12 frozen D02 corruptions. |
+
+The verified files are under `07_runs/ENG00/AMP/`. ZIP SHA-256 `3650d282ad7dd19f3a37af9e32dbe711b948455a84973a3d89277848e78210b4`. Executed notebook SHA-256 `c1455636859e7b7c7b9b6216c8772e5c59d9825d569f1014f6a1905725a90b95`. Notebook cell text, printed ZIP hash, archive CRC and all four member hashes in the manifest matched. Saved version URL unrecorded.
+
+The local integration check used the pinned Ultralytics 8.4.215 wheel and the GTX 1660 Ti in FP32. Both arms trained on a four-image fixture, saved and reloaded checkpoints, and completed clean selection. The selected C06 checkpoint also completed all 12 D02 corruptions on four validation images. Full-dataset AMP pilot results await Kaggle.
 
 ### BL00 selection and clean error analysis
 

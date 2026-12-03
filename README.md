@@ -1,6 +1,6 @@
 # ECRM-FracNet
 
-ECRM-FracNet investigates whether separate reliability weights for fracture localization, family and variant recognition improve detection on the original HBFMID split. D03 spatial evaluation is complete. The current experiment checks the two supervised augmentation controls. Start with the [progress tracker](00_management/TRACKER.md) and [decision log](00_management/DECISIONS.md).
+ECRM-FracNet investigates whether separate reliability weights for fracture localization, family and variant recognition improve detection on the original HBFMID split. D03 spatial evaluation is complete. The T4 precision qualification passed. The current experiment compares whole-image and region-selective supervised augmentation in a matched 30-epoch pilot (Step 8). Start with the [progress tracker](00_management/TRACKER.md) and [decision log](00_management/DECISIONS.md).
 
 ## Step 1 · Verify the Kaggle input
 
@@ -32,6 +32,12 @@ Import the [ENG00 augmentation precheck](06_notebooks/ECRM_ENG00_Augmentation.ip
 ## Step 7 · Choose the precision for the augmentation pilot
 
 The Kaggle FP32 precheck passed. Import the [paired AMP diagnostic](06_notebooks/ECRM_ENG00_AMP.ipynb), attach `nithoukhan2/hbfmid`, select T4, enable Internet and choose **Save Version → Save & Run All**. The notebook verifies the original 16-image fixture and initial state. It records either `AMP_PILOT_ELIGIBLE` or `USE_MATCHED_FP32`. Save `ENG00_AMP_results.zip` and the executed notebook in `07_runs/ENG00/AMP/` for review before the matched pilot.
+
+## Step 8 · Run the matched augmentation pilot
+
+1. Import the [C05/C06 pilot notebook](06_notebooks/ECRM_Paired_Pilot.ipynb) into a fresh Kaggle notebook. Attach `nithoukhan2/hbfmid`, select a T4 GPU and enable Internet. Leave the cells as supplied.
+2. Choose **Save Version → Save & Run All**. The notebook trains C05 and C06 for 30 epochs each from the same scratch initialization, selects on clean validation and evaluates each selected checkpoint under the 12 D02 corruptions.
+3. After **PAIRED_PILOT PASS**, save the executed notebook and `PAIRED_PILOT_results.zip` under `07_runs/PAIRED_PILOT/`. Record the saved version URL. If a run fails, retain the available output and failure receipt in its own attempt folder.
 
 ## Where records live
 

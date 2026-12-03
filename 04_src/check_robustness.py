@@ -71,6 +71,47 @@ def evaluate(checkpoint, data_yaml, result, cfg, truth, names):
     return summary
 
 
+def evaluate_conditions(checkpoint, root, work, out, cfg, data, baseline=None):
+    data["train"] = str(root/"train/images")
+    truth, names = {}, {}
+    files = sorted((root/"valid/images").glob("*"))
+    for image in files:
+        names[image.stem] = image.name
+        truth[image.name] = []
+        for line in (root/"valid/labels"/(image.stem+".txt")).read_text().splitlines():
+            cls,x,y,w,h = map(float, line.split())
+            if int(cls) != 2:
+                truth[image.name].append((int(cls), ((x-w/2)*640,(y-h/2)*640,(x+w/2)*640,(y+h/2)*640)))
+    conditions = [("clean", 0)] + [(op, s) for op, levels in SERIES.items() for s in levels]
+    scores = {}
+    for op, level in conditions:
+        key = f"{op}_{level}" if op != "clean" else "clean"
+        with tempfile.TemporaryDirectory(dir=work) as stage:
+            folder = Path(stage)
+            (folder/"images").mkdir()
+            shutil.copytree(root/"valid/labels", folder/"labels")
+            for image in files:
+                if op == "clean":
+                    shutil.copyfile(image, folder/"images"/image.name)
+                else:
+                    pixels = cv2.imread(str(image))
+                    if pixels is None or pixels.shape != (640,640,3):
+                        raise ValueError(f"Unexpected source geometry for {image.name}")
+                    dst = folder/"images"/(image.stem+".png")
+                    if not cv2.imwrite(str(dst), transform(pixels, op, level, image.stem)):
+                        raise OSError(dst)
+            data.update(path=str(folder), val="images")
+            data_yaml = folder/"dataset.yaml"
+            data_yaml.write_text(yaml.safe_dump(data))
+            report = evaluate(checkpoint, data_yaml, out/key, cfg, truth, names)
+        scores[key] = report["metrics"]["metrics/mAP50-95(B)"]
+        print(f"Validation {key} mAP50-95 {scores[key]:.6f}", flush=True)
+        if baseline is not None and op == "clean" and any(abs(report["metrics"][metric] - baseline[metric]) > 0.001
+                                 for metric in ("metrics/mAP50(B)", "metrics/mAP50-95(B)")):
+            raise RuntimeError("Clean replay differs by more than 0.1 percentage point; inspect before stress testing")
+    return scores
+
+
 def run(archive, out):
     import subprocess
     torch.set_num_threads(2)
@@ -87,47 +128,11 @@ def run(archive, out):
         if json.loads((audit/"receipt.json").read_bytes()).get("reference_match") is not True:
             raise ValueError("P01 dataset fingerprint differs")
         data = yaml.safe_load((audit/"dataset_train_valid.yaml").read_text())
-        data["train"] = str(ROOT/"train/images")
-        truth, names = {}, {}
-        files = sorted((ROOT/"valid/images").glob("*"))
-        for image in files:
-            names[image.stem] = image.name
-            truth[image.name] = []
-            for line in (ROOT/"valid/labels"/(image.stem+".txt")).read_text().splitlines():
-                cls,x,y,w,h = map(float, line.split())
-                if int(cls) != 2:
-                    truth[image.name].append((int(cls), ((x-w/2)*640,(y-h/2)*640,(x+w/2)*640,(y+h/2)*640)))
-        conditions = [("clean", 0)] + [(op, s) for op, levels in SERIES.items() for s in levels]
-        scores = {}
         baseline = json.loads(z.read("best_validation/metrics.json"))
-        for op, level in conditions:
-            key = f"{op}_{level}" if op != "clean" else "clean"
-            with tempfile.TemporaryDirectory(dir=work) as stage:
-                folder = Path(stage)
-                (folder/"images").mkdir()
-                shutil.copytree(ROOT/"valid/labels", folder/"labels")
-                for image in files:
-                    if op == "clean":
-                        shutil.copyfile(image, folder/"images"/image.name)
-                    else:
-                        pixels = cv2.imread(str(image))
-                        if pixels is None or pixels.shape != (640,640,3):
-                            raise ValueError(f"Unexpected source geometry for {image.name}")
-                        dst = folder/"images"/(image.stem+".png")
-                        if not cv2.imwrite(str(dst), transform(pixels, op, level, image.stem)):
-                            raise OSError(dst)
-                data.update(path=str(folder), val="images")
-                data_yaml = folder/"dataset.yaml"
-                data_yaml.write_text(yaml.safe_dump(data))
-                report = evaluate(checkpoint, data_yaml, out/key, cfg, truth, names)
-            scores[key] = report["metrics"]["metrics/mAP50-95(B)"]
-            print(f"D02 {key} mAP50-95 {scores[key]:.6f}", flush=True)
-            if op == "clean" and any(abs(report["metrics"][metric] - baseline[metric]) > 0.001
-                                     for metric in ("metrics/mAP50(B)", "metrics/mAP50-95(B)")):
-                raise RuntimeError("Clean replay differs by more than 0.1 percentage point; inspect before stress testing")
+        scores = evaluate_conditions(checkpoint, ROOT, work, out, cfg, data, baseline)
         save_json(out/"receipt.json", {"stage":"D02", "status":"PASS", "checkpoint_sha256":BEST_SHA,
                   "source_commit":subprocess.check_output(["git","rev-parse","HEAD"],cwd=REPO,text=True).strip(),
-                  "images_per_condition":len(truth), "scores":scores, "trained_epochs":0,
+                  "images_per_condition":len(list((ROOT/"valid/images").glob("*"))), "scores":scores, "trained_epochs":0,
                   "mean_corrupted_map50_95":float(np.mean([s for k,s in scores.items() if k != "clean"]))})
 
 

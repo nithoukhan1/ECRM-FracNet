@@ -1,0 +1,17 @@
+{
+  "seed": 0,
+  "epochs": 30,
+  "batch": 4,
+  "lr": 0.001,
+  "momentum": 0.937,
+  "gradient_clip": 10.0,
+  "mild_weight": 0.5,
+  "mild_probability": 0.7,
+  "region_probabilities": [
+    0.4,
+    0.4,
+    0.2
+  ],
+  "flip_probability": 0.5,
+  "loss_scale": 1.0
+}
