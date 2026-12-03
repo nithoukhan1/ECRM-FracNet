@@ -70,7 +70,7 @@ def clean_score(checkpoint, data_yaml, count, dest, cfg):
     return score
 
 
-def fit_arm(arm, root, out, policy, cfg, labels, epochs, data_yaml, names, val_count, *, amp=True):
+def fit_arm(arm, root, out, policy, cfg, labels, epochs, data_yaml, names, val_count, *, amp=True, expected_initial=None):
     out.mkdir()
     init_seeds(policy["seed"], deterministic=True)
     model = DetectionModel(cfg["model"], nc=len(names), verbose=False).cuda().train()
@@ -79,6 +79,8 @@ def fit_arm(arm, root, out, policy, cfg, labels, epochs, data_yaml, names, val_c
         "warmup_epochs": 0, "amp": amp, "translate": 0.0, "scale": 0.0,
         "fliplr": policy["flip_probability"], "seed": policy["seed"], "nbs": policy["batch"]})
     initial = hashlib.sha256(b"".join(t.cpu().numpy().tobytes() for t in model.state_dict().values())).hexdigest()
+    if expected_initial is not None and initial != expected_initial:
+        raise RuntimeError("Initialization differs from the archived seed-0 pair")
     optimizer = torch.optim.SGD(model.parameters(), lr=policy["lr"], momentum=policy["momentum"])
     scaler = torch.amp.GradScaler("cuda", init_scale=policy["loss_scale"], enabled=amp)
     best_score = -1.
@@ -123,6 +125,8 @@ def fit_arm(arm, root, out, policy, cfg, labels, epochs, data_yaml, names, val_c
             shutil.copyfile(last, out / "best.pt")
         row = dict(epoch=epoch, steps=steps, clean_views=clean_count, mild_views=mild_count,
                    mean_loss=weighted_loss / clean_count, clean_map50_95=score, best_epoch=best_epoch)
+        if arm == "CLEAN_REPEAT":
+            row["repeated_clean_views"] = row.pop("mild_views")
         with (out / "epochs.jsonl").open("a", encoding="utf-8") as stream:
             stream.write(json.dumps(row) + "\n")
         print(f"Pilot {arm} epoch {epoch}/{len(epochs)} mAP50-95 {score:.5f} steps {steps}", flush=True)
@@ -131,10 +135,15 @@ def fit_arm(arm, root, out, policy, cfg, labels, epochs, data_yaml, names, val_c
             "best_clean_map50_95": best_score}
 
 
-def run(out, seed=None):
+def run(out, seed=None, clean_repeat=False):
     policy = json.loads((REPO / "03_environment/paired_pilot.json").read_bytes())
     if seed is not None:
         policy["seed"] = seed
+    reference = None
+    if clean_repeat:
+        if policy["seed"] != 0:
+            raise ValueError("The clean-repeat protocol is pinned to seed 0")
+        reference = json.loads((REPO / "08_analysis/PAIRED_PILOT_S0.json").read_bytes())
     cfg = json.loads((REPO / "03_environment/BL00.json").read_bytes())
     torch.set_num_threads(2)
     cv2.setNumThreads(1)
@@ -162,13 +171,20 @@ def run(out, seed=None):
             raise RuntimeError("Unexpected train or validation size")
         save_json(out / "plan.json", epochs)
         arms = {}
-        for arm in ("C05", "C06"):
+        if clean_repeat:
+            plan_digest = hashlib.sha256((out / "plan.json").read_text(encoding="utf-8").encode()).hexdigest()
+            if plan_digest != "68e22b0ba6e474a360b8bba0be587600877d614c0dc069821badb338c9ccb4c4":
+                raise RuntimeError("Clean-repeat plan differs from the archived seed-0 plan")
+        arm_names = ("CLEAN_REPEAT",) if clean_repeat else ("C05", "C06")
+        for arm in arm_names:
             dest = out / arm
-            result = fit_arm(arm, ROOT, dest, policy, cfg, labels, epochs, data_yaml, data["names"], val_count)
+            result = fit_arm(arm, ROOT, dest, policy, cfg, labels, epochs, data_yaml, data["names"], val_count,
+                             expected_initial=reference["arms"]["C05"]["initial_sha256"] if clean_repeat else None)
+            count_key = "repeated_clean_views" if clean_repeat else "mild_views"
             for row, draws in zip(result["epochs"], epochs, strict=True):
                 expected_mild = sum(d["fracture"] and d["severity"] == "mild" for d in draws)
                 if (row["steps"] != row["epoch"] * math.ceil(len(labels) / policy["batch"])
-                        or row["clean_views"] != len(labels) or row["mild_views"] != expected_mild):
+                        or row["clean_views"] != len(labels) or row[count_key] != expected_mild):
                     raise RuntimeError(f"{arm} view or update count differs from plan")
             if arms and result["initial_sha256"] != arms["C05"]["initial_sha256"]:
                 raise RuntimeError("Arm initializations differ")
@@ -180,18 +196,29 @@ def run(out, seed=None):
                 [v for k, v in scores.items() if k != "clean"])))
             save_json(dest / "summary.json", result)
             arms[arm] = result
-    delta = {k: arms["C06"][k] - arms["C05"][k] for k in
-             ("best_clean_map50_95", "mean_corrupted_map50_95")}
-    save_json(out / "receipt.json", dict(stage="PAIRED_PILOT", status="PASS", seed=policy["seed"],
-              source_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip(),
-              precision="FP16 autocast, FP32 weights, fixed loss scale 1", gpu=torch.cuda.get_device_name(0),
-              torch=str(torch.__version__), epochs_per_arm=len(epochs), validation_images=val_count,
-              c06_minus_c05=delta))
+    stage = "CLEAN_REPEAT_S0" if clean_repeat else "PAIRED_PILOT"
+    receipt = dict(stage=stage, status="PASS", seed=policy["seed"],
+                   source_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip(),
+                   precision="FP16 autocast, FP32 weights, fixed loss scale 1", gpu=torch.cuda.get_device_name(0),
+                   torch=str(torch.__version__), epochs_per_arm=len(epochs), validation_images=val_count)
+    if clean_repeat:
+        control = arms["CLEAN_REPEAT"]
+        receipt["reference_archive_sha256"] = reference["archive_sha256"]
+        receipt["arm_minus_clean_repeat"] = {
+            name: {"best_clean_map50_95": prior["scores"]["clean"] - control["best_clean_map50_95"],
+                   "mean_corrupted_map50_95": prior["mean_corrupted_map50_95"] - control["mean_corrupted_map50_95"]}
+            for name, prior in reference["arms"].items()
+        }
+    else:
+        receipt["c06_minus_c05"] = {k: arms["C06"][k] - arms["C05"][k] for k in
+                                   ("best_clean_map50_95", "mean_corrupted_map50_95")}
+    save_json(out / "receipt.json", receipt)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
     parser.add_argument("--seed", type=int, choices=(0, 42), help="Override the configured pilot seed")
+    parser.add_argument("--clean-repeat", action="store_true", help="Run the matched seed-0 clean-view control")
     args = parser.parse_args()
-    run(args.out, args.seed)
+    run(args.out, args.seed, args.clean_repeat)

@@ -1,6 +1,6 @@
 # ECRM-FracNet progress
 
-Current milestone: **Seed-0 C05/C06 pilot verified. Seed-42 replication is next**. Full study training runs completed: **1**. Matched 30-epoch pilot pairs completed on Kaggle: **1** (seed 0). The nearest-method review remains open.
+Current milestone: **The C06 advantage replicated at seed 42. The matched clean-repeat control is next**. Full study training runs completed: **1**. Matched 30-epoch pilot pairs completed on Kaggle: **2** (seeds 0 and 42). The nearest-method review remains open.
 
 | Phase | Deliverable | Status | Evidence or exit condition |
 |---|---|---|---|
@@ -10,7 +10,7 @@ Current milestone: **Seed-0 C05/C06 pilot verified. Seed-42 replication is next*
 | P03 | Fresh flat YOLO11n baseline (BL00) | Verified | Seed 0, 300 epochs, 6,427 optimizer steps. Epoch 210 selected. Clean final FP32 mAP50 0.90602, mAP50–95 0.48961. |
 | P04 | Error diagnostics and novelty review | D01–D03 complete; N00 partial | [D03 paired results](../08_analysis/BL00_D03.json). Spatial sensitivity supports a matched augmentation pilot. Clean variant-confusion criterion unmet. Full HECC novelty audit pending. |
 | P05 | Compositional head | Pending | Native parity, tests and matched head controls |
-| P06 | Paired views and flat teacher transfer | Augmentation controls piloted | C05/C06 verified at seed 0. Teacher transfer remains pending. |
+| P06 | Paired views and flat teacher transfer | Augmentation controls piloted | C05/C06 verified at seeds 0 and 42. Teacher transfer remains pending. |
 | P07 | Hierarchical reliability weighting | Pending | Full method versus uniform, shared and non-nested controls |
 | P08 | Model selection | Pending | Frozen validation decision and rationale |
 | P09 | Repeated seeds and efficiency | Pending | Paired runs and student-only profiling |
@@ -62,7 +62,8 @@ Local precision diagnostic replayed the Kaggle fixture on the GTX 1660 Ti. Both 
 |---|---|---|
 | ENG00-AMP, Kaggle | AMP_PILOT_ELIGIBLE | Source `7532f39f2491b88bcb5df82cbcd23c62f2a18664`. Both arms passed 8 updates with 32 clean and 20 supervised mild views each. The initial weights, ordered plan and per-step budgets matched the FP32 fixture. Finite losses and gradients and checkpoint reload verified. |
 | C05/C06 pilot, seed 0 | PASS, locally verified | 30 epochs and 10,110 updates per arm. See the [condition scores and artifact hashes](../08_analysis/PAIRED_PILOT_S0.json). |
-| C05/C06 pilot, seed 42 | Awaiting saved Kaggle run | Repeat both arms under the same budget and selection rule. |
+| C05/C06 pilot, seed 42 | PASS, locally verified | [Condition scores and artifact hashes](../08_analysis/PAIRED_PILOT_S42.json). |
+| Clean-repeat pilot, seed 0 | Awaiting saved Kaggle run | One 30-epoch arm with matched extra clean views. Compare with archived seed-0 C05 and C06. |
 
 The verified files are under `07_runs/ENG00/AMP/`. ZIP SHA-256 `3650d282ad7dd19f3a37af9e32dbe711b948455a84973a3d89277848e78210b4`. Executed notebook SHA-256 `c1455636859e7b7c7b9b6216c8772e5c59d9825d569f1014f6a1905725a90b95`. Notebook cell text, printed ZIP hash, archive CRC and all four member hashes in the manifest matched. Saved version URL unrecorded.
 
@@ -71,6 +72,19 @@ The local integration check used the pinned Ultralytics 8.4.215 wheel and the GT
 ### Seed-0 pilot results
 
 The saved run on the Tesla T4 is archived in `07_runs/PAIRED_PILOT/`. The executed cells matched the pinned notebook. The printed ZIP digest, archive CRC, 92 member checksums, dataset fingerprint, configuration, training image sets, per-epoch view counts, updates, checkpoint selection and 26 condition summaries were checked. Each arm used the same initial weights, 40,410 clean views and 27,190 supervised mild views. On 128 validation images the selected C05 and C06 checkpoints scored 0.32461 and 0.35277 clean mAP50–95. Across 12 corruptions their means were 0.26614 and 0.31194. Selected epochs were 28 and 27, respectively. Dataset source IDs 22249040 and 23306682. Saved version URL unrecorded.
+
+### Seed-42 pilot results
+
+The executed notebook and ZIP are archived in `07_runs/PAIRED_PILOT/S42/`. Verified cell source, printed ZIP digest, CRC, all 92 manifest hashes, dataset fingerprint, pinned configuration, full training plan regenerated from local labels, per-epoch view budgets and steps, checkpoint selection and all 26 evaluation summaries. Each arm saw 40,410 clean views and 27,118 supervised mild views over 10,110 updates. Both started from identical seed-42 weights. C05 selected epoch 30 and C06 epoch 28. Dataset source IDs 22249040 and 23306682. Saved Kaggle version URL unrecorded.
+
+| Seed | Clean C05 | Clean C06 | Clean gain (pp) | Corruption mean C05 | Corruption mean C06 | Corruption gain (pp) |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 | 32.46% | 35.28% | +2.82 | 26.61% | 31.19% | +4.58 |
+| 42 | 31.73% | 35.22% | +3.49 | 28.01% | 30.86% | +2.85 |
+
+Both seeds use the same 128 validation images. The two-seed mean paired differences are +3.15 percentage points clean and +3.71 across corruptions. No test inference.
+
+The clean-repeat local FP32 check reproduced the complete seed-0 plan. On a four-image fixture, the extra eligible input was pixel-identical to the primary clean view after the shared flip. C05 and the new control completed the training step and checkpoint validation from identical local weights. The local torch 2.5.1 initialization differed from the archived Kaggle torch 2.11.0 initialization, and the archive-match check rejected it as intended. The Kaggle runner checks the original seed-0 weights before its first update.
 
 ### BL00 selection and clean error analysis
 

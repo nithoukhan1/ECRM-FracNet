@@ -55,6 +55,8 @@ def view(root, sample, labels, arm):
         labels[:,1] = 1-labels[:,1]
     if not sample["fracture"]:
         return image, None, labels
+    if arm == "CLEAN_REPEAT":
+        return image, image, labels
     op = sample["operator"]
     index = int(sample["severity"]=="moderate")
     changed = transform(image,op,SERIES[op][index],f"{sample['epoch']}/{sample['image']}")

@@ -1,6 +1,6 @@
 # ECRM-FracNet
 
-ECRM-FracNet investigates whether separate reliability weights for fracture localization, family and variant recognition improve detection on the original HBFMID split. D03 spatial evaluation is complete. The seed-0 matched augmentation pilot is complete. Step 9 repeats the comparison with seed 42. Start with the [progress tracker](00_management/TRACKER.md) and [decision log](00_management/DECISIONS.md).
+ECRM-FracNet investigates whether separate reliability weights for fracture localization, family and variant recognition improve detection on the original HBFMID split. D03 spatial evaluation is complete. The matched augmentation pilots are complete for seeds 0 and 42. Step 10 tests an equally supervised clean control. Start with the [progress tracker](00_management/TRACKER.md) and [decision log](00_management/DECISIONS.md).
 
 ## Step 1 · Verify the Kaggle input
 
@@ -42,6 +42,10 @@ The Kaggle FP32 precheck passed. Import the [paired AMP diagnostic](06_notebooks
 ## Step 9 · Repeat the augmentation pilot at seed 42
 
 Import the [seed-42 notebook](06_notebooks/ECRM_Paired_Pilot_S42.ipynb) into a fresh Kaggle notebook. Attach `nithoukhan2/hbfmid`, enable Internet, select a T4 and choose **Save Version → Save & Run All**. Leave the cells as supplied. After `PAIRED_PILOT_S42 PASS`, download the executed notebook and `PAIRED_PILOT_S42_results.zip` into `07_runs/PAIRED_PILOT/S42/` and retain the saved version URL.
+
+## Step 10 · Run the matched clean-repeat control
+
+Import the [seed-0 clean-repeat notebook](06_notebooks/ECRM_Clean_Repeat_S0.ipynb) into Kaggle. Attach `nithoukhan2/hbfmid`, enable Internet, select a T4 and choose **Save Version → Save & Run All**. Leave the cells as supplied. The notebook trains one model from scratch. It verifies the archived seed-0 training plan and starting weights, then compares the result with the two existing augmentation arms. Save the executed notebook and `CLEAN_REPEAT_S0_results.zip` under `07_runs/CLEAN_REPEAT_S0/` and retain the saved version URL.
 
 ## Where records live
 
