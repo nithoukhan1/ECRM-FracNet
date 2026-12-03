@@ -71,29 +71,34 @@ def inspect_sample(model, criterion, root, sample, labels):
             "clean_leaf_scores": clean_scores.tolist(), "paired_leaf_scores": paired_scores.tolist()}
 
 
+def prepare_teacher(archive, out, root, work):
+    audit = work / "audit"
+    subprocess.run([sys.executable, str(REPO / "04_src/preflight.py"), "--root", str(root),
+                    "--out", str(audit)], check=True)
+    dataset = json.loads((audit / "receipt.json").read_bytes())
+    if dataset.get("reference_match") is not True:
+        raise RuntimeError("HBFMID fingerprint mismatch")
+    save_json(out / "dataset_receipt.json", dataset)
+    with zipfile.ZipFile(archive) as bundle:
+        data = bundle.read("train/weights/best.pt")
+    if hashlib.sha256(data).hexdigest() != BEST_SHA:
+        raise RuntimeError("BL00 checkpoint differs from the verified seed-0 teacher")
+    checkpoint = work / "best.pt"
+    checkpoint.write_bytes(data)
+    model, _ = load_checkpoint(checkpoint, device=torch.device("cuda:0"), fuse=False)
+    model.eval().requires_grad_(False)
+    model.args = SimpleNamespace(**model.args)
+    criterion = v8DetectionLoss(model)
+    if criterion.stride.tolist() != [8, 16, 32] or criterion.reg_max != 16:
+        raise RuntimeError("Unexpected teacher strides or DFL bin count")
+    return model, criterion
+
+
 def run(archive, out, root=ROOT):
     torch.set_num_threads(2)
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
-        audit = work / "audit"
-        subprocess.run([sys.executable, str(REPO / "04_src/preflight.py"), "--root", str(root),
-                        "--out", str(audit)], check=True)
-        dataset = json.loads((audit / "receipt.json").read_bytes())
-        if dataset.get("reference_match") is not True:
-            raise RuntimeError("HBFMID fingerprint mismatch")
-        save_json(out / "dataset_receipt.json", dataset)
-        with zipfile.ZipFile(archive) as bundle:
-            data = bundle.read("train/weights/best.pt")
-        if hashlib.sha256(data).hexdigest() != BEST_SHA:
-            raise RuntimeError("BL00 checkpoint differs from the verified seed-0 teacher")
-        checkpoint = work / "best.pt"
-        checkpoint.write_bytes(data)
-        model, _ = load_checkpoint(checkpoint, device=torch.device("cuda:0"), fuse=False)
-        model.eval().requires_grad_(False)
-        model.args = SimpleNamespace(**model.args)
-        criterion = v8DetectionLoss(model)
-        if criterion.stride.tolist() != [8, 16, 32] or criterion.reg_max != 16:
-            raise RuntimeError("Unexpected teacher strides or DFL bin count")
+        model, criterion = prepare_teacher(archive, out, root, work)
         before = state_digest(model)
         labels, plan = create_plan(root)
         rows = [inspect_sample(model, criterion, root, s, labels[s["image"]]) for s in plan if s["epoch"] == 1]

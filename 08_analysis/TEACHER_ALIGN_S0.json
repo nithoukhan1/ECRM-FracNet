@@ -1,0 +1,38 @@
+{
+  "stage": "TEACHER_ALIGN_S0",
+  "status": "PASS",
+  "seed": 0,
+  "training_epochs": 0,
+  "source_commit": "dfc1b18d684fce05c2b8133962cdb0e7b6a08089",
+  "checkpoint_sha256": "2c9424fc014dd9224444302e9f7eb2456e7b428e0387485af28277ad7281fd2d",
+  "teacher_state_sha256": "6a174f4ffe0c1193b5b99030b523cabca22e993985a679aa927939ea76efc2f3",
+  "images": 16,
+  "fracture_anchors": 140,
+  "grid_locations": 8400,
+  "fracture_boxes": 14,
+  "covered_fracture_boxes": 14,
+  "torch": "2.11.0+cu130",
+  "gpu": "Tesla T4",
+  "precision": "FP32",
+  "archive_sha256": "d55dedc094a016ae9ead0c718cb761280d604effbeb11329a0c3a4feb138bcd8",
+  "notebook_sha256": "7e982a335b3c63d790a9ecf9282a5ef4de98b3ea951aa2ebdf36bb170af5282c",
+  "verified_member_hashes": 4,
+  "fixture_counts": {
+    "fracture": 14,
+    "empty": 1,
+    "healthy_only": 1
+  },
+  "fracture_boxes_by_class": {
+    "3": 1,
+    "9": 1,
+    "8": 8,
+    "7": 2,
+    "5": 1,
+    "4": 1
+  },
+  "foreground_by_stride": {
+    "8": 110,
+    "16": 30,
+    "32": 0
+  }
+}

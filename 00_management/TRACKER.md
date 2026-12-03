@@ -1,6 +1,6 @@
 # ECRM-FracNet progress
 
-Current milestone: **P06 frozen-teacher engineering. All six augmentation pilots are verified**. Full study training runs completed: **1**. Matched 30-epoch pilot pairs completed on Kaggle: **2** (seeds 0 and 42). The nearest-method review remains open.
+Current milestone: **P06 student transfer. Frozen-teacher alignment is verified on Kaggle**. Full study training runs completed: **1**. Matched 30-epoch pilot pairs completed on Kaggle: **2** (seeds 0 and 42). The nearest-method review remains open.
 
 | Phase | Deliverable | Status | Evidence or exit condition |
 |---|---|---|---|
@@ -10,7 +10,7 @@ Current milestone: **P06 frozen-teacher engineering. All six augmentation pilots
 | P03 | Fresh flat YOLO11n baseline (BL00) | Verified | Seed 0, 300 epochs, 6,427 optimizer steps. Epoch 210 selected. Clean final FP32 mAP50 0.90602, mAP50–95 0.48961. |
 | P04 | Error diagnostics and novelty review | D01–D03 complete; N00 partial | [D03 paired results](../08_analysis/BL00_D03.json). Spatial sensitivity supports a matched augmentation pilot. Clean variant-confusion criterion unmet. Full HECC novelty audit pending. |
 | P05 | Compositional head | Pending | Native parity, tests and matched head controls |
-| P06 | Paired views and flat teacher transfer | Augmentation controls piloted | C05/C06 verified at seeds 0 and 42. Clean repeat verified at both seeds. Frozen-teacher alignment passed locally. Kaggle check pending. |
+| P06 | Paired views and flat teacher transfer | Augmentation controls piloted | C05/C06 verified at seeds 0 and 42. Clean repeat verified at both seeds. Teacher alignment verified on the T4. Single student update pending on Kaggle. |
 | P07 | Hierarchical reliability weighting | Pending | Full method versus uniform, shared and non-nested controls |
 | P08 | Model selection | Pending | Frozen validation decision and rationale |
 | P09 | Repeated seeds and efficiency | Pending | Paired runs and student-only profiling |
@@ -19,7 +19,7 @@ Current milestone: **P06 frozen-teacher engineering. All six augmentation pilots
 
 ## How to read project progress
 
-The first eleven numbered Kaggle workflow steps in the README are verified. D01 was a separate local analysis of saved predictions. The 12 research milestones above cover the full study. Three are verified (P01–P03), three are drafted or partly complete (P00, P04, P06), and six are pending (P05, P07–P11). There is one full-budget detector and six 30-epoch pilot detectors. The FP32 and AMP engineering fixtures are separate.
+The first twelve numbered Kaggle workflow steps in the README are verified. D01 was a separate local analysis of saved predictions. The 12 research milestones above cover the full study. Three are verified (P01–P03), three are drafted or partly complete (P00, P04, P06), and six are pending (P05, P07–P11). There is one full-budget detector and six 30-epoch pilot detectors. The FP32 and AMP engineering fixtures are separate.
 
 An epoch visits all 1,347 original training images once. The pilot budget was fixed at 30 epochs to screen augmentation choices at equal cost before longer comparisons. Each pilot uses 40,410 primary image presentations and 10,110 optimizer updates. The checkpoint with highest clean validation mAP50–95 is selected, with the earliest epoch breaking ties. The budget does not establish convergence. The 300-epoch BL00 baseline uses a different optimizer schedule and batch configuration.
 
@@ -71,7 +71,8 @@ Local precision diagnostic replayed the Kaggle fixture on the GTX 1660 Ti. Both 
 | C05/C06 pilot, seed 42 | PASS, locally verified | [Condition scores and artifact hashes](../08_analysis/PAIRED_PILOT_S42.json). |
 | Clean-repeat pilot, seed 0 | PASS, locally verified | [Condition scores, deltas and artifact hashes](../08_analysis/CLEAN_REPEAT_S0.json). |
 | Clean-repeat pilot, seed 42 | PASS, locally verified | [Condition scores, comparisons and hashes](../08_analysis/CLEAN_REPEAT_S42.json). |
-| Frozen BL00 teacher alignment, seed 0 | Local check passed, Kaggle pending | Verify dense teacher outputs and clean foreground assignments on paired training views. Zero training epochs. |
+| Frozen BL00 teacher alignment, seed 0 | PASS, locally verified | [Fixture counts and artifact hashes](../08_analysis/TEACHER_ALIGN_S0.json). Zero training epochs. |
+| Flat student transfer, seed 0 | Local FP32 integration passed, Kaggle pending | One update from the frozen teacher on four training images. |
 
 The verified files are under `07_runs/ENG00/AMP/`. ZIP SHA-256 `3650d282ad7dd19f3a37af9e32dbe711b948455a84973a3d89277848e78210b4`. Executed notebook SHA-256 `c1455636859e7b7c7b9b6216c8772e5c59d9825d569f1014f6a1905725a90b95`. Notebook cell text, printed ZIP hash, archive CRC and all four member hashes in the manifest matched. Saved version URL unrecorded.
 
@@ -112,7 +113,9 @@ Entries are validation mAP50–95 in percent. Corrupted scores are the mean acro
 
 ### Frozen-teacher engineering check
 
-The local GTX 1660 Ti FP32 run used the hash-verified seed-0 BL00 checkpoint and the first 16-image training pass from the existing ENG00 fixture. The native clean assignment covered 14 of 14 fracture boxes with 140 foreground fracture anchors. Both views had the same 8,400 grid locations. Healthy-only and empty examples used an identity second view. Registered weights and buffers matched before and after inference, with gradients disabled. The T4 notebook replays this check. A student update and teacher-transfer loss are subsequent work.
+The local GTX 1660 Ti FP32 run used the hash-verified seed-0 BL00 checkpoint and the first 16-image training pass from the existing ENG00 fixture. The native clean assignment covered 14 of 14 fracture boxes with 140 foreground fracture anchors. Both views had the same 8,400 grid locations. Healthy-only and empty examples used an identity second view. Registered weights and buffers matched before and after inference, with gradients disabled. The T4 saved run under `07_runs/TEACHER_ALIGN_S0/` passed. Notebook source and printed archive hash matched, the archive CRC and all four manifest hashes passed, and the dataset, teacher checkpoint, frozen state and fixture matched the references. All row indices, classes, scores and anchor ranges were checked against local annotations. Strides 8, 16 and 32 contributed 110, 30 and zero selected fracture anchors, respectively. The fixture contains six fracture classes with one fracture per positive image. The saved version URL is unrecorded.
+
+The local FP32 student check used the same teacher and four fixture images. Both fracture boxes contributed ten anchors each, with indices matching the saved alignment run. The class and box losses produced finite nonzero gradients and one optimizer update changed student weights. The teacher stayed frozen. The T4 student check remains pending.
 
 ### BL00 selection and clean error analysis
 

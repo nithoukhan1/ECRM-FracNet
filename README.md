@@ -1,6 +1,6 @@
 # ECRM-FracNet
 
-ECRM-FracNet investigates whether separate reliability weights for fracture localization, family and variant recognition improve detection on the original HBFMID split. D03 spatial evaluation is complete. The matched augmentation pilots are complete for seeds 0 and 42. All six augmentation pilots are verified. Step 12 checks the frozen seed-0 teacher. Start with the [progress tracker](00_management/TRACKER.md) and [decision log](00_management/DECISIONS.md).
+ECRM-FracNet investigates whether separate reliability weights for fracture localization, family and variant recognition improve detection on the original HBFMID split. D03 spatial evaluation is complete. The matched augmentation pilots are complete for seeds 0 and 42. All six augmentation pilots are verified. The frozen-teacher check passed. Step 13 checks the first student update. Start with the [progress tracker](00_management/TRACKER.md) and [decision log](00_management/DECISIONS.md).
 
 ## Step 1 · Verify the Kaggle input
 
@@ -54,6 +54,10 @@ Import the [seed-42 clean-repeat notebook](06_notebooks/ECRM_Clean_Repeat_S42.ip
 ## Step 12 · Check the frozen BL00 teacher
 
 Import the [teacher alignment notebook](06_notebooks/ECRM_Teacher_Align_S0.ipynb). Attach `nithoukhan2/hbfmid` and `nithoukhan1/bl00-result-package`, select a T4, enable Internet and choose **Save Version → Save & Run All**. This FP32 check runs inference on 16 training images and checks which teacher grid locations correspond to the same annotated fracture on the two views. After `TEACHER_ALIGN_S0 PASS`, save the executed notebook and `TEACHER_ALIGN_S0_results.zip` under `07_runs/TEACHER_ALIGN_S0/` and keep the saved version URL.
+
+## Step 13 · Check one student update
+
+Import the [student transfer notebook](06_notebooks/ECRM_Student_Transfer_S0.ipynb) into Kaggle. Attach `nithoukhan2/hbfmid` and `nithoukhan1/bl00-result-package`. Select a T4, enable Internet and choose **Save Version → Save & Run All**. The student takes one FP32 update on four training images. After `STUDENT_TRANSFER_S0 PASS`, save the executed notebook and `STUDENT_TRANSFER_S0_results.zip` under `07_runs/STUDENT_TRANSFER_S0/` and keep the saved version URL.
 
 ## Where records live
 

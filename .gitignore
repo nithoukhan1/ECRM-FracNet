@@ -50,3 +50,6 @@
 !/08_analysis/CLEAN_REPEAT_S42.json
 !/04_src/check_teacher_alignment.py
 !/06_notebooks/ECRM_Teacher_Align_S0.ipynb
+!/08_analysis/TEACHER_ALIGN_S0.json
+!/04_src/check_student_transfer.py
+!/06_notebooks/ECRM_Student_Transfer_S0.ipynb
