@@ -102,5 +102,6 @@
   "c06_minus_c05": {
     "best_clean_map50_95": 0.02815973309182751,
     "mean_corrupted_map50_95": 0.04579930139039329
-  }
+  },
+  "plan_sha256": "68e22b0ba6e474a360b8bba0be587600877d614c0dc069821badb338c9ccb4c4"
 }

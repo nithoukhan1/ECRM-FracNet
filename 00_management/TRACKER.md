@@ -1,6 +1,6 @@
 # ECRM-FracNet progress
 
-Current milestone: **The C06 advantage replicated at seed 42. The matched clean-repeat control is next**. Full study training runs completed: **1**. Matched 30-epoch pilot pairs completed on Kaggle: **2** (seeds 0 and 42). The nearest-method review remains open.
+Current milestone: **P06 augmentation controls. The seed-0 clean-repeat result is verified. The seed-42 clean repeat is next**. Full study training runs completed: **1**. Matched 30-epoch pilot pairs completed on Kaggle: **2** (seeds 0 and 42). The nearest-method review remains open.
 
 | Phase | Deliverable | Status | Evidence or exit condition |
 |---|---|---|---|
@@ -10,12 +10,18 @@ Current milestone: **The C06 advantage replicated at seed 42. The matched clean-
 | P03 | Fresh flat YOLO11n baseline (BL00) | Verified | Seed 0, 300 epochs, 6,427 optimizer steps. Epoch 210 selected. Clean final FP32 mAP50 0.90602, mAP50–95 0.48961. |
 | P04 | Error diagnostics and novelty review | D01–D03 complete; N00 partial | [D03 paired results](../08_analysis/BL00_D03.json). Spatial sensitivity supports a matched augmentation pilot. Clean variant-confusion criterion unmet. Full HECC novelty audit pending. |
 | P05 | Compositional head | Pending | Native parity, tests and matched head controls |
-| P06 | Paired views and flat teacher transfer | Augmentation controls piloted | C05/C06 verified at seeds 0 and 42. Teacher transfer remains pending. |
+| P06 | Paired views and flat teacher transfer | Augmentation controls piloted | C05/C06 verified at seeds 0 and 42. Clean repeat verified at seed 0. Teacher transfer remains pending. |
 | P07 | Hierarchical reliability weighting | Pending | Full method versus uniform, shared and non-nested controls |
 | P08 | Model selection | Pending | Frozen validation decision and rationale |
 | P09 | Repeated seeds and efficiency | Pending | Paired runs and student-only profiling |
 | P10 | Frozen publisher test evaluation | Pending | Model list and protocol locked before test inference |
 | P11 | Manuscript and reproducibility archive | Pending | Tables traceable to saved runs; target journal eligibility checked |
+
+## How to read project progress
+
+The first ten numbered Kaggle workflow steps in the README are verified. D01 was a separate local analysis of saved predictions. The 12 research milestones above cover the full study. Three are verified (P01–P03), three are drafted or partly complete (P00, P04, P06), and six are pending (P05, P07–P11). There is one full-budget detector and five 30-epoch pilot detectors. The FP32 and AMP engineering fixtures are separate.
+
+An epoch visits all 1,347 original training images once. The pilot budget was fixed at 30 epochs to screen augmentation choices at equal cost before longer comparisons. Each pilot uses 40,410 primary image presentations and 10,110 optimizer updates. The checkpoint with highest clean validation mAP50–95 is selected, with the earliest epoch breaking ties. The budget does not establish convergence. The 300-epoch BL00 baseline uses a different optimizer schedule and batch configuration.
 
 ## Run log
 
@@ -63,7 +69,8 @@ Local precision diagnostic replayed the Kaggle fixture on the GTX 1660 Ti. Both 
 | ENG00-AMP, Kaggle | AMP_PILOT_ELIGIBLE | Source `7532f39f2491b88bcb5df82cbcd23c62f2a18664`. Both arms passed 8 updates with 32 clean and 20 supervised mild views each. The initial weights, ordered plan and per-step budgets matched the FP32 fixture. Finite losses and gradients and checkpoint reload verified. |
 | C05/C06 pilot, seed 0 | PASS, locally verified | 30 epochs and 10,110 updates per arm. See the [condition scores and artifact hashes](../08_analysis/PAIRED_PILOT_S0.json). |
 | C05/C06 pilot, seed 42 | PASS, locally verified | [Condition scores and artifact hashes](../08_analysis/PAIRED_PILOT_S42.json). |
-| Clean-repeat pilot, seed 0 | Awaiting saved Kaggle run | One 30-epoch arm with matched extra clean views. Compare with archived seed-0 C05 and C06. |
+| Clean-repeat pilot, seed 0 | PASS, locally verified | [Condition scores, deltas and artifact hashes](../08_analysis/CLEAN_REPEAT_S0.json). |
+| Clean-repeat pilot, seed 42 | Awaiting saved Kaggle run | Complete the three-arm comparison at the second seed. |
 
 The verified files are under `07_runs/ENG00/AMP/`. ZIP SHA-256 `3650d282ad7dd19f3a37af9e32dbe711b948455a84973a3d89277848e78210b4`. Executed notebook SHA-256 `c1455636859e7b7c7b9b6216c8772e5c59d9825d569f1014f6a1905725a90b95`. Notebook cell text, printed ZIP hash, archive CRC and all four member hashes in the manifest matched. Saved version URL unrecorded.
 
@@ -85,6 +92,10 @@ The executed notebook and ZIP are archived in `07_runs/PAIRED_PILOT/S42/`. Verif
 Both seeds use the same 128 validation images. The two-seed mean paired differences are +3.15 percentage points clean and +3.71 across corruptions. No test inference.
 
 The clean-repeat local FP32 check reproduced the complete seed-0 plan. On a four-image fixture, the extra eligible input was pixel-identical to the primary clean view after the shared flip. C05 and the new control completed the training step and checkpoint validation from identical local weights. The local torch 2.5.1 initialization differed from the archived Kaggle torch 2.11.0 initialization, and the archive-match check rejected it as intended. The Kaggle runner checks the original seed-0 weights before its first update.
+
+### Clean-repeat pilot, seed 0
+
+Verified the saved notebook source and printed ZIP hash, archive CRC and 49 member hashes, dataset fingerprint, exact seed-0 plan and initial state, per-epoch secondary views, optimizer steps, checkpoint selection, 13 condition summaries and both signed comparisons. Evidence is archived in `07_runs/CLEAN_REPEAT_S0/`. The control selected epoch 30, after 40,410 primary clean views and 27,190 repeated clean views. Clean validation mAP50–95 was 33.43%. The mean across 12 corruptions was 29.21%. C06 exceeded this control by 1.85 points clean and 1.99 points on corruptions. C05 scored 0.97 and 2.59 points lower, respectively. Kaggle dataset source IDs 22249040 and 23306682. Saved version URL unrecorded.
 
 ### BL00 selection and clean error analysis
 

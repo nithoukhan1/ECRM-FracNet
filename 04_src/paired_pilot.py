@@ -80,7 +80,7 @@ def fit_arm(arm, root, out, policy, cfg, labels, epochs, data_yaml, names, val_c
         "fliplr": policy["flip_probability"], "seed": policy["seed"], "nbs": policy["batch"]})
     initial = hashlib.sha256(b"".join(t.cpu().numpy().tobytes() for t in model.state_dict().values())).hexdigest()
     if expected_initial is not None and initial != expected_initial:
-        raise RuntimeError("Initialization differs from the archived seed-0 pair")
+        raise RuntimeError("Initialization differs from the archived pair for this seed")
     optimizer = torch.optim.SGD(model.parameters(), lr=policy["lr"], momentum=policy["momentum"])
     scaler = torch.amp.GradScaler("cuda", init_scale=policy["loss_scale"], enabled=amp)
     best_score = -1.
@@ -141,9 +141,10 @@ def run(out, seed=None, clean_repeat=False):
         policy["seed"] = seed
     reference = None
     if clean_repeat:
-        if policy["seed"] != 0:
-            raise ValueError("The clean-repeat protocol is pinned to seed 0")
-        reference = json.loads((REPO / "08_analysis/PAIRED_PILOT_S0.json").read_bytes())
+        reference_path = REPO / "08_analysis" / f"PAIRED_PILOT_S{policy['seed']}.json"
+        reference = json.loads(reference_path.read_bytes())
+        if policy["seed"] != reference["seed"]:
+            raise ValueError("Control and reference seeds differ")
     cfg = json.loads((REPO / "03_environment/BL00.json").read_bytes())
     torch.set_num_threads(2)
     cv2.setNumThreads(1)
@@ -173,8 +174,8 @@ def run(out, seed=None, clean_repeat=False):
         arms = {}
         if clean_repeat:
             plan_digest = hashlib.sha256((out / "plan.json").read_text(encoding="utf-8").encode()).hexdigest()
-            if plan_digest != "68e22b0ba6e474a360b8bba0be587600877d614c0dc069821badb338c9ccb4c4":
-                raise RuntimeError("Clean-repeat plan differs from the archived seed-0 plan")
+            if plan_digest != reference["plan_sha256"]:
+                raise RuntimeError("Clean-repeat plan differs from the archived plan for this seed")
         arm_names = ("CLEAN_REPEAT",) if clean_repeat else ("C05", "C06")
         for arm in arm_names:
             dest = out / arm
@@ -196,7 +197,7 @@ def run(out, seed=None, clean_repeat=False):
                 [v for k, v in scores.items() if k != "clean"])))
             save_json(dest / "summary.json", result)
             arms[arm] = result
-    stage = "CLEAN_REPEAT_S0" if clean_repeat else "PAIRED_PILOT"
+    stage = f"CLEAN_REPEAT_S{policy['seed']}" if clean_repeat else "PAIRED_PILOT"
     receipt = dict(stage=stage, status="PASS", seed=policy["seed"],
                    source_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip(),
                    precision="FP16 autocast, FP32 weights, fixed loss scale 1", gpu=torch.cuda.get_device_name(0),
@@ -219,6 +220,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
     parser.add_argument("--seed", type=int, choices=(0, 42), help="Override the configured pilot seed")
-    parser.add_argument("--clean-repeat", action="store_true", help="Run the matched seed-0 clean-view control")
+    parser.add_argument("--clean-repeat", action="store_true", help="Run the matched clean-view control for the selected seed")
     args = parser.parse_args()
     run(args.out, args.seed, args.clean_repeat)
