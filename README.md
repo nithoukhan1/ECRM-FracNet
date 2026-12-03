@@ -1,6 +1,6 @@
 # ECRM-FracNet
 
-ECRM-FracNet investigates whether separate reliability weights for fracture localization, family and variant recognition improve detection on the original HBFMID split. D03 spatial evaluation is complete. The T4 precision qualification passed. The current experiment compares whole-image and region-selective supervised augmentation in a matched 30-epoch pilot (Step 8). Start with the [progress tracker](00_management/TRACKER.md) and [decision log](00_management/DECISIONS.md).
+ECRM-FracNet investigates whether separate reliability weights for fracture localization, family and variant recognition improve detection on the original HBFMID split. D03 spatial evaluation is complete. The seed-0 matched augmentation pilot is complete. Step 9 repeats the comparison with seed 42. Start with the [progress tracker](00_management/TRACKER.md) and [decision log](00_management/DECISIONS.md).
 
 ## Step 1 · Verify the Kaggle input
 
@@ -38,6 +38,10 @@ The Kaggle FP32 precheck passed. Import the [paired AMP diagnostic](06_notebooks
 1. Import the [C05/C06 pilot notebook](06_notebooks/ECRM_Paired_Pilot.ipynb) into a fresh Kaggle notebook. Attach `nithoukhan2/hbfmid`, select a T4 GPU and enable Internet. Leave the cells as supplied.
 2. Choose **Save Version → Save & Run All**. The notebook trains C05 and C06 for 30 epochs each from the same scratch initialization, selects on clean validation and evaluates each selected checkpoint under the 12 D02 corruptions.
 3. After **PAIRED_PILOT PASS**, save the executed notebook and `PAIRED_PILOT_results.zip` under `07_runs/PAIRED_PILOT/`. Record the saved version URL. If a run fails, retain the available output and failure receipt in its own attempt folder.
+
+## Step 9 · Repeat the augmentation pilot at seed 42
+
+Import the [seed-42 notebook](06_notebooks/ECRM_Paired_Pilot_S42.ipynb) into a fresh Kaggle notebook. Attach `nithoukhan2/hbfmid`, enable Internet, select a T4 and choose **Save Version → Save & Run All**. Leave the cells as supplied. After `PAIRED_PILOT_S42 PASS`, download the executed notebook and `PAIRED_PILOT_S42_results.zip` into `07_runs/PAIRED_PILOT/S42/` and retain the saved version URL.
 
 ## Where records live
 

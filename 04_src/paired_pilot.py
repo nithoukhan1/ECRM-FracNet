@@ -1,4 +1,5 @@
 """Single-seed, exposure-matched C05/C06 validation pilot on HBFMID."""
+import argparse
 import copy
 import hashlib
 import json
@@ -130,8 +131,10 @@ def fit_arm(arm, root, out, policy, cfg, labels, epochs, data_yaml, names, val_c
             "best_clean_map50_95": best_score}
 
 
-def run(out):
+def run(out, seed=None):
     policy = json.loads((REPO / "03_environment/paired_pilot.json").read_bytes())
+    if seed is not None:
+        policy["seed"] = seed
     cfg = json.loads((REPO / "03_environment/BL00.json").read_bytes())
     torch.set_num_threads(2)
     cv2.setNumThreads(1)
@@ -187,4 +190,8 @@ def run(out):
 
 
 if __name__ == "__main__":
-    run(Path(sys.argv[1]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("out", type=Path)
+    parser.add_argument("--seed", type=int, choices=(0, 42), help="Override the configured pilot seed")
+    args = parser.parse_args()
+    run(args.out, args.seed)
