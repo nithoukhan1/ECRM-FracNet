@@ -53,3 +53,6 @@
 !/08_analysis/TEACHER_ALIGN_S0.json
 !/04_src/check_student_transfer.py
 !/06_notebooks/ECRM_Student_Transfer_S0.ipynb
+!/08_analysis/STUDENT_TRANSFER_S0.json
+!/04_src/check_joint_transfer.py
+!/06_notebooks/ECRM_Joint_Transfer_S0.ipynb

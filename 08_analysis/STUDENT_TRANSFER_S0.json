@@ -1,0 +1,27 @@
+{
+  "stage": "STUDENT_TRANSFER_S0",
+  "status": "PASS",
+  "seed": 0,
+  "precision": "FP32",
+  "source_commit": "e1810401d816164e55c9b1bc3f98368fa586d1e6",
+  "checkpoint_sha256": "2c9424fc014dd9224444302e9f7eb2456e7b428e0387485af28277ad7281fd2d",
+  "teacher_state_sha256": "6a174f4ffe0c1193b5b99030b523cabca22e993985a679aa927939ea76efc2f3",
+  "optimizer_steps": 1,
+  "images": 4,
+  "eligible_anchors": 20,
+  "covered_boxes": 2,
+  "leaf_kl": 0.5999001264572144,
+  "box_kl": 1.884141206741333,
+  "output_gradient_norms": {
+    "scores": 0.01689349301159382,
+    "boxes": 0.07324942946434021
+  },
+  "preclip_gradient_norm": 6.562680721282959,
+  "student_weight_change_norm": 0.0011882535181939602,
+  "torch": "2.11.0+cu130",
+  "gpu": "Tesla T4",
+  "archive_sha256": "bb4c2885de3c8ec6ca58828c89ecca7354057ac3bc4a54b8104b33d5e40ee86b",
+  "notebook_sha256": "4526bfb5ba5a9498915c5793e4178c60419f652ba96eca47846fc6dfcb0e5404",
+  "verified_member_hashes": 4,
+  "teacher_alignment_archive_sha256": "d55dedc094a016ae9ead0c718cb761280d604effbeb11329a0c3a4feb138bcd8"
+}
