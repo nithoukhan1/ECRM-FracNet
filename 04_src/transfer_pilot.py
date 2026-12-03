@@ -1,0 +1,145 @@
+"""Seed-0 matched FP32 pilot for uniform flat-teacher transfer."""
+import argparse
+import hashlib
+import json
+import math
+import shutil
+import subprocess
+import sys
+import tempfile
+from importlib.metadata import version
+from pathlib import Path
+from statistics import mean
+
+import cv2
+import torch
+import yaml
+from ultralytics.cfg import get_cfg
+from ultralytics.nn.tasks import DetectionModel
+from ultralytics.utils.torch_utils import init_seeds
+
+from check_joint_transfer import update
+from check_teacher_alignment import BEST_SHA, REPO, ROOT, prepare_teacher, state_digest
+from paired_pilot import clean_score, evaluate_conditions, make_plan, write_checkpoint
+from train_baseline import save_json
+
+
+COUNTS = ("clean_views", "mild_views", "moderate_views", "covered_boxes", "anchors")
+ARMS = {"control": "TRANSFER_PILOT_S0_CONTROL", "uniform": "TRANSFER_PILOT_S0_UNIFORM"}
+
+
+def coefficient(arm, epoch):
+    # Five supervised epochs, then ten equal increments to 0.5 per divergence.
+    return 0.0 if arm == "control" else 0.5 * min(1., max(0., (epoch - 5) / 10))
+
+
+def fit(arm, teacher, criterion, root, out, labels, epochs, data_yaml, names, val_count, cfg, expected_initial):
+    init_seeds(0, deterministic=True)
+    student = DetectionModel(cfg["model"], nc=len(names), verbose=False).cuda().train()
+    student.args = get_cfg(overrides={**cfg, "epochs": len(epochs), "batch": 4, "amp": False,
+        "lr0": 0.001, "lrf": 1., "momentum": 0.937, "weight_decay": 0., "warmup_epochs": 0,
+        "nbs": 4, "scale": 0., "translate": 0., "seed": 0})
+    initial = state_digest(student)
+    if expected_initial is not None and initial != expected_initial:
+        raise RuntimeError("Student initialization differs from step 14")
+    optimizer = torch.optim.SGD(student.parameters(), lr=0.001, momentum=0.937)
+    exposure = hashlib.sha256()
+    best = -1.
+    history = []
+    steps = 0
+    with (out / "steps.jsonl").open("x", encoding="utf-8") as log:
+        for draws in epochs:
+            epoch = draws[0]["epoch"]
+            weight = coefficient(arm, epoch)
+            totals = dict.fromkeys(COUNTS, 0)
+            for offset in range(0, len(draws), 4):
+                group = draws[offset:offset + 4]
+                row = update(student, optimizer, teacher, criterion, root, labels, group, weight)
+                steps += 1
+                for key in COUNTS:
+                    totals[key] += row[key]
+                exposure.update(json.dumps([row[k] for k in COUNTS]).encode() + b"\n")
+                log.write(json.dumps({**row, "step": steps, "kd_weight": weight}) + "\n")
+            log.flush()
+            expected_mild = sum(s["fracture"] and s["severity"] == "mild" for s in draws)
+            expected_moderate = sum(s["fracture"] and s["severity"] == "moderate" for s in draws)
+            if (totals["clean_views"], totals["mild_views"], totals["moderate_views"]) != (
+                    len(draws), expected_mild, expected_moderate):
+                raise RuntimeError("Epoch exposure differs from the archived plan")
+            last = out / "last.pt"
+            write_checkpoint(last, student, names, epoch)
+            score = clean_score(last, data_yaml, val_count, out / "epoch_validation", cfg)
+            if score > best:
+                best, best_epoch = score, epoch
+                shutil.copyfile(last, out / "best.pt")
+            row = dict(epoch=epoch, steps=steps, kd_weight=weight, best_epoch=best_epoch,
+                       clean_map50_95=score, **totals)
+            history.append(row)
+            with (out / "epochs.jsonl").open("a", encoding="utf-8") as stream:
+                stream.write(json.dumps(row) + "\n")
+            print(f"Pilot {arm} epoch {epoch}/{len(epochs)} mAP50-95 {score:.5f} steps {steps}", flush=True)
+    return dict(initial_sha256=initial, final_sha256=state_digest(student), steps=steps,
+                exposure_sha256=exposure.hexdigest(), best_epoch=best_epoch, best_clean_map50_95=best,
+                epochs=history)
+
+
+def run(archive, out, arm, root=ROOT):
+    torch.set_num_threads(2)
+    cv2.setNumThreads(1)
+    policy = json.loads((REPO / "03_environment/paired_pilot.json").read_bytes())
+    cfg = json.loads((REPO / "03_environment/BL00.json").read_bytes())
+    ref = json.loads((REPO / "08_analysis/JOINT_TRANSFER_S0.json").read_bytes())
+    plan_ref = json.loads((REPO / "08_analysis/PAIRED_PILOT_S0.json").read_bytes())
+    if (policy["seed"], policy["epochs"], policy["batch"], policy["lr"], policy["momentum"],
+            policy["gradient_clip"], policy["mild_weight"]) != (0, 30, 4, 0.001, 0.937, 10., 0.5):
+        raise RuntimeError("Pilot settings differ from the frozen matched protocol")
+    save_json(out / "policy.json", {**policy, "precision": "FP32", "loss_scale": None, "arm": arm,
+              "kd_weight_by_epoch": [coefficient(arm, epoch) for epoch in range(1, 31)]})
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        teacher, criterion = prepare_teacher(archive, out, root, work)
+        if state_digest(teacher) != ref["teacher_state_sha256"]:
+            raise RuntimeError("Frozen teacher differs from step 14")
+        labels, epochs = make_plan(root, policy)
+        save_json(out / "plan.json", epochs)
+        plan_sha = hashlib.sha256((out / "plan.json").read_text(encoding="utf-8").encode()).hexdigest()
+        if plan_sha != plan_ref["plan_sha256"] or len(labels) != 1347:
+            raise RuntimeError("Unexpected seed-0 training plan")
+        data = yaml.safe_load((work / "audit/dataset_train_valid.yaml").read_text())
+        shutil.copytree(root / "valid", work / "valid", ignore=shutil.ignore_patterns("*.cache"))
+        data.update(path=str(work), train=str(root / "train/images"), val="valid/images")
+        data_yaml = work / "selection.yaml"
+        data_yaml.write_text(yaml.safe_dump(data))
+        val_count = len(list((work / "valid/images").iterdir()))
+        if val_count != 128:
+            raise RuntimeError("Unexpected validation size")
+        result = fit(arm, teacher, criterion, root, out, labels, epochs, data_yaml, data["names"],
+                     val_count, cfg, ref["initial_sha256"])
+        if (result["steps"] != 10110 or state_digest(teacher) != ref["teacher_state_sha256"]
+                or any(m.training for m in teacher.modules())
+                or any(p.requires_grad or p.grad is not None for p in teacher.parameters())):
+            raise RuntimeError("Unexpected update count or frozen teacher state")
+        del teacher, criterion
+        scores = evaluate_conditions(out / "best.pt", root, work, out / "evaluation", cfg, data.copy())
+        if len(scores) != 13 or abs(scores["clean"] - result["best_clean_map50_95"]) > 0.001:
+            raise RuntimeError("Incomplete evaluation or clean selection replay mismatch")
+        avg = mean(value for key, value in scores.items() if key != "clean")
+        if not all(math.isfinite(value) for value in scores.values()):
+            raise RuntimeError("Nonfinite validation score")
+        save_json(out / "summary.json", {**result, "scores": scores, "mean_corrupted_map50_95": avg})
+    save_json(out / "receipt.json", dict(stage=ARMS[arm], status="PASS", arm=arm, seed=0, precision="FP32",
+              source_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip(),
+              plan_sha256=plan_sha, teacher_state_sha256=ref["teacher_state_sha256"], checkpoint_sha256=BEST_SHA,
+              epochs=30, steps=result["steps"], exposure_sha256=result["exposure_sha256"],
+              best_epoch=result["best_epoch"], clean_map50_95=scores["clean"], mean_corrupted_map50_95=avg,
+              validation_images=val_count, gpu=torch.cuda.get_device_name(0), python=sys.version,
+              packages={k: version(k) for k in ("ultralytics", "torch", "torchvision", "numpy")}))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archive", type=Path)
+    parser.add_argument("out", type=Path)
+    parser.add_argument("arm", choices=ARMS)
+    args = parser.parse_args()
+    run(args.archive, args.out, args.arm)

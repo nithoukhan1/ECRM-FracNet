@@ -1,6 +1,6 @@
 # ECRM-FracNet
 
-ECRM-FracNet investigates whether separate reliability weights for fracture localization, family and variant recognition improve detection on the original HBFMID split. D03 spatial evaluation is complete. The matched augmentation pilots are complete for seeds 0 and 42. All six augmentation pilots are verified. The frozen-teacher and first student-update checks passed. Step 14 combines label and teacher supervision. Start with the [progress tracker](00_management/TRACKER.md) and [decision log](00_management/DECISIONS.md).
+ECRM-FracNet investigates whether separate reliability weights for fracture localization, family and variant recognition improve detection on the original HBFMID split. D03 spatial evaluation is complete. The matched augmentation pilots are complete for seeds 0 and 42. All six augmentation pilots are verified. The frozen-teacher and first student-update checks passed. Joint label and teacher training passed on Kaggle. Step 15 tests its validation performance. Start with the [progress tracker](00_management/TRACKER.md) and [decision log](00_management/DECISIONS.md).
 
 ## Step 1 · Verify the Kaggle input
 
@@ -62,6 +62,10 @@ Import the [student transfer notebook](06_notebooks/ECRM_Student_Transfer_S0.ipy
 ## Step 14 · Combine fracture labels and teacher targets
 
 Import the [joint transfer notebook](06_notebooks/ECRM_Joint_Transfer_S0.ipynb). Attach `nithoukhan2/hbfmid` and `nithoukhan1/bl00-result-package`. Select T4, enable Internet and choose **Save Version → Save & Run All**. Both students train for two epochs on the same 16 training images. One uses the labels alone and the other adds the frozen teacher's class and box targets. After `JOINT_TRANSFER_S0 PASS`, save the executed notebook and `JOINT_TRANSFER_S0_results.zip` under `07_runs/JOINT_TRANSFER_S0/` and retain the saved version URL.
+
+## Step 15 · Compare supervised and teacher-trained students
+
+Run the [supervised control notebook](06_notebooks/ECRM_Transfer_Pilot_S0_Control.ipynb) and the [uniform-transfer notebook](06_notebooks/ECRM_Transfer_Pilot_S0_Uniform.ipynb) as two separate Kaggle saved versions. Both use `nithoukhan2/hbfmid` and `nithoukhan1/bl00-result-package`, one T4, Internet enabled and **Save Version → Save & Run All**. Each runs 30 FP32 epochs, selects one checkpoint on clean validation and evaluates 12 fixed corruptions. Keep the cells as supplied. Save the executed notebook, result ZIP and version URL for each arm in `07_runs/TRANSFER_PILOT_S0/CONTROL/` or `07_runs/TRANSFER_PILOT_S0/UNIFORM/`. Both runs start from scratch. The uniform notebook does not require the control output as input.
 
 ## Where records live
 

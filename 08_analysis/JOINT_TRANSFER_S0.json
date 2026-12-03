@@ -1,0 +1,39 @@
+{
+  "stage": "JOINT_TRANSFER_S0",
+  "status": "PASS",
+  "seed": 0,
+  "precision": "FP32",
+  "source_commit": "d6dff3642c3e146b84a982c11f6324ee8eef2794",
+  "teacher_state_sha256": "6a174f4ffe0c1193b5b99030b523cabca22e993985a679aa927939ea76efc2f3",
+  "checkpoint_sha256": "2c9424fc014dd9224444302e9f7eb2456e7b428e0387485af28277ad7281fd2d",
+  "epochs_per_arm": 2,
+  "steps_per_arm": 8,
+  "images": 16,
+  "exposure_per_arm": {
+    "clean_views": 32,
+    "mild_views": 20,
+    "moderate_views": 8,
+    "covered_boxes": 28,
+    "anchors": 280
+  },
+  "checkpoint_reload": true,
+  "torch": "2.11.0+cu130",
+  "gpu": "Tesla T4",
+  "archive_sha256": "0cebcd2af81b3333a49cad357443e9b4e0448a435a49e314623240877a59840a",
+  "notebook_sha256": "4ce39d6a714b8b2f22559635bd08e73a94836df28a37026e0b681dc4bef56ab9",
+  "verified_member_hashes": 8,
+  "plan_sha256": "d57ccc166353d8d0bfe393ca653e3132143185caa9cb1bc8ecab0ba12b2f7cb3",
+  "initial_sha256": "5925406be1ae26b4b3cd3d4b70b3936253628cbd64792d854ed2c56938583615",
+  "arms": {
+    "supervised": {
+      "kd_weight": 0.0,
+      "final_sha256": "a7c78fd53b6caebea2871639b491615a42828bdf6779d4288452e541e8f7c617",
+      "checkpoint_sha256": "7b603f1e49cd337a81acae8fdb75ffdff00ec674169ceda69d31c1441cf97862"
+    },
+    "uniform_transfer": {
+      "kd_weight": 0.5,
+      "final_sha256": "81a6f5ebb631d8985f0d4106d3c19f9215ecf7ae86cf270c9bad4073b29d27c6",
+      "checkpoint_sha256": "1b917fdd583494b9dd9cda5cc3f4158be752a6c73584bd132f7991b2aeca5226"
+    }
+  }
+}
