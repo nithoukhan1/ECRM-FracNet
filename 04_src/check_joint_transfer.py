@@ -18,7 +18,7 @@ from check_teacher_alignment import BEST_SHA, REPO, ROOT, prepare_teacher, state
 from train_baseline import save_json
 
 
-def update(student, optimizer, teacher, criterion, root, labels, draws, kd_weight):
+def update(student, optimizer, teacher, criterion, root, labels, draws, kd_weight, *, transfer_terms="both"):
     clean_items = []
     groups = {"mild": [], "moderate": []}
     for index, draw in enumerate(draws):
@@ -62,7 +62,14 @@ def update(student, optimizer, teacher, criterion, root, labels, draws, kd_weigh
                     anchor_count += count
     leaf = torch.stack(leaf_terms).mean() if leaf_terms else zero
     box = torch.stack(box_terms).mean() if box_terms else zero
-    loss = clean_loss + 0.5 * mild_loss + kd_weight * (leaf + box)
+    if transfer_terms not in ("both", "leaf", "box"):
+        raise ValueError(f"Unknown transfer terms: {transfer_terms}")
+    kd_loss = leaf + box
+    if kd_weight and transfer_terms == "leaf":
+        kd_loss = leaf
+    elif kd_weight and transfer_terms == "box":
+        kd_loss = box
+    loss = clean_loss + 0.5 * mild_loss + kd_weight * kd_loss
     parts = dict(clean=float(clean_loss.detach()), mild=float(mild_loss.detach()),
                  leaf=float(leaf.detach()), box=float(box.detach()), total=float(loss.detach()))
     if not all(math.isfinite(v) and v >= -1e-5 for v in parts.values()):

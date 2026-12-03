@@ -60,3 +60,6 @@
 !/04_src/transfer_pilot.py
 !/06_notebooks/ECRM_Transfer_Pilot_S0_Control.ipynb
 !/06_notebooks/ECRM_Transfer_Pilot_S0_Uniform.ipynb
+!/08_analysis/TRANSFER_PILOT_S0.json
+!/06_notebooks/ECRM_Transfer_Pilot_S0_Leaf_Only.ipynb
+!/06_notebooks/ECRM_Transfer_Pilot_S0_Box_Only.ipynb

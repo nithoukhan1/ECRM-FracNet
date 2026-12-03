@@ -25,7 +25,8 @@ from train_baseline import save_json
 
 
 COUNTS = ("clean_views", "mild_views", "moderate_views", "covered_boxes", "anchors")
-ARMS = {"control": "TRANSFER_PILOT_S0_CONTROL", "uniform": "TRANSFER_PILOT_S0_UNIFORM"}
+TERMS = {"control": "both", "uniform": "both", "leaf_only": "leaf", "box_only": "box"}
+ARMS = {name: f"TRANSFER_PILOT_S0_{name.upper()}" for name in TERMS}
 
 
 def coefficient(arm, epoch):
@@ -54,12 +55,15 @@ def fit(arm, teacher, criterion, root, out, labels, epochs, data_yaml, names, va
             totals = dict.fromkeys(COUNTS, 0)
             for offset in range(0, len(draws), 4):
                 group = draws[offset:offset + 4]
-                row = update(student, optimizer, teacher, criterion, root, labels, group, weight)
+                row = update(student, optimizer, teacher, criterion, root, labels, group, weight,
+                             transfer_terms=TERMS[arm])
                 steps += 1
                 for key in COUNTS:
                     totals[key] += row[key]
                 exposure.update(json.dumps([row[k] for k in COUNTS]).encode() + b"\n")
-                log.write(json.dumps({**row, "step": steps, "kd_weight": weight}) + "\n")
+                log.write(json.dumps({**row, "step": steps, "kd_weight": weight,
+                                      "leaf_weight": 0. if TERMS[arm] == "box" else weight,
+                                      "box_weight": 0. if TERMS[arm] == "leaf" else weight}) + "\n")
             log.flush()
             expected_mild = sum(s["fracture"] and s["severity"] == "mild" for s in draws)
             expected_moderate = sum(s["fracture"] and s["severity"] == "moderate" for s in draws)
@@ -93,7 +97,7 @@ def run(archive, out, arm, root=ROOT):
     if (policy["seed"], policy["epochs"], policy["batch"], policy["lr"], policy["momentum"],
             policy["gradient_clip"], policy["mild_weight"]) != (0, 30, 4, 0.001, 0.937, 10., 0.5):
         raise RuntimeError("Pilot settings differ from the frozen matched protocol")
-    save_json(out / "policy.json", {**policy, "precision": "FP32", "loss_scale": None, "arm": arm,
+    save_json(out / "policy.json", {**policy, "precision": "FP32", "loss_scale": None, "arm": arm, "transfer_terms": TERMS[arm],
               "kd_weight_by_epoch": [coefficient(arm, epoch) for epoch in range(1, 31)]})
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
@@ -119,6 +123,10 @@ def run(archive, out, arm, root=ROOT):
                 or any(m.training for m in teacher.modules())
                 or any(p.requires_grad or p.grad is not None for p in teacher.parameters())):
             raise RuntimeError("Unexpected update count or frozen teacher state")
+        if arm in ("leaf_only", "box_only"):
+            reference = json.loads((REPO / "08_analysis/TRANSFER_PILOT_S0.json").read_bytes())["arms"]["control"]
+            if result["exposure_sha256"] != reference["exposure_sha256"]:
+                raise RuntimeError("Per-step exposure counts differ from the saved step-15 control")
         del teacher, criterion
         scores = evaluate_conditions(out / "best.pt", root, work, out / "evaluation", cfg, data.copy())
         if len(scores) != 13 or abs(scores["clean"] - result["best_clean_map50_95"]) > 0.001:

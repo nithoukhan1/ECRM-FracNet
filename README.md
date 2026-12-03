@@ -1,6 +1,6 @@
 # ECRM-FracNet
 
-ECRM-FracNet investigates whether separate reliability weights for fracture localization, family and variant recognition improve detection on the original HBFMID split. D03 spatial evaluation is complete. The matched augmentation pilots are complete for seeds 0 and 42. All six augmentation pilots are verified. The frozen-teacher and first student-update checks passed. Joint label and teacher training passed on Kaggle. Step 15 tests its validation performance. Start with the [progress tracker](00_management/TRACKER.md) and [decision log](00_management/DECISIONS.md).
+ECRM-FracNet investigates whether separate reliability weights for fracture localization, family and variant recognition improve detection on the original HBFMID split. D03 spatial evaluation is complete. The matched augmentation pilots are complete for seeds 0 and 42. All six augmentation pilots are verified. The frozen-teacher and first student-update checks passed. Joint label and teacher training passed on Kaggle. The step-15 uniform-transfer student trailed the matched supervised control at seed 0. Step 16 tests the two teacher losses separately. Start with the [progress tracker](00_management/TRACKER.md) and [decision log](00_management/DECISIONS.md).
 
 ## Step 1 · Verify the Kaggle input
 
@@ -66,6 +66,10 @@ Import the [joint transfer notebook](06_notebooks/ECRM_Joint_Transfer_S0.ipynb).
 ## Step 15 · Compare supervised and teacher-trained students
 
 Run the [supervised control notebook](06_notebooks/ECRM_Transfer_Pilot_S0_Control.ipynb) and the [uniform-transfer notebook](06_notebooks/ECRM_Transfer_Pilot_S0_Uniform.ipynb) as two separate Kaggle saved versions. Both use `nithoukhan2/hbfmid` and `nithoukhan1/bl00-result-package`, one T4, Internet enabled and **Save Version → Save & Run All**. Each runs 30 FP32 epochs, selects one checkpoint on clean validation and evaluates 12 fixed corruptions. Keep the cells as supplied. Save the executed notebook, result ZIP and version URL for each arm in `07_runs/TRANSFER_PILOT_S0/CONTROL/` or `07_runs/TRANSFER_PILOT_S0/UNIFORM/`. Both runs start from scratch. The uniform notebook does not require the control output as input.
+
+## Step 16 · Separate class and box transfer
+
+Use the [class-only notebook](06_notebooks/ECRM_Transfer_Pilot_S0_Leaf_Only.ipynb) and [box-only notebook](06_notebooks/ECRM_Transfer_Pilot_S0_Box_Only.ipynb) as separate Kaggle saved versions. For each, attach `nithoukhan2/hbfmid` and `nithoukhan1/bl00-result-package`, select T4, enable Internet and choose **Save Version → Save & Run All**. Leave the cells as supplied. The 30-epoch students use the original step-15 training plan and are checked against its exposure digest. Save each executed notebook, result ZIP and saved version URL in `07_runs/TRANSFER_PILOT_S0/LEAF_ONLY/` or `07_runs/TRANSFER_PILOT_S0/BOX_ONLY/`.
 
 ## Where records live
 
