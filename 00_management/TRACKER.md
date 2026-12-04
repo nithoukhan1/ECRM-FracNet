@@ -1,6 +1,6 @@
 # ECRM-FracNet progress
 
-Current milestone: **P06 seed-0 four-arm comparison complete. P07 begins with a frozen-teacher reliability audit**. Full study training runs completed: **1**. 30-epoch pilot detectors completed on Kaggle: **10** (six augmentation and four transfer models). The nearest-method review remains open.
+Current milestone: **P07 teacher-weight audit verified on Kaggle. Next development milestone is P05, the supervised compositional head and its matched flat control**. Full study training runs completed: **1**. 30-epoch pilot detectors completed on Kaggle: **10** (six augmentation and four transfer models). The nearest-method review remains open.
 
 | Phase | Deliverable | Status | Evidence or exit condition |
 |---|---|---|---|
@@ -11,7 +11,7 @@ Current milestone: **P06 seed-0 four-arm comparison complete. P07 begins with a 
 | P04 | Error diagnostics and novelty review | D01–D03 complete; N00 partial | [D03 paired results](../08_analysis/BL00_D03.json). Spatial sensitivity supports a matched augmentation pilot. Clean variant-confusion criterion unmet. Full HECC novelty audit pending. |
 | P05 | Compositional head | Pending | Native parity, tests and matched head controls |
 | P06 | Paired views and flat teacher transfer | Augmentation controls piloted | C05/C06 verified at seeds 0 and 42. Clean repeat verified at both seeds. Teacher alignment verified on the T4. Isolated student update verified on Kaggle. Joint update check verified. The four-arm seed-0 comparison favored the supervised control. |
-| P07 | Hierarchical reliability weighting | Engineering audit in progress | Full method versus uniform, shared and non-nested controls |
+| P07 | Hierarchical reliability weighting | Teacher weights audited on the training split | Student training with these weights and comparisons against uniform, shared and non-nested controls remain open |
 | P08 | Model selection | Pending | Frozen validation decision and rationale |
 | P09 | Repeated seeds and efficiency | Pending | Paired runs and student-only profiling |
 | P10 | Frozen publisher test evaluation | Pending | Model list and protocol locked before test inference |
@@ -19,9 +19,25 @@ Current milestone: **P06 seed-0 four-arm comparison complete. P07 begins with a 
 
 ## How to read project progress
 
-The first sixteen numbered Kaggle workflow steps are complete. Step 15 has a partial control notebook export and a complete result ZIP. D01 was a separate local analysis of saved predictions. The 12 research milestones above cover the full study. Three are verified (P01–P03), four are drafted or partly complete (P00, P04, P06, P07), and five are pending (P05, P08–P11). There is one full-budget detector and ten 30-epoch pilot detectors. The FP32 and AMP engineering fixtures are separate.
+The first seventeen numbered Kaggle workflow steps are complete. Step 15 has a partial control notebook export and a complete result ZIP. D01 was a separate local analysis of saved predictions. The 12 research milestones above cover the full study. Three are verified (P01–P03), four are drafted or partly complete (P00, P04, P06, P07), and five are pending (P05, P08–P11). There is one full-budget detector and ten 30-epoch pilot detectors. The FP32 and AMP engineering fixtures are separate.
 
 An epoch visits all 1,347 original training images once. The pilot budget was fixed at 30 epochs to screen augmentation choices at equal cost before longer comparisons. Each pilot uses 40,410 primary image presentations and 10,110 optimizer updates. The checkpoint with highest clean validation mAP50–95 is selected, with the earliest epoch breaking ties. The budget does not establish convergence. The 300-epoch BL00 baseline uses a different optimizer schedule and batch configuration.
+
+### From baseline to the final comparison
+
+| Kaggle step | Question answered |
+|---|---|
+| 1–3 | Are the data and GPU setup reproducible, and how well does ordinary YOLO11n perform at 300 epochs? |
+| 4–5 | Where does this baseline lose performance when validation images are degraded? D01 also examined clean predictions locally. |
+| 6–7 | Can we make paired image views and update the detector with finite gradients on the training hardware? |
+| 8–11 | Does selecting the region to perturb beat whole-image augmentation or an extra clean view at the same 30-epoch budget? Six models cover three choices and two seeds. |
+| 12–14 | Do the teacher and student refer to the same image locations, and can the student learn jointly from labels and teacher outputs? |
+| 15–16 | Does copying class scores, boxes, or both beat the supervised control? All three scored lower on the seed-0 corruption mean. |
+| 17 | Can we compute separate reliability weights for location, family and variant? The saved forward-only audit passed. |
+
+The full detector still needs a direct test. The next development recommendation is P05. Implement the family and conditional-variant head, verify the ten output scores and student gradients, and compare flat and compositional students under the same supervised region-selective policy. Freeze the comparison and clean-performance margin before training. In parallel with P05, complete the nearest-method review and document what differs from the closest HBFMID hierarchy method.
+
+The following comparison isolates weighting. Hold the head, teacher targets, image draws, initialization, budget and checkpoint rule fixed. Compare supervised learning alone, uniform teacher weights, a shared reliability weight and the proposed separate weights. Include the planned simple head-plus-flat-transfer reference to test the value of integrating the hierarchy. Carry the supported candidate and matched controls into full-budget paired seeds, measure student-only inference cost, then lock the choices before scoring the 64 publisher test images. If the added components give no reproducible gain, retain the simpler supported model and report the negative comparisons.
 
 ## Run log
 
@@ -156,6 +172,12 @@ Entries are percentages at IoU 0.50–0.95. Corrupted scores average the same 12
 ### Step 17 local engineering check
 
 The FP32 audit ran locally with the pinned Ultralytics wheel and the verified BL00 teacher on the full 1,347-image training split. It reproduced the first seed-0 epoch's image order and perturbation draws. All 1,494 fracture instances had matched teacher locations (14,940 anchors). Of 11,400 candidate paired-variant anchors, 11,253 passed the declared denominator checks. Identical-view, disjoint-box and invalid-denominator arithmetic checks passed on explicit examples. These training-set counts are a local engineering reference for the saved Kaggle run. There were zero optimizer updates.
+
+### Step 17 saved Kaggle audit
+
+The executed notebook and archive in `07_runs/RELIABILITY_AUDIT_S0/` passed local verification. Notebook cells matched the template, the printed archive digest matched the download, and the CRC and six member hashes passed. The dataset fingerprint, frozen teacher identity, first epoch of the archived control plan, fracture classes and rows matched their local references. Recomputed all reported distributions by class, perturbation, severity and region from the saved weights. All weights were bounded and every valid variant weight was at most its family weight.
+
+All 1,494 training fracture instances had matched locations. Of 11,400 candidate variant locations, 11,253 had valid conditional scores. No student was trained and no validation or test AP was measured. See the [verified audit record](../08_analysis/RELIABILITY_AUDIT_S0.json) for counts, averages and file digests. Saved Kaggle version URL unrecorded.
 
 ### BL00 selection and clean error analysis
 

@@ -1,0 +1,57 @@
+{
+  "stage": "RELIABILITY_AUDIT_S0",
+  "status": "PASS",
+  "seed": 0,
+  "training_epochs": 0,
+  "source_commit": "0e66503b098c0dd8d9e3dc54299d7eb85ae71722",
+  "checkpoint_sha256": "2c9424fc014dd9224444302e9f7eb2456e7b428e0387485af28277ad7281fd2d",
+  "teacher_state_sha256": "6a174f4ffe0c1193b5b99030b523cabca22e993985a679aa927939ea76efc2f3",
+  "plan_sha256": "c6717145c8c521d2e814e499270cf86038ffef0ff5dd33136e028d1f2720960d",
+  "training_images": 1347,
+  "fracture_instances": 1494,
+  "covered_instances": 1494,
+  "eligible_anchors": 14940,
+  "variant_candidate_anchors": 11400,
+  "variant_valid_anchors": 11253,
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "precision": "FP32",
+  "archive_sha256": "b3dc6ce5ef5352d4f3181ff191064153891ec6b7ff05e14699cec4905056350b",
+  "notebook_sha256": "e7b4afb7b3500c552445452b1e99438180d44b5ce5539bbd2fa8ba1e86eda457",
+  "verified_member_hashes": 6,
+  "per_instance_summary": {
+    "fractures": 1494,
+    "covered": 1494,
+    "box": {
+      "instances": 1494,
+      "mean": 0.8254411001760796,
+      "q10": 0.7220928412675858,
+      "median": 0.8459969550371169,
+      "q90": 0.9108052688837052,
+      "fraction_below_0_1": 0,
+      "weight_sum": 1233.209003663063,
+      "effective_instances": 1477.108058490498
+    },
+    "family": {
+      "instances": 1494,
+      "mean": 0.5909030209514791,
+      "q10": 0.40854454435408116,
+      "median": 0.6155888117849826,
+      "q90": 0.7286367264389992,
+      "fraction_below_0_1": 0.0033467202141900937,
+      "weight_sum": 882.8091133015097,
+      "effective_instances": 1426.7353746142476
+    },
+    "variant": {
+      "instances": 1135,
+      "mean": 0.586651990150099,
+      "q10": 0.40284723341464995,
+      "median": 0.6172417551279068,
+      "q90": 0.7189896011352539,
+      "fraction_below_0_1": 0.0052863436123348016,
+      "weight_sum": 665.8500088203623,
+      "effective_instances": 1082.5206314818058
+    }
+  },
+  "kaggle_saved_version_url": null
+}
