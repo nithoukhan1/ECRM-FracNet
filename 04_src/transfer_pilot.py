@@ -1,4 +1,4 @@
-"""Seed-0 matched FP32 pilot for uniform flat-teacher transfer."""
+"""Matched FP32 pilots for flat-teacher transfer."""
 import argparse
 import hashlib
 import json
@@ -36,15 +36,22 @@ def coefficient(arm, epoch):
 
 
 def fit(arm, teacher, criterion, root, out, labels, epochs, data_yaml, names, val_count, cfg, expected_initial,
-        *, weight_schedule=None):
-    init_seeds(0, deterministic=True)
+        *, weight_schedule=None, seed=0, expected_tensor_digest=None):
+    init_seeds(seed, deterministic=True)
     student = DetectionModel(cfg["model"], nc=len(names), verbose=False).cuda().train()
     student.args = get_cfg(overrides={**cfg, "epochs": len(epochs), "batch": 4, "amp": False,
         "lr0": 0.001, "lrf": 1., "momentum": 0.937, "weight_decay": 0., "warmup_epochs": 0,
-        "nbs": 4, "scale": 0., "translate": 0., "seed": 0})
+        "nbs": 4, "scale": 0., "translate": 0., "seed": seed})
     initial = state_digest(student)
     if expected_initial is not None and initial != expected_initial:
-        raise RuntimeError("Student initialization differs from step 14")
+        raise RuntimeError("Student initialization differs from the matched reference")
+    if expected_tensor_digest is not None:
+        # The archived augmentation runs hashed tensor bytes without parameter names.
+        tensors = hashlib.sha256()
+        for value in student.state_dict().values():
+            tensors.update(value.cpu().numpy().tobytes())
+        if tensors.hexdigest() != expected_tensor_digest:
+            raise RuntimeError("Scratch weights differ from the archived student seed")
     optimizer = torch.optim.SGD(student.parameters(), lr=0.001, momentum=0.937)
     exposure = hashlib.sha256()
     best = -1.
@@ -89,16 +96,17 @@ def fit(arm, teacher, criterion, root, out, labels, epochs, data_yaml, names, va
                 epochs=history)
 
 
-def run(archive, out, arm, root=ROOT):
+def run(archive, out, arm, root=ROOT, *, seed=0, matched_initial=None):
     torch.set_num_threads(2)
     cv2.setNumThreads(1)
     policy = json.loads((REPO / "03_environment/paired_pilot.json").read_bytes())
     cfg = json.loads((REPO / "03_environment/BL00.json").read_bytes())
     ref = json.loads((REPO / "08_analysis/JOINT_TRANSFER_S0.json").read_bytes())
-    plan_ref = json.loads((REPO / "08_analysis/PAIRED_PILOT_S0.json").read_bytes())
     if (policy["seed"], policy["epochs"], policy["batch"], policy["lr"], policy["momentum"],
             policy["gradient_clip"], policy["mild_weight"]) != (0, 30, 4, 0.001, 0.937, 10., 0.5):
         raise RuntimeError("Pilot settings differ from the frozen matched protocol")
+    policy["seed"] = seed
+    plan_ref = json.loads((REPO / f"08_analysis/PAIRED_PILOT_S{seed}.json").read_bytes())
     schedule = [coefficient(arm, epoch) for epoch in range(1, 31)]
     if arm == "constant_box":
         weighted_ref = json.loads((REPO / "08_analysis/WEIGHTED_BOX_S0.json").read_bytes())
@@ -120,7 +128,7 @@ def run(archive, out, arm, root=ROOT):
         save_json(out / "plan.json", epochs)
         plan_sha = hashlib.sha256((out / "plan.json").read_text(encoding="utf-8").encode()).hexdigest()
         if plan_sha != plan_ref["plan_sha256"] or len(labels) != 1347:
-            raise RuntimeError("Unexpected seed-0 training plan")
+            raise RuntimeError(f"Unexpected seed-{seed} training plan")
         data = yaml.safe_load((work / "audit/dataset_train_valid.yaml").read_text())
         shutil.copytree(root / "valid", work / "valid", ignore=shutil.ignore_patterns("*.cache"))
         data.update(path=str(work), train=str(root / "train/images"), val="valid/images")
@@ -130,12 +138,14 @@ def run(archive, out, arm, root=ROOT):
         if val_count != 128:
             raise RuntimeError("Unexpected validation size")
         result = fit(arm, teacher, criterion, root, out, labels, epochs, data_yaml, data["names"],
-                     val_count, cfg, ref["initial_sha256"], weight_schedule=schedule)
+                     val_count, cfg, ref["initial_sha256"] if seed == 0 else matched_initial,
+                     weight_schedule=schedule, seed=seed,
+                     expected_tensor_digest=plan_ref["arms"]["C06"]["initial_sha256"] if seed == 42 else None)
         if (result["steps"] != 10110 or state_digest(teacher) != ref["teacher_state_sha256"]
                 or any(m.training for m in teacher.modules())
                 or any(p.requires_grad or p.grad is not None for p in teacher.parameters())):
             raise RuntimeError("Unexpected update count or frozen teacher state")
-        if arm in ("leaf_only", "box_only", "weighted_box", "constant_box"):
+        if seed == 0 and arm in ("leaf_only", "box_only", "weighted_box", "constant_box"):
             reference = json.loads((REPO / "08_analysis/TRANSFER_PILOT_S0.json").read_bytes())["arms"]["control"]
             if result["exposure_sha256"] != reference["exposure_sha256"]:
                 raise RuntimeError("Per-step exposure counts differ from the saved step-15 control")
@@ -146,7 +156,7 @@ def run(archive, out, arm, root=ROOT):
         avg = mean(value for key, value in scores.items() if key != "clean")
         if not all(math.isfinite(value) for value in scores.values()):
             raise RuntimeError("Nonfinite validation score")
-        if arm in ("weighted_box", "constant_box"):
+        if seed == 0 and arm in ("weighted_box", "constant_box"):
             if [e["clean_map50_95"] for e in result["epochs"][:5]] != reference["clean_learning_curve"][:5]:
                 raise RuntimeError("Supervised warm-up differs from the matched control")
             box_ref = json.loads((REPO / "08_analysis/TRANSFER_COMPONENTS_S0.json").read_bytes())["arms"]["box_only"]
@@ -160,7 +170,7 @@ def run(archive, out, arm, root=ROOT):
             } for name, prior in comparators.items()}
             save_json(out / "comparisons.json", comparisons)
         save_json(out / "summary.json", {**result, "scores": scores, "mean_corrupted_map50_95": avg})
-    save_json(out / "receipt.json", dict(stage=ARMS[arm], status="PASS", arm=arm, seed=0, precision="FP32",
+    save_json(out / "receipt.json", dict(stage=f"TRANSFER_PILOT_S{seed}_{arm.upper()}", status="PASS", arm=arm, seed=seed, precision="FP32",
               source_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip(),
               plan_sha256=plan_sha, teacher_state_sha256=ref["teacher_state_sha256"], checkpoint_sha256=BEST_SHA,
               epochs=30, steps=result["steps"], exposure_sha256=result["exposure_sha256"],

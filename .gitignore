@@ -75,3 +75,5 @@
 !/08_analysis/WEIGHTED_BOX_S0.json
 !/06_notebooks/ECRM_Constant_Box_S0.ipynb
 !/08_analysis/CONSTANT_BOX_S0.json
+!/04_src/replicate_box.py
+!/06_notebooks/ECRM_Transfer_Replication_S42.ipynb
