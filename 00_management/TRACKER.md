@@ -76,7 +76,7 @@ Local precision diagnostic replayed the Kaggle fixture on the GTX 1660 Ti. Both 
 | Joint supervised and teacher training, seed 0 | PASS, locally verified | [Step-14 hashes and result](../08_analysis/JOINT_TRANSFER_S0.json). Two epochs per arm on 16 training images. |
 | Transfer validation pilot, seed 0 | Both result ZIPs verified | [Scores, per-condition differences and provenance](../08_analysis/TRANSFER_PILOT_S0.json). Control notebook output ends at epoch 25. |
 | Class-only and box-only transfer pilots, seed 0 | Both saved runs verified | [Four-arm comparison, interactions and archive hashes](../08_analysis/TRANSFER_COMPONENTS_S0.json). |
-| Frozen-teacher reliability audit, seed 0 | Kaggle pending | Forward passes on the original training split with one frozen C06 draw per image. |
+| Frozen-teacher reliability audit, seed 0 | Full local check passed; Kaggle pending | Forward passes on the original training split with one frozen C06 draw per image. |
 
 The verified files are under `07_runs/ENG00/AMP/`. ZIP SHA-256 `3650d282ad7dd19f3a37af9e32dbe711b948455a84973a3d89277848e78210b4`. Executed notebook SHA-256 `c1455636859e7b7c7b9b6216c8772e5c59d9825d569f1014f6a1905725a90b95`. Notebook cell text, printed ZIP hash, archive CRC and all four member hashes in the manifest matched. Saved version URL unrecorded.
 
@@ -152,6 +152,10 @@ The two executed notebooks in `07_runs/TRANSFER_PILOT_S0/LEAF_ONLY/` and `BOX_ON
 | Both transfer terms | 22 | 31.03 | 25.96 | 26.48 | 21.53 |
 
 Entries are percentages at IoU 0.50–0.95. Corrupted scores average the same 12 fixed validation conditions. The interaction (both − class − box + supervised) is −2.12 percentage points on the primary corrupted endpoint and +0.32 on clean. For the corresponding nine-fracture macro outcomes, it is −3.46 and −0.40 points. The older control notebook output ends at epoch 25; its ZIP contains the full metrics.
+
+### Step 17 local engineering check
+
+The FP32 audit ran locally with the pinned Ultralytics wheel and the verified BL00 teacher on the full 1,347-image training split. It reproduced the first seed-0 epoch's image order and perturbation draws. All 1,494 fracture instances had matched teacher locations (14,940 anchors). Of 11,400 candidate paired-variant anchors, 11,253 passed the declared denominator checks. Identical-view, disjoint-box and invalid-denominator arithmetic checks passed on explicit examples. These training-set counts are a local engineering reference for the saved Kaggle run. There were zero optimizer updates.
 
 ### BL00 selection and clean error analysis
 
