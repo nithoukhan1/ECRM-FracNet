@@ -1,6 +1,6 @@
 # ECRM-FracNet progress
 
-Current milestone: **Step 20 verified. The seed-0 selective-weight student passed the comparison against constant weighting. The next research question is replication with a different student seed.** Full-budget detectors completed: **1**. Completed 30-epoch pilot detectors: **14** (six augmentation, six teacher-transfer and two head-comparison models). The nearest-method review remains open.
+Current milestone: **Step 20 verified. The seed-0 selective-weight student passed the comparison against constant weighting. Step 21 is ready for a matched seed-42 replication.** Full-budget detectors completed: **1**. Completed 30-epoch pilot detectors: **14** (six augmentation, six teacher-transfer and two head-comparison models). The nearest-method review remains open.
 
 | Phase | Deliverable | Status | Evidence or exit condition |
 |---|---|---|---|
@@ -209,7 +209,7 @@ The notebook exported as `ECRM_Weighted_Box_S0.ipynb` in the local CONSTANT_BOX 
 | Constant-weight box transfer | 31.63 | 26.37 |
 | Selective box transfer | 36.92 | 31.67 |
 
-Selective minus constant was +5.30 percentage points on the primary corruption mean and +5.30 on clean validation. Selective led in all 12 conditions, which share the same 128 validation images. A separate seed is needed to assess training variability. The matched seed-42 replication is planned; no new training has been launched.
+Selective minus constant was +5.30 percentage points on the primary corruption mean and +5.30 on clean validation. Selective led in all 12 conditions, which share the same 128 validation images. A separate seed is needed to assess training variability. The [Step 21 Kaggle notebook](../06_notebooks/ECRM_Transfer_Replication_S42.ipynb) runs the three seed-42 students in one saved version. Awaiting Kaggle results.
 
 ### Step 17 saved Kaggle audit
 
