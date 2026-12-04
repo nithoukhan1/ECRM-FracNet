@@ -1,6 +1,6 @@
 # ECRM-FracNet
 
-ECRM-FracNet investigates whether separate reliability weights for fracture localization, family and variant recognition improve detection on the original HBFMID split. D03 spatial evaluation is complete. The matched augmentation pilots are complete for seeds 0 and 42. All six augmentation pilots are verified. The frozen-teacher and first student-update checks passed. Joint label and teacher training passed on Kaggle. The step-15 uniform-transfer student trailed the matched supervised control at seed 0. Step 16 found that neither isolated loss beat the control on mean corrupted AP. Step 17 verified the proposed teacher weights on all 1,494 training fracture instances. Step 18 found that the factorization-only head lost 9.58 points on its four-label primary endpoint. Step 19 retains the flat head and tests reliability-weighted box transfer. The full ECRM-FracNet comparison is pending. Start with the [progress tracker](00_management/TRACKER.md) and [decision log](00_management/DECISIONS.md).
+ECRM-FracNet investigates whether separate reliability weights for fracture localization, family and variant recognition improve detection on the original HBFMID split. D03 spatial evaluation is complete. The matched augmentation pilots are complete for seeds 0 and 42. All six augmentation pilots are verified. The frozen-teacher and first student-update checks passed. Joint label and teacher training passed on Kaggle. The step-15 uniform-transfer student trailed the matched supervised control at seed 0. Step 16 found that neither isolated loss beat the control on mean corrupted AP. Step 17 verified the proposed teacher weights on all 1,494 training fracture instances. Step 18 found that the factorization-only head lost 9.58 points on its four-label primary endpoint. Step 19 passed its seed-0 screen for reliability-weighted boxes. Step 20 tests whether a single fixed teacher-box weight can explain the gain. The full ECRM-FracNet comparison is pending. Start with the [progress tracker](00_management/TRACKER.md) and [decision log](00_management/DECISIONS.md).
 
 ## Step 1 · Verify the Kaggle input
 
@@ -94,6 +94,10 @@ Import [the CMH pilot notebook](06_notebooks/ECRM_CMH_Pilot_S0.ipynb), attach `n
 ## Step 19 · Test weighted teacher boxes on the flat student
 
 Import [the weighted-box notebook](06_notebooks/ECRM_Weighted_Box_S0.ipynb), attach `nithoukhan2/hbfmid` and `nithoukhan1/bl00-result-package`, enable Internet and select T4. Use **Save Version → Save & Run All**. Save the executed notebook, `TRANSFER_PILOT_S0_WEIGHTED_BOX_results.zip` and the saved version URL under `07_runs/TRANSFER_PILOT_S0/WEIGHTED_BOX/`. The report compares the same flat student with and without box reliability weighting and with the supervised reference.
+
+## Step 20 · Compare selective weighting with a constant box weight
+
+Import [the constant-box notebook](06_notebooks/ECRM_Constant_Box_S0.ipynb). Attach `nithoukhan2/hbfmid` and `nithoukhan1/bl00-result-package`, enable Internet, select a T4 and use **Save Version → Save & Run All**. The notebook trains one seed-0 flat student for 30 epochs with a fixed location-independent multiplier calibrated from Step 19 training losses. Save the executed notebook, `TRANSFER_PILOT_S0_CONSTANT_BOX_results.zip` and saved-version URL in `07_runs/TRANSFER_PILOT_S0/CONSTANT_BOX/`.
 
 ## Every later experiment
 

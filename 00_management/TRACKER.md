@@ -1,6 +1,6 @@
 # ECRM-FracNet progress
 
-Current milestone: **Step 18 verified. The factorization-only head missed its replication rule. Step 19 tests localization reliability with the flat head.** Full-budget detectors completed: **1**. Completed 30-epoch pilot detectors: **12** (six augmentation, four teacher-transfer and two head-comparison models). The nearest-method review remains open.
+Current milestone: **Step 19 verified. Selective box weighting passed its seed-0 screen. Step 20 tests constant box weighting at matched training-loss strength.** Full-budget detectors completed: **1**. Completed 30-epoch pilot detectors: **13** (six augmentation, five teacher-transfer and two head-comparison models). The nearest-method review remains open.
 
 | Phase | Deliverable | Status | Evidence or exit condition |
 |---|---|---|---|
@@ -11,7 +11,7 @@ Current milestone: **Step 18 verified. The factorization-only head missed its re
 | P04 | Error diagnostics and novelty review | D01–D03 complete; N00 partial | [D03 paired results](../08_analysis/BL00_D03.json). Spatial sensitivity supports a matched augmentation pilot. Clean variant-confusion criterion unmet. Full HECC novelty audit pending. |
 | P05 | Compositional head | Seed-0 comparison verified; factorization-only head parked | Four-label macro AP fell 9.58 points and overall clean AP fell 5.70. Auxiliary supervision remains untested. |
 | P06 | Paired views and flat teacher transfer | Augmentation controls piloted | C05/C06 verified at seeds 0 and 42. Clean repeat verified at both seeds. Teacher alignment verified on the T4. Isolated student update verified on Kaggle. Joint update check verified. The four-arm seed-0 comparison favored the supervised control. |
-| P07 | Hierarchical reliability weighting | Teacher weights audited on the training split | Student training with these weights and comparisons against uniform, shared and non-nested controls remain open |
+| P07 | Hierarchical reliability weighting | Localization component passed the seed-0 training screen | Constant-weight control ready. Independent-seed replication and family/variant-weighted training remain open. |
 | P08 | Model selection | Pending | Frozen validation decision and rationale |
 | P09 | Repeated seeds and efficiency | Pending | Paired runs and student-only profiling |
 | P10 | Frozen publisher test evaluation | Pending | Model list and protocol locked before test inference |
@@ -19,7 +19,7 @@ Current milestone: **Step 18 verified. The factorization-only head missed its re
 
 ## How to read project progress
 
-The first eighteen numbered Kaggle workflow steps are complete. Step 15 has a partial control notebook export and a complete result ZIP. D01 was a separate local analysis of saved predictions. The 12 research milestones above cover the full study. Three are verified (P01–P03), five are drafted or partly complete (P00, P04–P07), and four are pending (P08–P11). There is one full-budget detector and twelve 30-epoch pilot detectors. The FP32 and AMP engineering fixtures are separate.
+The first nineteen numbered Kaggle workflow steps are complete. Step 15 has a partial control notebook export and a complete result ZIP. D01 was a separate local analysis of saved predictions. The 12 research milestones above cover the full study. Three are verified (P01–P03), five are drafted or partly complete (P00, P04–P07), and four are pending (P08–P11). There is one full-budget detector and thirteen 30-epoch pilot detectors. The FP32 and AMP engineering fixtures are separate.
 
 An epoch visits all 1,347 original training images once. The pilot budget was fixed at 30 epochs to screen augmentation choices at equal cost before longer comparisons. Each pilot uses 40,410 primary image presentations and 10,110 optimizer updates. The checkpoint with highest clean validation mAP50–95 is selected, with the earliest epoch breaking ties. The budget does not establish convergence. The 300-epoch BL00 baseline uses a different optimizer schedule and batch configuration.
 
@@ -35,8 +35,9 @@ An epoch visits all 1,347 original training images once. The pilot budget was fi
 | 15–16 | Does copying class scores, boxes, or both beat the supervised control? All three scored lower on the seed-0 corruption mean. |
 | 17 | Can we compute separate reliability weights for location, family and variant? The saved forward-only audit passed. |
 | 18 | Does a family/variant head improve the four related labels under identical supervised training? Both advance criteria failed. |
+| 19 | Does selectively weighting teacher boxes improve flat-student detection? Both reference comparisons favored weighting and the clean guardrail passed. |
 
-The next Kaggle run tests one reliability weight on the flat detector. All other student and training settings match the earlier box-only transfer comparison. The full three-component detector, full-budget candidate comparisons and test-set scoring remain open. Complete the nearest-method review before drawing novelty claims.
+The next Kaggle run compares selective and constant box weights using the same seed-0 protocol. The full three-component detector, full-budget candidate comparisons and test-set scoring remain open. Complete the nearest-method review before drawing novelty claims.
 
 ## Run log
 
@@ -184,9 +185,17 @@ The [Kaggle pilot](../06_notebooks/ECRM_CMH_Pilot_S0.ipynb) trains fresh flat an
 
 The flat head selected epoch 30 and CMH selected epoch 23. At confidence 0.25 and IoU 0.50, the flat and CMH heads respectively missed 48 and 54 of 116 target-label boxes and made two and three within-family errors. This analysis cannot attribute the AP loss to subtype confusion alone.
 
-### Step 19 preparation
+### Step 19 saved Kaggle pilot
 
-The [weighted-box pilot](../06_notebooks/ECRM_Weighted_Box_S0.ipynb) trains one flat student for 30 FP32 epochs. Compare it with the archived box-only and supervised students that use the identical transfer-protocol forwards. A local GPU fixture verified the same warm-up update and exposure counts, bounded weights, finite updates, an unchanged teacher, and different student weights once the gate was activated. Kaggle results are pending.
+Both files in `07_runs/TRANSFER_PILOT_S0/WEIGHTED_BOX/` verified. The notebook source and printed ZIP digest, archive CRC and all 51 member hashes matched. Checked the dataset, teacher, initial weights, training plan, every update's exposure counts and loss equation, the 1,685-step supervised warm-up, checkpoint selection and all 13 condition summaries. Best checkpoint at epoch 29. Saved version URL unrecorded. See the [verified scores and training-loss calibration](../08_analysis/WEIGHTED_BOX_S0.json).
+
+| Seed-0 flat student | Clean mAP50–95 (%) | Mean across 12 corruptions (%) |
+|---|---:|---:|
+| Supervised | 35.35 | 30.09 |
+| Uniform teacher boxes | 32.93 | 29.49 |
+| Selectively weighted teacher boxes | 36.92 | 31.67 |
+
+Weighted transfer improved on supervised in nine of twelve conditions. All conditions used the same 128 validation images. The Step 19 advance rule passed. The [Step 20 notebook](../06_notebooks/ECRM_Constant_Box_S0.ipynb) applies a fixed multiplier derived from the Step 19 training log; the comparison and follow-up decision are in the [decision log](DECISIONS.md). Step 20 results are pending.
 
 ### Step 17 saved Kaggle audit
 
