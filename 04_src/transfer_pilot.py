@@ -25,7 +25,8 @@ from train_baseline import save_json
 
 
 COUNTS = ("clean_views", "mild_views", "moderate_views", "covered_boxes", "anchors")
-TERMS = {"control": "both", "uniform": "both", "leaf_only": "leaf", "box_only": "box", "weighted_box": "box"}
+TERMS = {"control": "both", "uniform": "both", "leaf_only": "leaf", "box_only": "box",
+         "weighted_box": "box", "constant_box": "box"}
 ARMS = {name: f"TRANSFER_PILOT_S0_{name.upper()}" for name in TERMS}
 
 
@@ -34,7 +35,8 @@ def coefficient(arm, epoch):
     return 0.0 if arm == "control" else 0.5 * min(1., max(0., (epoch - 5) / 10))
 
 
-def fit(arm, teacher, criterion, root, out, labels, epochs, data_yaml, names, val_count, cfg, expected_initial):
+def fit(arm, teacher, criterion, root, out, labels, epochs, data_yaml, names, val_count, cfg, expected_initial,
+        *, weight_schedule=None):
     init_seeds(0, deterministic=True)
     student = DetectionModel(cfg["model"], nc=len(names), verbose=False).cuda().train()
     student.args = get_cfg(overrides={**cfg, "epochs": len(epochs), "batch": 4, "amp": False,
@@ -51,7 +53,7 @@ def fit(arm, teacher, criterion, root, out, labels, epochs, data_yaml, names, va
     with (out / "steps.jsonl").open("x", encoding="utf-8") as log:
         for draws in epochs:
             epoch = draws[0]["epoch"]
-            weight = coefficient(arm, epoch)
+            weight = coefficient(arm, epoch) if weight_schedule is None else weight_schedule[epoch-1]
             totals = dict.fromkeys(COUNTS, 0)
             for offset in range(0, len(draws), 4):
                 group = draws[offset:offset + 4]
@@ -97,8 +99,18 @@ def run(archive, out, arm, root=ROOT):
     if (policy["seed"], policy["epochs"], policy["batch"], policy["lr"], policy["momentum"],
             policy["gradient_clip"], policy["mild_weight"]) != (0, 30, 4, 0.001, 0.937, 10., 0.5):
         raise RuntimeError("Pilot settings differ from the frozen matched protocol")
+    schedule = [coefficient(arm, epoch) for epoch in range(1, 31)]
+    if arm == "constant_box":
+        weighted_ref = json.loads((REPO / "08_analysis/WEIGHTED_BOX_S0.json").read_bytes())
+        calibration = weighted_ref["constant_weight_control"]
+        scale = calibration["fixed_weight"]
+        if not (0 < scale < 1 and scale == calibration["schedule_weighted_box_sum"] / calibration["schedule_ungated_box_sum"]):
+            raise ValueError("Invalid Step 19 training-loss calibration")
+        policy["constant_box_scale"] = scale
+        policy["calibration_archive_sha256"] = weighted_ref["archive_sha256"]
+        schedule = [weight * scale for weight in schedule]
     save_json(out / "policy.json", {**policy, "precision": "FP32", "loss_scale": None, "arm": arm, "transfer_terms": TERMS[arm],
-              "kd_weight_by_epoch": [coefficient(arm, epoch) for epoch in range(1, 31)]})
+              "kd_weight_by_epoch": schedule})
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         teacher, criterion = prepare_teacher(archive, out, root, work)
@@ -118,12 +130,12 @@ def run(archive, out, arm, root=ROOT):
         if val_count != 128:
             raise RuntimeError("Unexpected validation size")
         result = fit(arm, teacher, criterion, root, out, labels, epochs, data_yaml, data["names"],
-                     val_count, cfg, ref["initial_sha256"])
+                     val_count, cfg, ref["initial_sha256"], weight_schedule=schedule)
         if (result["steps"] != 10110 or state_digest(teacher) != ref["teacher_state_sha256"]
                 or any(m.training for m in teacher.modules())
                 or any(p.requires_grad or p.grad is not None for p in teacher.parameters())):
             raise RuntimeError("Unexpected update count or frozen teacher state")
-        if arm in ("leaf_only", "box_only", "weighted_box"):
+        if arm in ("leaf_only", "box_only", "weighted_box", "constant_box"):
             reference = json.loads((REPO / "08_analysis/TRANSFER_PILOT_S0.json").read_bytes())["arms"]["control"]
             if result["exposure_sha256"] != reference["exposure_sha256"]:
                 raise RuntimeError("Per-step exposure counts differ from the saved step-15 control")
@@ -134,15 +146,18 @@ def run(archive, out, arm, root=ROOT):
         avg = mean(value for key, value in scores.items() if key != "clean")
         if not all(math.isfinite(value) for value in scores.values()):
             raise RuntimeError("Nonfinite validation score")
-        if arm == "weighted_box":
+        if arm in ("weighted_box", "constant_box"):
             if [e["clean_map50_95"] for e in result["epochs"][:5]] != reference["clean_learning_curve"][:5]:
                 raise RuntimeError("Supervised warm-up differs from the matched control")
             box_ref = json.loads((REPO / "08_analysis/TRANSFER_COMPONENTS_S0.json").read_bytes())["arms"]["box_only"]
+            comparators = {"uniform_box": box_ref, "supervised": reference}
+            if arm == "constant_box":
+                comparators["weighted_box"] = weighted_ref
             comparisons = {name: {
                 "archive_sha256": prior["archive_sha256"],
                 "clean_difference": scores["clean"] - prior["clean_map50_95"],
                 "corruption_mean_difference": avg - prior["mean_corrupted_map50_95"],
-            } for name, prior in (("uniform_box", box_ref), ("supervised", reference))}
+            } for name, prior in comparators.items()}
             save_json(out / "comparisons.json", comparisons)
         save_json(out / "summary.json", {**result, "scores": scores, "mean_corrupted_map50_95": avg})
     save_json(out / "receipt.json", dict(stage=ARMS[arm], status="PASS", arm=arm, seed=0, precision="FP32",
