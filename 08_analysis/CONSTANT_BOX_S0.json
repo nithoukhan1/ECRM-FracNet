@@ -1,0 +1,112 @@
+{
+  "stage": "TRANSFER_PILOT_S0_CONSTANT_BOX",
+  "status": "PASS",
+  "arm": "constant_box",
+  "seed": 0,
+  "precision": "FP32",
+  "source_commit": "b06eb3cfd8934aecf6ee5eef158a236a272f133f",
+  "plan_sha256": "68e22b0ba6e474a360b8bba0be587600877d614c0dc069821badb338c9ccb4c4",
+  "teacher_state_sha256": "6a174f4ffe0c1193b5b99030b523cabca22e993985a679aa927939ea76efc2f3",
+  "checkpoint_sha256": "2c9424fc014dd9224444302e9f7eb2456e7b428e0387485af28277ad7281fd2d",
+  "epochs": 30,
+  "steps": 10110,
+  "exposure_sha256": "d44f5162d5d4f09c6e5ad7af78cae232dd2178cf00a1f29b792c8d071420d522",
+  "best_epoch": 30,
+  "clean_map50_95": 0.3162800162781604,
+  "mean_corrupted_map50_95": 0.2636997900605422,
+  "validation_images": 128,
+  "gpu": "Tesla T4",
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "packages": {
+    "ultralytics": "8.4.215",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "numpy": "2.1.3"
+  },
+  "archive_sha256": "49b5ceae699598cbd3ec4334958890879b4515d7e795b1bc2d68726902958d89",
+  "executed_notebook_filename": "ECRM_Weighted_Box_S0.ipynb",
+  "matched_template": "ECRM_Constant_Box_S0.ipynb",
+  "notebook_sha256": "f402a64159e422d5b852d3277b55a6b14c383a8434e4564d8febf2ae8b82cdc2",
+  "verified_member_hashes": 51,
+  "saved_version_url": null,
+  "dataset_sources": [
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 22249040
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 23306682
+    }
+  ],
+  "initial_sha256": "5925406be1ae26b4b3cd3d4b70b3936253628cbd64792d854ed2c56938583615",
+  "best_checkpoint_sha256": "271f70c17c29798b148ce9b4d9ae9e5ad5c7458ec9810e154c1cc62c126ccbe9",
+  "last_checkpoint_sha256": "271f70c17c29798b148ce9b4d9ae9e5ad5c7458ec9810e154c1cc62c126ccbe9",
+  "constant_box_scale": 0.8216501105412403,
+  "scores": {
+    "clean": 0.3162800162781604,
+    "blur_0.8": 0.31851493838324785,
+    "blur_1.6": 0.3219091061280268,
+    "blur_3.2": 0.23602603076985562,
+    "noise_0.01": 0.3147380555462635,
+    "noise_0.03": 0.2973583662480543,
+    "noise_0.06": 0.21240097831785257,
+    "contrast_0.85": 0.3029077187725407,
+    "contrast_0.65": 0.22525681727852123,
+    "contrast_0.4": 0.02899556730348297,
+    "resample_0.75": 0.3190305946122275,
+    "resample_0.5": 0.31583079231651257,
+    "resample_0.25": 0.2714285150499211
+  },
+  "fracture_macro_scores": {
+    "clean": 0.2744207251575519,
+    "blur_0.8": 0.2800277093147198,
+    "blur_1.6": 0.2919203311635764,
+    "blur_3.2": 0.2231234997971941,
+    "noise_0.01": 0.27270743545544424,
+    "noise_0.03": 0.25488404330591896,
+    "noise_0.06": 0.16667053146428062,
+    "contrast_0.85": 0.2738637351440928,
+    "contrast_0.65": 0.20878967351934458,
+    "contrast_0.4": 0.029397852559425522,
+    "resample_0.75": 0.28103002575961783,
+    "resample_0.5": 0.2814856025739029,
+    "resample_0.25": 0.2456158618287936
+  },
+  "constant_minus_reference": {
+    "uniform_box": {
+      "archive_sha256": "a90769c76f04b6656f8584a75c9802a729eacd75d25c87f211037cbab4fa7ea9",
+      "clean_difference": -0.0130523582648861,
+      "corruption_mean_difference": -0.031218774804906757
+    },
+    "supervised": {
+      "archive_sha256": "47b701bc72d54679fae099c6704abdeffe313d9e631e620a72ca2d72327d85b9",
+      "clean_difference": -0.03725018888222931,
+      "corruption_mean_difference": -0.03719814073785621
+    },
+    "weighted_box": {
+      "archive_sha256": "e5f01389898ed7cbe305df56555c38e1190573e5dcd5d4632878609883ba5b0a",
+      "clean_difference": -0.05295168419538221,
+      "corruption_mean_difference": -0.05298011786710699
+    }
+  },
+  "selective_minus_constant": {
+    "clean": 0.05295168419538221,
+    "mean_corrupted": 0.05298011786710699,
+    "by_corruption": {
+      "blur_0.8": 0.05372065789335828,
+      "blur_1.6": 0.04640390565967928,
+      "blur_3.2": 0.09028314236198032,
+      "noise_0.01": 0.05380763247404419,
+      "noise_0.03": 0.045951727313205404,
+      "noise_0.06": 0.07973967944232088,
+      "contrast_0.85": 0.028640023479353682,
+      "contrast_0.65": 0.024949388734838845,
+      "contrast_0.4": 0.01623848388296353,
+      "resample_0.75": 0.05480753828909474,
+      "resample_0.5": 0.05520395181038046,
+      "resample_0.25": 0.08601528306406436
+    }
+  },
+  "advance_to_independent_seed": true
+}
