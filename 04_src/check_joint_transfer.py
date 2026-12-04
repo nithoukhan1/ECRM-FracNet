@@ -13,12 +13,16 @@ from ultralytics.utils.tal import make_anchors
 from ultralytics.utils.torch_utils import init_seeds
 
 from augmentation_smoke import batch, create_plan, view
+from audit_reliability import aligned_iou
 from check_student_transfer import divergences
 from check_teacher_alignment import BEST_SHA, REPO, ROOT, prepare_teacher, state_digest
 from train_baseline import save_json
 
 
-def update(student, optimizer, teacher, criterion, root, labels, draws, kd_weight, *, transfer_terms="both"):
+def update(student, optimizer, teacher, criterion, root, labels, draws, kd_weight, *, transfer_terms="both",
+           weight_boxes=False):
+    if weight_boxes and transfer_terms != "box":
+        raise ValueError("The reliability pilot uses box transfer only")
     clean_items = []
     groups = {"mild": [], "moderate": []}
     for index, draw in enumerate(draws):
@@ -30,7 +34,9 @@ def update(student, optimizer, teacher, criterion, root, labels, draws, kd_weigh
     with torch.no_grad():
         target = teacher(clean["img"])[1]
         assigned, _, _ = criterion.get_assigned_targets_and_loss(target, clean)
-        foreground, gt_ids, _, points, strides = assigned
+        foreground, gt_ids, assigned_boxes, points, strides = assigned
+        if weight_boxes:
+            clean_boxes = criterion.bbox_decode(points, target["boxes"].transpose(1, 2)) * strides
 
     optimizer.zero_grad(set_to_none=True)
     n = len(clean_items)
@@ -38,10 +44,15 @@ def update(student, optimizer, teacher, criterion, root, labels, draws, kd_weigh
     zero = clean_loss * 0
     mild_loss = zero
     leaf_terms, box_terms, anchor_count = [], [], 0
+    ungated_terms, gate_means = [], []
     for severity, entries in groups.items():
         if not entries:
             continue
         paired = batch([(img, lab) for _, img, lab in entries])
+        if weight_boxes:
+            with torch.no_grad():
+                altered = teacher(paired["img"])[1]
+                altered_boxes = criterion.bbox_decode(points, altered["boxes"].transpose(1, 2)) * strides
         raw = student(paired["img"])
         student_points, student_strides = make_anchors(raw["feats"], student.stride, 0.5)
         torch.testing.assert_close(points, student_points, rtol=0, atol=0)
@@ -58,6 +69,12 @@ def update(student, optimizer, teacher, criterion, root, labels, draws, kd_weigh
                     leaf, box = divergences(target["scores"][i, :, active].T, target["boxes"][i, :, active].T,
                                             raw["scores"][j, :, active].T, raw["boxes"][j, :, active].T)
                     leaf_terms.append(leaf.mean())
+                    if weight_boxes:
+                        boxes = clean_boxes[i, active]
+                        gate = aligned_iou(boxes, assigned_boxes[i, active]) * aligned_iou(boxes, altered_boxes[j, active])
+                        ungated_terms.append(box.mean())
+                        gate_means.append(gate.mean())
+                        box = box * gate
                     box_terms.append(box.mean())
                     anchor_count += count
     leaf = torch.stack(leaf_terms).mean() if leaf_terms else zero
@@ -72,6 +89,11 @@ def update(student, optimizer, teacher, criterion, root, labels, draws, kd_weigh
     loss = clean_loss + 0.5 * mild_loss + kd_weight * kd_loss
     parts = dict(clean=float(clean_loss.detach()), mild=float(mild_loss.detach()),
                  leaf=float(leaf.detach()), box=float(box.detach()), total=float(loss.detach()))
+    if weight_boxes:
+        parts["ungated_box"] = float(torch.stack(ungated_terms).mean().detach()) if ungated_terms else 0.
+        parts["mean_box_weight"] = float(torch.stack(gate_means).mean()) if gate_means else 0.
+        if not 0 <= parts["mean_box_weight"] <= 1 or parts["box"] > parts["ungated_box"] + 1e-5:
+            raise RuntimeError("Invalid box reliability weighting")
     if not all(math.isfinite(v) and v >= -1e-5 for v in parts.values()):
         raise FloatingPointError(parts)
     loss.backward()

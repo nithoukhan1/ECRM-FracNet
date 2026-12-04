@@ -70,3 +70,5 @@
 !/08_analysis/RELIABILITY_AUDIT_S0.json
 !/04_src/compositional_head.py
 !/06_notebooks/ECRM_CMH_Pilot_S0.ipynb
+!/08_analysis/CMH_PILOT_S0.json
+!/06_notebooks/ECRM_Weighted_Box_S0.ipynb

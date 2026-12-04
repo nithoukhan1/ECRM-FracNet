@@ -1,0 +1,134 @@
+{
+  "stage": "CMH_PILOT_S0",
+  "status": "PASS",
+  "seed": 0,
+  "source_commit": "9724976d9211989e37b2a384bc59e5133031dc7d",
+  "precision": "FP32",
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "epochs_per_arm": 30,
+  "validation_images": 128,
+  "reference_archive_sha256": "331b41b94461265400fdd9c05aa165d9a7123cfcdf5bf54fdff207fd7a82ee70",
+  "clean_paired_macro_ap50_95": {
+    "C06": 0.2940803349488633,
+    "CMH": 0.1982600744392274
+  },
+  "cmh_minus_flat_c06": {
+    "clean_paired_macro_ap50_95": -0.09582026050963591,
+    "clean_map50_95": -0.056987375737281076,
+    "mean_corrupted_map50_95": -0.08107763831694234
+  },
+  "dataset_sources": [
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 22249040
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 23306682
+    }
+  ],
+  "packages": {
+    "ultralytics": "8.4.215",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "numpy": "2.1.3",
+    "pillow": "13.0.0",
+    "pyyaml": "6.0.3"
+  },
+  "archive_sha256": "9fa19f0bb159018a46b70c2adb1fa8c68a0b5875f8f42e55d37eb96797cbf93e",
+  "notebook_sha256": "5d09e7d3601fdd6c5fbc82df4c532d30f20a52fb47f8c154d9156ef706cad491",
+  "verified_member_hashes": 92,
+  "plan_sha256": "68e22b0ba6e474a360b8bba0be587600877d614c0dc069821badb338c9ccb4c4",
+  "optimizer_updates_per_arm": 10110,
+  "clean_views_per_arm": 40410,
+  "mild_views_per_arm": 27190,
+  "arms": {
+    "C06": {
+      "best_epoch": 30,
+      "initial_sha256": "33fea17157cb3205e53f9412fe739630f6d20a8df07710fa2dc7e723193e65cc",
+      "best_checkpoint_sha256": "0e720698f9a14038ac1dd967c42b390eb1595cbf871cb722f10620de0caf9016",
+      "last_checkpoint_sha256": "0e720698f9a14038ac1dd967c42b390eb1595cbf871cb722f10620de0caf9016",
+      "clean_paired_macro_ap50_95": 0.2940803349488633,
+      "clean_map50_95": 0.34947909776263797,
+      "mean_corrupted_map50_95": 0.31161766156907844,
+      "clean_per_class_ap50_95": {
+        "0": 0.32468887894842596,
+        "1": 0.12273492554916705,
+        "2": 0.7030875,
+        "3": 0.2985,
+        "4": 0.2970183098138983,
+        "5": 0.2992750582750583,
+        "6": 0.4838750000000001,
+        "7": 0.38558333333333333,
+        "8": 0.256533447169395,
+        "9": 0.3234945245371016
+      },
+      "scores": {
+        "clean": 0.34947909776263797,
+        "blur_0.8": 0.34988048009531236,
+        "blur_1.6": 0.35827265749364445,
+        "blur_3.2": 0.3057754914491531,
+        "noise_0.01": 0.34601523462948225,
+        "noise_0.03": 0.3542280013370897,
+        "noise_0.06": 0.29123081882560564,
+        "contrast_0.85": 0.337630187265504,
+        "contrast_0.65": 0.2692618530868201,
+        "contrast_0.4": 0.08362982569034705,
+        "resample_0.75": 0.35048010553387693,
+        "resample_0.5": 0.35636465779779253,
+        "resample_0.25": 0.33664262562431313
+      },
+      "clean_paired_counts_conf_025_iou_050": {
+        "missed": 48,
+        "correct_leaf": 65,
+        "wrong_family": 1,
+        "wrong_variant": 2
+      }
+    },
+    "CMH": {
+      "best_epoch": 23,
+      "initial_sha256": "33fea17157cb3205e53f9412fe739630f6d20a8df07710fa2dc7e723193e65cc",
+      "best_checkpoint_sha256": "41d2dc1c4238904a823db8e3942875103db4625e50fe4e50004d8437f1e2a539",
+      "last_checkpoint_sha256": "ddf1c1f0b2d3ea2dda92cfda0fe911b1212c43c52d9170693a93d667f99149c4",
+      "clean_paired_macro_ap50_95": 0.1982600744392274,
+      "clean_map50_95": 0.2924917220253569,
+      "mean_corrupted_map50_95": 0.23054002325213604,
+      "clean_per_class_ap50_95": {
+        "0": 0.32265614035087725,
+        "1": 0.15621396396396398,
+        "2": 0.65295,
+        "3": 0.398,
+        "4": 0.30712221482691393,
+        "5": 0.11079070354932426,
+        "6": 0.272875,
+        "7": 0.3291818181818182,
+        "8": 0.2494915557829322,
+        "9": 0.12563582359773923
+      },
+      "scores": {
+        "clean": 0.2924917220253569,
+        "blur_0.8": 0.28365558752335324,
+        "blur_1.6": 0.2515417515213618,
+        "blur_3.2": 0.20968780376432217,
+        "noise_0.01": 0.2809910083691876,
+        "noise_0.03": 0.2733530158329954,
+        "noise_0.06": 0.22601154478627464,
+        "contrast_0.85": 0.2597279997981918,
+        "contrast_0.65": 0.14992688604093088,
+        "contrast_0.4": 0.041555078116779214,
+        "resample_0.75": 0.2835208443497985,
+        "resample_0.5": 0.26219113660042276,
+        "resample_0.25": 0.24431762232201437
+      },
+      "clean_paired_counts_conf_025_iou_050": {
+        "missed": 54,
+        "correct_leaf": 58,
+        "wrong_family": 1,
+        "wrong_variant": 3
+      }
+    }
+  },
+  "qualifies_for_replication": false,
+  "saved_version_url": null
+}

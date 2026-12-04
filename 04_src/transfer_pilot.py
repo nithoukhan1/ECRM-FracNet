@@ -25,7 +25,7 @@ from train_baseline import save_json
 
 
 COUNTS = ("clean_views", "mild_views", "moderate_views", "covered_boxes", "anchors")
-TERMS = {"control": "both", "uniform": "both", "leaf_only": "leaf", "box_only": "box"}
+TERMS = {"control": "both", "uniform": "both", "leaf_only": "leaf", "box_only": "box", "weighted_box": "box"}
 ARMS = {name: f"TRANSFER_PILOT_S0_{name.upper()}" for name in TERMS}
 
 
@@ -56,7 +56,7 @@ def fit(arm, teacher, criterion, root, out, labels, epochs, data_yaml, names, va
             for offset in range(0, len(draws), 4):
                 group = draws[offset:offset + 4]
                 row = update(student, optimizer, teacher, criterion, root, labels, group, weight,
-                             transfer_terms=TERMS[arm])
+                             transfer_terms=TERMS[arm], weight_boxes=arm == "weighted_box")
                 steps += 1
                 for key in COUNTS:
                     totals[key] += row[key]
@@ -123,7 +123,7 @@ def run(archive, out, arm, root=ROOT):
                 or any(m.training for m in teacher.modules())
                 or any(p.requires_grad or p.grad is not None for p in teacher.parameters())):
             raise RuntimeError("Unexpected update count or frozen teacher state")
-        if arm in ("leaf_only", "box_only"):
+        if arm in ("leaf_only", "box_only", "weighted_box"):
             reference = json.loads((REPO / "08_analysis/TRANSFER_PILOT_S0.json").read_bytes())["arms"]["control"]
             if result["exposure_sha256"] != reference["exposure_sha256"]:
                 raise RuntimeError("Per-step exposure counts differ from the saved step-15 control")
@@ -134,6 +134,16 @@ def run(archive, out, arm, root=ROOT):
         avg = mean(value for key, value in scores.items() if key != "clean")
         if not all(math.isfinite(value) for value in scores.values()):
             raise RuntimeError("Nonfinite validation score")
+        if arm == "weighted_box":
+            if [e["clean_map50_95"] for e in result["epochs"][:5]] != reference["clean_learning_curve"][:5]:
+                raise RuntimeError("Supervised warm-up differs from the matched control")
+            box_ref = json.loads((REPO / "08_analysis/TRANSFER_COMPONENTS_S0.json").read_bytes())["arms"]["box_only"]
+            comparisons = {name: {
+                "archive_sha256": prior["archive_sha256"],
+                "clean_difference": scores["clean"] - prior["clean_map50_95"],
+                "corruption_mean_difference": avg - prior["mean_corrupted_map50_95"],
+            } for name, prior in (("uniform_box", box_ref), ("supervised", reference))}
+            save_json(out / "comparisons.json", comparisons)
         save_json(out / "summary.json", {**result, "scores": scores, "mean_corrupted_map50_95": avg})
     save_json(out / "receipt.json", dict(stage=ARMS[arm], status="PASS", arm=arm, seed=0, precision="FP32",
               source_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip(),
