@@ -9,7 +9,7 @@ Current milestone: **P07 teacher-weight audit verified on Kaggle. Next developme
 | P02 | Frozen baseline protocol | Verified on Kaggle | [BL00 settings](../03_environment/BL00.json); ten-class FP32/AMP inference and CUDA NMS passed. |
 | P03 | Fresh flat YOLO11n baseline (BL00) | Verified | Seed 0, 300 epochs, 6,427 optimizer steps. Epoch 210 selected. Clean final FP32 mAP50 0.90602, mAP50–95 0.48961. |
 | P04 | Error diagnostics and novelty review | D01–D03 complete; N00 partial | [D03 paired results](../08_analysis/BL00_D03.json). Spatial sensitivity supports a matched augmentation pilot. Clean variant-confusion criterion unmet. Full HECC novelty audit pending. |
-| P05 | Compositional head | Pending | Native parity, tests and matched head controls |
+| P05 | Compositional head | Factorization-only implementation ready for its first matched pilot | Step 18 compares flat and compositional students. Auxiliary controls and further validation remain open. |
 | P06 | Paired views and flat teacher transfer | Augmentation controls piloted | C05/C06 verified at seeds 0 and 42. Clean repeat verified at both seeds. Teacher alignment verified on the T4. Isolated student update verified on Kaggle. Joint update check verified. The four-arm seed-0 comparison favored the supervised control. |
 | P07 | Hierarchical reliability weighting | Teacher weights audited on the training split | Student training with these weights and comparisons against uniform, shared and non-nested controls remain open |
 | P08 | Model selection | Pending | Frozen validation decision and rationale |
@@ -19,7 +19,7 @@ Current milestone: **P07 teacher-weight audit verified on Kaggle. Next developme
 
 ## How to read project progress
 
-The first seventeen numbered Kaggle workflow steps are complete. Step 15 has a partial control notebook export and a complete result ZIP. D01 was a separate local analysis of saved predictions. The 12 research milestones above cover the full study. Three are verified (P01–P03), four are drafted or partly complete (P00, P04, P06, P07), and five are pending (P05, P08–P11). There is one full-budget detector and ten 30-epoch pilot detectors. The FP32 and AMP engineering fixtures are separate.
+The first seventeen numbered Kaggle workflow steps are complete. Step 15 has a partial control notebook export and a complete result ZIP. D01 was a separate local analysis of saved predictions. The 12 research milestones above cover the full study. Three are verified (P01–P03), five are drafted or partly complete (P00, P04–P07), and four are pending (P08–P11). There is one full-budget detector and ten 30-epoch pilot detectors. The FP32 and AMP engineering fixtures are separate.
 
 An epoch visits all 1,347 original training images once. The pilot budget was fixed at 30 epochs to screen augmentation choices at equal cost before longer comparisons. Each pilot uses 40,410 primary image presentations and 10,110 optimizer updates. The checkpoint with highest clean validation mAP50–95 is selected, with the earliest epoch breaking ties. The budget does not establish convergence. The 300-epoch BL00 baseline uses a different optimizer schedule and batch configuration.
 
@@ -172,6 +172,10 @@ Entries are percentages at IoU 0.50–0.95. Corrupted scores average the same 12
 ### Step 17 local engineering check
 
 The FP32 audit ran locally with the pinned Ultralytics wheel and the verified BL00 teacher on the full 1,347-image training split. It reproduced the first seed-0 epoch's image order and perturbation draws. All 1,494 fracture instances had matched teacher locations (14,940 anchors). Of 11,400 candidate paired-variant anchors, 11,253 passed the declared denominator checks. Identical-view, disjoint-box and invalid-denominator arithmetic checks passed on explicit examples. These training-set counts are a local engineering reference for the saved Kaggle run. There were zero optimizer updates.
+
+### Step 18 preparation
+
+The [Kaggle pilot](../06_notebooks/ECRM_CMH_Pilot_S0.ipynb) trains fresh flat and compositional students for 30 epochs each using the same FP32 training settings. The local GTX 1660 Ti check passed decoder identities, finite gradients, one supervised FP32 update, checkpoint reload and four-image validation. A local AMP update on the same fixture produced a nonfinite loss before the first optimizer step. Both Kaggle arms therefore use FP32. See the [predeclared comparison](DECISIONS.md#step-18--supervised-head-comparison-at-seed-0). Kaggle performance results are pending.
 
 ### Step 17 saved Kaggle audit
 
