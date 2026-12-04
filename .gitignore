@@ -63,3 +63,7 @@
 !/08_analysis/TRANSFER_PILOT_S0.json
 !/06_notebooks/ECRM_Transfer_Pilot_S0_Leaf_Only.ipynb
 !/06_notebooks/ECRM_Transfer_Pilot_S0_Box_Only.ipynb
+!/08_analysis/TRANSFER_COMPONENTS_S0.json
+!/04_src/review_transfer_components.py
+!/04_src/audit_reliability.py
+!/06_notebooks/ECRM_Reliability_Audit_S0.ipynb

@@ -1,6 +1,6 @@
 # ECRM-FracNet
 
-ECRM-FracNet investigates whether separate reliability weights for fracture localization, family and variant recognition improve detection on the original HBFMID split. D03 spatial evaluation is complete. The matched augmentation pilots are complete for seeds 0 and 42. All six augmentation pilots are verified. The frozen-teacher and first student-update checks passed. Joint label and teacher training passed on Kaggle. The step-15 uniform-transfer student trailed the matched supervised control at seed 0. Step 16 tests the two teacher losses separately. Start with the [progress tracker](00_management/TRACKER.md) and [decision log](00_management/DECISIONS.md).
+ECRM-FracNet investigates whether separate reliability weights for fracture localization, family and variant recognition improve detection on the original HBFMID split. D03 spatial evaluation is complete. The matched augmentation pilots are complete for seeds 0 and 42. All six augmentation pilots are verified. The frozen-teacher and first student-update checks passed. Joint label and teacher training passed on Kaggle. The step-15 uniform-transfer student trailed the matched supervised control at seed 0. Step 16 found that neither isolated loss beat the control on mean corrupted AP. Step 17 audits the proposed reliability weights. Start with the [progress tracker](00_management/TRACKER.md) and [decision log](00_management/DECISIONS.md).
 
 ## Step 1 · Verify the Kaggle input
 
@@ -70,6 +70,10 @@ Run the [supervised control notebook](06_notebooks/ECRM_Transfer_Pilot_S0_Contro
 ## Step 16 · Separate class and box transfer
 
 Use the [class-only notebook](06_notebooks/ECRM_Transfer_Pilot_S0_Leaf_Only.ipynb) and [box-only notebook](06_notebooks/ECRM_Transfer_Pilot_S0_Box_Only.ipynb) as separate Kaggle saved versions. For each, attach `nithoukhan2/hbfmid` and `nithoukhan1/bl00-result-package`, select T4, enable Internet and choose **Save Version → Save & Run All**. Leave the cells as supplied. The 30-epoch students use the original step-15 training plan and are checked against its exposure digest. Save each executed notebook, result ZIP and saved version URL in `07_runs/TRANSFER_PILOT_S0/LEAF_ONLY/` or `07_runs/TRANSFER_PILOT_S0/BOX_ONLY/`.
+
+## Step 17 · Audit the proposed teacher reliability weights
+
+Import the [reliability audit notebook](06_notebooks/ECRM_Reliability_Audit_S0.ipynb). Attach `nithoukhan2/hbfmid` and `nithoukhan1/bl00-result-package`, select a T4, enable Internet and choose **Save Version → Save & Run All**. The notebook runs a frozen teacher on clean and altered training views, saves the proposed box, family and conditional variant weights, and performs zero optimizer updates. After `RELIABILITY_AUDIT_S0 PASS`, save the executed notebook, `RELIABILITY_AUDIT_S0_results.zip` and the saved version URL in `07_runs/RELIABILITY_AUDIT_S0/`.
 
 ## Where records live
 

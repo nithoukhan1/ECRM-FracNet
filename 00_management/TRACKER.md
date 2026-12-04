@@ -1,6 +1,6 @@
 # ECRM-FracNet progress
 
-Current milestone: **P06 teacher-transfer pilot reviewed. Separate class and box transfer next**. Full study training runs completed: **1**. Matched 30-epoch pilot pairs completed on Kaggle: **3** (two augmentation pairs and one teacher-transfer pair). The nearest-method review remains open.
+Current milestone: **P06 seed-0 four-arm comparison complete. P07 begins with a frozen-teacher reliability audit**. Full study training runs completed: **1**. 30-epoch pilot detectors completed on Kaggle: **10** (six augmentation and four transfer models). The nearest-method review remains open.
 
 | Phase | Deliverable | Status | Evidence or exit condition |
 |---|---|---|---|
@@ -10,8 +10,8 @@ Current milestone: **P06 teacher-transfer pilot reviewed. Separate class and box
 | P03 | Fresh flat YOLO11n baseline (BL00) | Verified | Seed 0, 300 epochs, 6,427 optimizer steps. Epoch 210 selected. Clean final FP32 mAP50 0.90602, mAP50–95 0.48961. |
 | P04 | Error diagnostics and novelty review | D01–D03 complete; N00 partial | [D03 paired results](../08_analysis/BL00_D03.json). Spatial sensitivity supports a matched augmentation pilot. Clean variant-confusion criterion unmet. Full HECC novelty audit pending. |
 | P05 | Compositional head | Pending | Native parity, tests and matched head controls |
-| P06 | Paired views and flat teacher transfer | Augmentation controls piloted | C05/C06 verified at seeds 0 and 42. Clean repeat verified at both seeds. Teacher alignment verified on the T4. Isolated student update verified on Kaggle. Joint update check verified. Uniform transfer trailed the matched control at seed 0. |
-| P07 | Hierarchical reliability weighting | Pending | Full method versus uniform, shared and non-nested controls |
+| P06 | Paired views and flat teacher transfer | Augmentation controls piloted | C05/C06 verified at seeds 0 and 42. Clean repeat verified at both seeds. Teacher alignment verified on the T4. Isolated student update verified on Kaggle. Joint update check verified. The four-arm seed-0 comparison favored the supervised control. |
+| P07 | Hierarchical reliability weighting | Engineering audit in progress | Full method versus uniform, shared and non-nested controls |
 | P08 | Model selection | Pending | Frozen validation decision and rationale |
 | P09 | Repeated seeds and efficiency | Pending | Paired runs and student-only profiling |
 | P10 | Frozen publisher test evaluation | Pending | Model list and protocol locked before test inference |
@@ -19,7 +19,7 @@ Current milestone: **P06 teacher-transfer pilot reviewed. Separate class and box
 
 ## How to read project progress
 
-The first fifteen numbered Kaggle workflow steps are complete. Step 15 has a partial control notebook export and a complete result ZIP. D01 was a separate local analysis of saved predictions. The 12 research milestones above cover the full study. Three are verified (P01–P03), three are drafted or partly complete (P00, P04, P06), and six are pending (P05, P07–P11). There is one full-budget detector and eight 30-epoch pilot detectors. The FP32 and AMP engineering fixtures are separate.
+The first sixteen numbered Kaggle workflow steps are complete. Step 15 has a partial control notebook export and a complete result ZIP. D01 was a separate local analysis of saved predictions. The 12 research milestones above cover the full study. Three are verified (P01–P03), four are drafted or partly complete (P00, P04, P06, P07), and five are pending (P05, P08–P11). There is one full-budget detector and ten 30-epoch pilot detectors. The FP32 and AMP engineering fixtures are separate.
 
 An epoch visits all 1,347 original training images once. The pilot budget was fixed at 30 epochs to screen augmentation choices at equal cost before longer comparisons. Each pilot uses 40,410 primary image presentations and 10,110 optimizer updates. The checkpoint with highest clean validation mAP50–95 is selected, with the earliest epoch breaking ties. The budget does not establish convergence. The 300-epoch BL00 baseline uses a different optimizer schedule and batch configuration.
 
@@ -75,7 +75,8 @@ Local precision diagnostic replayed the Kaggle fixture on the GTX 1660 Ti. Both 
 | Flat student transfer, seed 0 | PASS, locally verified | [One-update receipt and hashes](../08_analysis/STUDENT_TRANSFER_S0.json). |
 | Joint supervised and teacher training, seed 0 | PASS, locally verified | [Step-14 hashes and result](../08_analysis/JOINT_TRANSFER_S0.json). Two epochs per arm on 16 training images. |
 | Transfer validation pilot, seed 0 | Both result ZIPs verified | [Scores, per-condition differences and provenance](../08_analysis/TRANSFER_PILOT_S0.json). Control notebook output ends at epoch 25. |
-| Class-only and box-only transfer pilots, seed 0 | Awaiting two saved versions | Retain step-15 control and uniform results for the four-arm comparison. |
+| Class-only and box-only transfer pilots, seed 0 | Both saved runs verified | [Four-arm comparison, interactions and archive hashes](../08_analysis/TRANSFER_COMPONENTS_S0.json). |
+| Frozen-teacher reliability audit, seed 0 | Kaggle pending | Forward passes on the original training split with one frozen C06 draw per image. |
 
 The verified files are under `07_runs/ENG00/AMP/`. ZIP SHA-256 `3650d282ad7dd19f3a37af9e32dbe711b948455a84973a3d89277848e78210b4`. Executed notebook SHA-256 `c1455636859e7b7c7b9b6216c8772e5c59d9825d569f1014f6a1905725a90b95`. Notebook cell text, printed ZIP hash, archive CRC and all four member hashes in the manifest matched. Saved version URL unrecorded.
 
@@ -138,6 +139,19 @@ Both ZIPs under `07_runs/TRANSFER_PILOT_S0/` passed CRC and all 50 member hashes
 | Mean over 12 corruptions, nine fracture classes | 27.76 | 21.53 | −6.23 |
 
 The clean selection rule chose epoch 30 for control and epoch 22 for uniform. Uniform trailed in all 12 corruptions, with the largest gap under strong blur (−8.07 points). All runs used the same 128 validation images. Full per-condition scores for both metrics are in the linked step-15 record.
+
+### Step 16 component comparison
+
+The two executed notebooks in `07_runs/TRANSFER_PILOT_S0/LEAF_ONLY/` and `BOX_ONLY/` matched the pinned source and the printed ZIP digests. Both archives passed CRC and all 50 member checksums. Verified all 10,110 step losses and branch coefficients per arm, epoch and step exposure against the original plan, identical first five epochs against the archived control, clean checkpoint selection and all 26 condition summaries. A reproducible local review is available in `04_src/review_transfer_components.py`. Saved version URLs unrecorded.
+
+| Seed-0 arm | Best epoch | Clean mAP | Mean corrupted mAP | Nine-fracture clean macro AP | Nine-fracture corrupted macro AP |
+|---|---:|---:|---:|---:|---:|
+| Supervised | 30 | 35.35 | 30.09 | 32.85 | 27.76 |
+| Class transfer only | 30 | 33.13 | 28.67 | 29.20 | 25.26 |
+| Box transfer only | 30 | 32.93 | 29.49 | 30.52 | 27.50 |
+| Both transfer terms | 22 | 31.03 | 25.96 | 26.48 | 21.53 |
+
+Entries are percentages at IoU 0.50–0.95. Corrupted scores average the same 12 fixed validation conditions. The interaction (both − class − box + supervised) is −2.12 percentage points on the primary corrupted endpoint and +0.32 on clean. For the corresponding nine-fracture macro outcomes, it is −3.46 and −0.40 points. The older control notebook output ends at epoch 25; its ZIP contains the full metrics.
 
 ### BL00 selection and clean error analysis
 
