@@ -1,6 +1,6 @@
 # ECRM-FracNet progress
 
-Current milestone: **Step 20 verified. The seed-0 selective-weight student passed the comparison against constant weighting. Step 21 is ready for a matched seed-42 replication.** Full-budget detectors completed: **1**. Completed 30-epoch pilot detectors: **14** (six augmentation, six teacher-transfer and two head-comparison models). The nearest-method review remains open.
+Current milestone: **Step 21 verified. Selective box weighting passed the seed-42 screen, with a 0.09-point corrupted-AP advantage over supervised training. Step 22 begins the matched 300-epoch comparison.** Full-budget detectors completed: **1**. Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
 
 | Phase | Deliverable | Status | Evidence or exit condition |
 |---|---|---|---|
@@ -11,7 +11,7 @@ Current milestone: **Step 20 verified. The seed-0 selective-weight student passe
 | P04 | Error diagnostics and novelty review | D01–D03 complete; N00 partial | [D03 paired results](../08_analysis/BL00_D03.json). Spatial sensitivity supports a matched augmentation pilot. Clean variant-confusion criterion unmet. Full HECC novelty audit pending. |
 | P05 | Compositional head | Seed-0 comparison verified; factorization-only head parked | Four-label macro AP fell 9.58 points and overall clean AP fell 5.70. Auxiliary supervision remains untested. |
 | P06 | Paired views and flat teacher transfer | Augmentation controls piloted | C05/C06 verified at seeds 0 and 42. Clean repeat verified at both seeds. Teacher alignment verified on the T4. Isolated student update verified on Kaggle. Joint update check verified. The four-arm seed-0 comparison favored the supervised control. |
-| P07 | Hierarchical reliability weighting | Localization component passed the seed-0 training screen | Constant-weight comparison verified at seed 0. Independent-seed replication remains open. Family/variant-weighted training is outside the current localization comparison. |
+| P07 | Hierarchical reliability weighting | Localization component passed the seed-0 training screen | Selective weighting passed the seed-42 screen against both controls. Full-budget practical gain remains open. Family/variant-weighted training is outside the current localization comparison. |
 | P08 | Model selection | Pending | Frozen validation decision and rationale |
 | P09 | Repeated seeds and efficiency | Pending | Paired runs and student-only profiling |
 | P10 | Frozen publisher test evaluation | Pending | Model list and protocol locked before test inference |
@@ -19,7 +19,7 @@ Current milestone: **Step 20 verified. The seed-0 selective-weight student passe
 
 ## How to read project progress
 
-The first twenty numbered Kaggle workflow steps are complete. Step 15 has a partial control notebook export and a complete result ZIP. D01 was a separate local analysis of saved predictions. The 12 research milestones above cover the full study. Three are verified (P01–P03), five are drafted or partly complete (P00, P04–P07), and four are pending (P08–P11). There is one full-budget detector and fourteen 30-epoch pilot detectors. The FP32 and AMP engineering fixtures are separate.
+The first twenty-one numbered Kaggle workflow steps are complete. Step 15 has a partial control notebook export and a complete result ZIP. D01 was a separate local analysis of saved predictions. The 12 research milestones above cover the full study. Three are verified (P01–P03), five are drafted or partly complete (P00, P04–P07), and four are pending (P08–P11). There is one full-budget detector and seventeen 30-epoch pilot detectors. The FP32 and AMP engineering fixtures are separate.
 
 An epoch visits all 1,347 original training images once. The pilot budget was fixed at 30 epochs to screen augmentation choices at equal cost before longer comparisons. Each pilot uses 40,410 primary image presentations and 10,110 optimizer updates. The checkpoint with highest clean validation mAP50–95 is selected, with the earliest epoch breaking ties. The budget does not establish convergence. The 300-epoch BL00 baseline uses a different optimizer schedule and batch configuration.
 
@@ -37,8 +37,9 @@ An epoch visits all 1,347 original training images once. The pilot budget was fi
 | 18 | Does a family/variant head improve the four related labels under identical supervised training? Both advance criteria failed. |
 | 19 | Does selectively weighting teacher boxes improve flat-student detection? Both reference comparisons favored weighting and the clean guardrail passed. |
 | 20 | Can one constant box weight reproduce the selective result? Selective weighting led by 5.30 points on the 12-condition mean at seed 0. |
+| 21 | Does selective box weighting beat both controls with a fresh student seed? Yes on the corruption mean; the advantage over supervised narrowed to 0.09 points at seed 42. |
 
-The next comparison repeats the supervised, constant-weight and selective-weight flat students with seed 42 under the same transfer protocol. The full three-component detector, full-budget candidate comparisons and test-set scoring remain open. Complete the nearest-method review before drawing novelty claims.
+The next comparison trains fresh supervised and selective-weight flat students at 300 epochs with matched training settings. The full three-component detector, full-budget candidate comparisons and test-set scoring remain open. Complete the nearest-method review before drawing novelty claims.
 
 ## Run log
 
@@ -209,7 +210,21 @@ The notebook exported as `ECRM_Weighted_Box_S0.ipynb` in the local CONSTANT_BOX 
 | Constant-weight box transfer | 31.63 | 26.37 |
 | Selective box transfer | 36.92 | 31.67 |
 
-Selective minus constant was +5.30 percentage points on the primary corruption mean and +5.30 on clean validation. Selective led in all 12 conditions, which share the same 128 validation images. A separate seed is needed to assess training variability. The [Step 21 Kaggle notebook](../06_notebooks/ECRM_Transfer_Replication_S42.ipynb) runs the three seed-42 students in one saved version. Awaiting Kaggle results.
+Selective minus constant was +5.30 percentage points on the primary corruption mean and +5.30 on clean validation. Selective led in all 12 conditions, which share the same 128 validation images. A separate seed is needed to assess training variability. The [Step 21 Kaggle notebook](../06_notebooks/ECRM_Transfer_Replication_S42.ipynb) runs the three seed-42 students in one saved version. The verified results follow.
+
+### Step 21 verified and Step 22 prepared
+
+Verified the executed notebook and printed archive digest, CRC and 148 member hashes. Checked the data fingerprint, teacher identity, seed-42 plan, shared initial weights, 30,330 updates, loss equations and per-step exposures, five common warm-up epochs, 90 epoch records, best checkpoints and all 39 evaluation summaries. Recomputed the decision from the unrounded values. The downloaded files are under `07_runs/TRANSFER_REPLICATION_S42/`. Saved-version URL unrecorded. [Compact results and per-condition differences](../08_analysis/TRANSFER_REPLICATION_S42.json).
+
+| Seed-42 flat student | Best epoch | Clean mAP50–95 (%) | Mean across 12 corruptions (%) |
+|---|---:|---:|---:|
+| Supervised | 27 | 36.20 | 31.05 |
+| Constant box weight | 30 | 35.80 | 29.46 |
+| Selective box weight | 24 | 35.48 | 31.14 |
+
+The unrounded selective-minus-supervised differences were −0.72 points clean and +0.09 corrupted. The corresponding selective-minus-constant differences were −0.32 and +1.68. Selective led supervised in six of twelve conditions. Under moderate noise it gained 7.01 points, while under severe contrast degradation it lost 6.14. Two-seed mean differences versus supervised were +0.42 clean and +0.84 corrupted. This leaves the magnitude of the practical advantage uncertain.
+
+[Step 22 notebook](../06_notebooks/ECRM_Full_Box.ipynb) starts a matched 300-epoch comparison on the first previously unused student seed, 123. The first saved version trains epochs 1–50 for both students. The 300-epoch results and test evaluation are pending.
 
 ### Step 17 saved Kaggle audit
 
