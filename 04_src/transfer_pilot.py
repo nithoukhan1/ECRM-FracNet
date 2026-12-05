@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import math
+import random
 import shutil
 import subprocess
 import sys
@@ -12,6 +13,7 @@ from pathlib import Path
 from statistics import mean
 
 import cv2
+import numpy as np
 import torch
 import yaml
 from ultralytics.cfg import get_cfg
@@ -36,10 +38,11 @@ def coefficient(arm, epoch):
 
 
 def fit(arm, teacher, criterion, root, out, labels, epochs, data_yaml, names, val_count, cfg, expected_initial,
-        *, weight_schedule=None, seed=0, expected_tensor_digest=None):
+        *, weight_schedule=None, seed=0, expected_tensor_digest=None, full_epochs=None, recovery=None):
     init_seeds(seed, deterministic=True)
     student = DetectionModel(cfg["model"], nc=len(names), verbose=False).cuda().train()
-    student.args = get_cfg(overrides={**cfg, "epochs": len(epochs), "batch": 4, "amp": False,
+    budget = full_epochs or len(epochs)
+    student.args = get_cfg(overrides={**cfg, "epochs": budget, "batch": 4, "amp": False,
         "lr0": 0.001, "lrf": 1., "momentum": 0.937, "weight_decay": 0., "warmup_epochs": 0,
         "nbs": 4, "scale": 0., "translate": 0., "seed": seed})
     initial = state_digest(student)
@@ -57,6 +60,24 @@ def fit(arm, teacher, criterion, root, out, labels, epochs, data_yaml, names, va
     best = -1.
     history = []
     steps = 0
+    if recovery is not None:
+        state = torch.load(recovery, map_location="cpu", weights_only=True)
+        if (state["arm"], state["seed"], state["budget"], state["initial"]) != (arm, seed, budget, initial):
+            raise ValueError("Recovery belongs to a different training configuration")
+        student.load_state_dict(state["student"])
+        optimizer.load_state_dict(state["optimizer"])
+        history = state["history"]
+        if epochs[0][0]["epoch"] != history[-1]["epoch"] + 1 or not (out / "best.pt").is_file():
+            raise ValueError("Missing epoch continuation or prior best checkpoint")
+        steps = history[-1]["steps"]
+        best_row = max(history, key=lambda row: row["clean_map50_95"])
+        best, best_epoch = best_row["clean_map50_95"], best_row["epoch"]
+        random.setstate(state["python_rng"])
+        alg, keys, pos, gauss, cached = state["numpy_rng"]
+        np.random.set_state((alg, np.asarray(keys, dtype=np.uint32), pos, gauss, cached))
+        torch.set_rng_state(state["cpu_rng"])
+        torch.cuda.set_rng_state(state["cuda_rng"])
+        del state
     with (out / "steps.jsonl").open("x", encoding="utf-8") as log:
         for draws in epochs:
             epoch = draws[0]["epoch"]
@@ -90,7 +111,13 @@ def fit(arm, teacher, criterion, root, out, labels, epochs, data_yaml, names, va
             history.append(row)
             with (out / "epochs.jsonl").open("a", encoding="utf-8") as stream:
                 stream.write(json.dumps(row) + "\n")
-            print(f"Pilot {arm} epoch {epoch}/{len(epochs)} mAP50-95 {score:.5f} steps {steps}", flush=True)
+            print(f"Pilot {arm} epoch {epoch}/{budget} mAP50-95 {score:.5f} steps {steps}", flush=True)
+    if full_epochs is not None:
+        alg, keys, pos, gauss, cached = np.random.get_state()
+        torch.save({"arm": arm, "seed": seed, "budget": budget, "initial": initial, "student": student.state_dict(),
+                    "optimizer": optimizer.state_dict(), "history": history, "python_rng": random.getstate(),
+                    "numpy_rng": (alg, keys.tolist(), pos, gauss, cached), "cpu_rng": torch.get_rng_state(),
+                    "cuda_rng": torch.cuda.get_rng_state()}, out / "recovery.pt")
     return dict(initial_sha256=initial, final_sha256=state_digest(student), steps=steps,
                 exposure_sha256=exposure.hexdigest(), best_epoch=best_epoch, best_clean_map50_95=best,
                 epochs=history)
