@@ -1,6 +1,6 @@
 # ECRM-FracNet progress
 
-Current milestone: **Step 21 verified. Selective box weighting passed the seed-42 screen, with a 0.09-point corrupted-AP advantage over supervised training. Step 22 begins the matched 300-epoch comparison.** Full-budget detectors completed: **1**. Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
+Current milestone: **Step 22, seed 123: epochs 1–50 verified for both full-budget students. Continue with epochs 51–100.** Full-budget detectors completed: **1**. Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
 
 | Phase | Deliverable | Status | Evidence or exit condition |
 |---|---|---|---|
@@ -225,6 +225,17 @@ Verified the executed notebook and printed archive digest, CRC and 148 member ha
 The unrounded selective-minus-supervised differences were −0.72 points clean and +0.09 corrupted. The corresponding selective-minus-constant differences were −0.32 and +1.68. Selective led supervised in six of twelve conditions. Under moderate noise it gained 7.01 points, while under severe contrast degradation it lost 6.14. Two-seed mean differences versus supervised were +0.42 clean and +0.84 corrupted. This leaves the magnitude of the practical advantage uncertain.
 
 [Step 22 notebook](../06_notebooks/ECRM_Full_Box.ipynb) starts a matched 300-epoch comparison on the first previously unused student seed, 123. The first saved version trains epochs 1–50 for both students. The 300-epoch results and test evaluation are pending.
+
+### Step 22 · Seed 123, segment 1 of 6
+
+Both students completed epochs 1–50 of 300 with 16,850 optimizer updates each. The executed cells and printed archive digest matched the template and download. Verified all 17 member hashes, dataset and teacher identities, reconstructed the 50-epoch draw plan from local training files, and checked the step logs, exposure counts and clean checkpoint selection. The pinned restore routine accepted the archive. Loaded each recovery file locally and verified the student tensor digest against the final state, the momentum buffers and the history through epoch 50. Elapsed Kaggle time was 3 h 58 min (rounded). Saved version URL unrecorded. [Verified segment summary](../08_analysis/FULL_BOX_S123_E050.json).
+
+| Seed-123 student | Best epoch so far | Best clean mAP50–95 (%) | Clean mAP50–95 at epoch 50 (%) |
+|---|---:|---:|---:|
+| Supervised | 50 | 42.98 | 42.98 |
+| Selective box weighting | 45 | 43.58 | 40.27 |
+
+The interim numbers use the 128 clean validation images. The primary 12-corruption endpoint will be evaluated after epoch 300. Continue from the epoch-50 recovery of each student. The prepared local import copy is `07_runs/FULL_BOX/S123/E100/launch/ECRM_Full_Box_S123_E100.ipynb`. It uses the same pinned runner and locates the exact epoch-50 ZIP by filename and digest under the attached Kaggle inputs. Save the next output in `07_runs/FULL_BOX/S123/E100/`.
 
 ### Step 17 saved Kaggle audit
 

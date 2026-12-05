@@ -1,0 +1,58 @@
+{
+  "stage": "FULL_BOX",
+  "seed": 123,
+  "budget": 300,
+  "teacher_checkpoint_sha256": "2c9424fc014dd9224444302e9f7eb2456e7b428e0387485af28277ad7281fd2d",
+  "source_commit": "af331bab4a7ce43155c673f30823392153dae17c",
+  "status": "PASS",
+  "start_epoch": 1,
+  "completed_epochs": 50,
+  "prior_plan_sha256": null,
+  "plan_sha256": "d19996afb9c42fcbbc0b0bda6c5cd32009a3d9605c9459ab1dfcea83b9065a1d",
+  "initial_sha256": "27a9c93f37c063d74839e1ff3cb54ab333e522c7c52eabb1ad6bb33b8e173b83",
+  "teacher_state_sha256": "6a174f4ffe0c1193b5b99030b523cabca22e993985a679aa927939ea76efc2f3",
+  "full_comparison_complete": false,
+  "arms": {
+    "control": {
+      "best_epoch": 50,
+      "best_clean_map50_95": 0.42982975171529225,
+      "steps": 16850,
+      "final_sha256": "5578674afacf23533545e888fc15524008016eb6699279861f4812df2cd0eb3d",
+      "exposure_sha256": "2a7d13d0bb79dcb6204b60f7e26fad74d35ce61398be9594537e0aaa019104da",
+      "last_clean_map50_95": 0.42982975171529225,
+      "checkpoint_sha256": {
+        "best": "1032dfab94a0c793daf2746b0ec72d58a3cbe1048a0b52bdb6dc5ec595bce99f",
+        "last": "1032dfab94a0c793daf2746b0ec72d58a3cbe1048a0b52bdb6dc5ec595bce99f",
+        "recovery": "2ea432c8d75b8c736dc31b832137e51334b5798fb41aa2228b1b84cfc85eac11"
+      }
+    },
+    "weighted_box": {
+      "best_epoch": 45,
+      "best_clean_map50_95": 0.435751255214597,
+      "steps": 16850,
+      "final_sha256": "00f0156acb16a73ecbc424172c1c4b314d7ab8d57054694af855a27068e3f630",
+      "exposure_sha256": "2a7d13d0bb79dcb6204b60f7e26fad74d35ce61398be9594537e0aaa019104da",
+      "last_clean_map50_95": 0.4026675261742605,
+      "checkpoint_sha256": {
+        "best": "1dd34920cc343eed1c0bd80e5779645f698852c786d14fdb995739cd7da4f48a",
+        "last": "dc2f80d3fca6fcd61abe505068b71823cbc7289e18117653d19a5217f4f5181d",
+        "recovery": "3a091c73889a4c5107a41939301de277b11ae7169e34fc080608b6b6baddd49e"
+      }
+    }
+  },
+  "archive_sha256": "a94bc3705768f6cc5220fda696935732db39f154a91d84c9122474161e028cf2",
+  "notebook_sha256": "bceff271279d0373e900d6f6869c1b0cd3dbe919a3ce4e58c213347a61d1dd79",
+  "verified_member_hashes": 17,
+  "elapsed_seconds": 14254.38506,
+  "kaggle_input_sources": [
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 22249040
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 23306682
+    }
+  ],
+  "saved_version_url": null
+}
