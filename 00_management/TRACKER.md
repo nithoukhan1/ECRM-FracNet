@@ -1,6 +1,6 @@
 # ECRM-FracNet progress
 
-Current milestone: **Step 22, seed 123: epochs 1–50 verified for both full-budget students. Continue with epochs 51–100.** Full-budget detectors completed: **1**. Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
+Current milestone: **Step 22, seed 123: epochs 1–100 verified for both full-budget students. Continue with the two-GPU launcher through epoch 300.** Full-budget detectors completed: **1**. Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
 
 | Phase | Deliverable | Status | Evidence or exit condition |
 |---|---|---|---|
@@ -248,3 +248,7 @@ All 1,494 training fracture instances had matched locations. Of 11,400 candidate
 The trainer selected epoch 210 at validation fitness 0.50647. The final standalone FP32 best-checkpoint evaluation produced 0.48961. The trainer uses AMP and rectangular validation batches, while the standalone evaluator requests FP32 and rect=False. Use the latter run for the clean reference in D02. No test predictions were used.
 
 D01 used the archived post-NMS predictions, archived category mapping and hash-verified validation labels. All four confidence/IoU settings yielded zero within-family errors. Per-image matches are in `07_runs/D01/BL00-seed0/`. D02 local engineering replay checked all corruption implementations and exercised one mild contrast condition; use the full Kaggle run for the study summary.
+
+### Step 22 · Seed 123, epoch 100
+
+The segment took 3 h 57 min. Verified all 17 archive member hashes, the training-plan link and both cumulative histories against E050, and 33,700 updates per student. [Epoch-100 evidence](../08_analysis/FULL_BOX_S123_E100.json). The [two-T4 continuation notebook](../06_notebooks/ECRM_Full_Box_To_300.ipynb) runs one independent student per GPU, using the original pinned fit routine and the frozen teacher for each. It writes a separate resumable ZIP after each 50-epoch segment. The time check may finish the session at an intermediate endpoint. The final corruption comparison remains pending.

@@ -81,3 +81,6 @@
 !/08_analysis/TRANSFER_REPLICATION_S42.json
 !/06_notebooks/ECRM_Full_Box.ipynb
 !/08_analysis/FULL_BOX_S123_E050.json
+!/04_src/parallel_segment.py
+!/06_notebooks/ECRM_Full_Box_To_300.ipynb
+!/08_analysis/FULL_BOX_S123_E100.json
