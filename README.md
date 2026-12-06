@@ -119,3 +119,5 @@ For the next saved version, import [the epoch-200 launcher](06_notebooks/ECRM_Fu
 4. Derive manuscript tables from identified run artifacts. Separate execution success from evidence for a research hypothesis.
 
 Dataset source: [HBFMID v1 on Mendeley Data](https://data.mendeley.com/datasets/xwfs6xbk47/1).
+
+For the final seed-123 run, import [the sequential E200–E300 notebook](06_notebooks/ECRM_Full_Box_E200_to_E300.ipynb). Attach the ecrm-claude E200 output alongside HBFMID and BL00 and save both segment archives.

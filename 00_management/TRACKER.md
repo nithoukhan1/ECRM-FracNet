@@ -1,6 +1,6 @@
 # ECRM-FracNet progress
 
-Current milestone: **Step 22, seed 123: epochs 1–100 verified for both full-budget students. Continue with the two-GPU launcher through epoch 300.** Full-budget detectors completed: **1**. Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
+Current milestone: **Seed 123 has reached epoch 200 for both students. The final sequential run covers epochs 201–300.** Full-budget detectors completed: **1**. Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
 
 | Phase | Deliverable | Status | Evidence or exit condition |
 |---|---|---|---|
@@ -256,3 +256,7 @@ The segment took 3 h 57 min. Verified all 17 archive member hashes, the training
 ### Revised next saved version
 
 Use the [epoch-200 launcher](../06_notebooks/ECRM_Full_Box_To_200.ipynb) for seed 123. It resumes from epoch 100, uses the pinned sequential paired runner, saves at epochs 150 and 200, and ends the session at 200. Two segments at the observed 3 h 56 min 52 s per segment give an estimated 7 h 53 min 44 s. The overall study budget remains 300 epochs.
+
+### Seed 123 · Epoch 200 verified
+
+Verified the E100 → E150 → E200 chain, both archive manifests and both cumulative histories. Each student completed 67,400 updates. The E100–E200 saved version took 7 h 34 min. [Segment evidence](../08_analysis/FULL_BOX_S123_E200.json). The final paired validation scores are pending.
