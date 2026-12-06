@@ -252,3 +252,7 @@ D01 used the archived post-NMS predictions, archived category mapping and hash-v
 ### Step 22 · Seed 123, epoch 100
 
 The segment took 3 h 57 min. Verified all 17 archive member hashes, the training-plan link and both cumulative histories against E050, and 33,700 updates per student. [Epoch-100 evidence](../08_analysis/FULL_BOX_S123_E100.json). The [two-T4 continuation notebook](../06_notebooks/ECRM_Full_Box_To_300.ipynb) runs one independent student per GPU, using the original pinned fit routine and the frozen teacher for each. It writes a separate resumable ZIP after each 50-epoch segment. The time check may finish the session at an intermediate endpoint. The final corruption comparison remains pending.
+
+### Revised next saved version
+
+Use the [epoch-200 launcher](../06_notebooks/ECRM_Full_Box_To_200.ipynb) for seed 123. It resumes from epoch 100, uses the pinned sequential paired runner, saves at epochs 150 and 200, and ends the session at 200. Two segments at the observed 3 h 56 min 52 s per segment give an estimated 7 h 53 min 44 s. The overall study budget remains 300 epochs.

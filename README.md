@@ -109,7 +109,7 @@ Import [the full-budget notebook](06_notebooks/ECRM_Full_Box.ipynb), attach `nit
 
 Seed 123 has completed its first segment. For epochs 51–100 attach the previous Kaggle output containing `FULL_BOX_S123_E050_results.zip` as a third input alongside HBFMID and BL00. The local launch copy in `07_runs/FULL_BOX/S123/E100/launch/` finds the verified ZIP automatically. With the repository template, set `PREVIOUS_ZIP` to the mounted input ZIP path. Keep seed 123. [Epoch-50 evidence](08_analysis/FULL_BOX_S123_E050.json).
 
-For epochs 101–300, import [the two-T4 continuation notebook](06_notebooks/ECRM_Full_Box_To_300.ipynb), attach the successful E100 output alongside HBFMID and BL00, select T4 x2 and use Save & Run All. Preserve each completed segment ZIP.
+For the next saved version, import [the epoch-200 launcher](06_notebooks/ECRM_Full_Box_To_200.ipynb), attach the E100 output alongside HBFMID and BL00, select T4 and use Save Version → Save & Run All. It trains both students sequentially, saves ZIPs at 150 and 200, and stops at 200.
 
 ## Every later experiment
 
