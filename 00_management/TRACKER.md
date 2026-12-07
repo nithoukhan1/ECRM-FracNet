@@ -1,6 +1,6 @@
 # ECRM-FracNet progress
 
-Current milestone: **Step 22 has a complete full-budget comparison for seed 123 (1 of 5 planned seeds). Seed 3407 is next.** Full-budget detectors completed: **3** (BL00 plus the first matched pair). Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
+Current milestone: **Step 22 has a complete full-budget comparison for seed 123 (1 of 5 planned seeds). Seed 3407 has reached epoch 100 of 300 for both students.** Full-budget detectors completed: **3** (BL00 plus the first matched pair). Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
 
 | Phase | Deliverable | Status | Evidence or exit condition |
 |---|---|---|---|
@@ -264,3 +264,7 @@ Verified the E100 → E150 → E200 chain, both archive manifests and both cumul
 ### Seed 123 · Full-budget comparison complete
 
 Verified E200 → E250 → E300 receipts, archives, shared exposure, epoch histories, updates, selected checkpoints and all 26 condition summaries. Both students trained for 101,100 updates. Earliest highest clean validation selected epoch 72 for supervised and 178 for selective. Clean mAP50–95 was 45.15% versus 45.51%, and the 12-condition mean was 40.19% versus 41.71%. Nine-fracture corrupted macro AP was 36.88% versus 38.96%. The +1.52-point primary difference and +0.36 clean difference met the practical target on this seed. Eleven conditions improved. Severe contrast contributed +11.55 points; the descriptive mean gain across the other eleven conditions was +0.61 points. [Verified results](../08_analysis/FULL_BOX_S123_E300.json). The next preplanned pair is seed 3407; full-study variability, profiling and held-out test evaluation remain pending.
+
+### Seed 3407 · First 100 epochs verified
+
+Verified the executed notebook, both archive digests and member checksums, cumulative training plans and checkpoint histories, shared exposures and update indices. Each student completed 33,700 updates. Best clean validation mAP50–95 was 43.33% for supervised at epoch 64 and 43.41% for selective at epoch 88. Epoch-100 values were 41.80% and 40.18%. Primary corrupted validation is due at epoch 300. [Segment summaries](../08_analysis/FULL_BOX_S3407_E100.json).

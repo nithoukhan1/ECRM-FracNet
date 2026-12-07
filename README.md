@@ -123,3 +123,5 @@ Dataset source: [HBFMID v1 on Mendeley Data](https://data.mendeley.com/datasets/
 For the final seed-123 run, import [the sequential E200–E300 notebook](06_notebooks/ECRM_Full_Box_E200_to_E300.ipynb). Attach the ecrm-claude E200 output alongside HBFMID and BL00 and save both segment archives.
 
 For the next planned seed, import [the seed-3407 notebook](06_notebooks/ECRM_Full_Box_S3407_To_100.ipynb), attach HBFMID and BL00, select T4 and enable Internet. The first saved version targets epoch 100 for both fresh students, with a recovery ZIP at epoch 50.
+
+Continue seed 3407 with [the epochs 101–200 notebook](06_notebooks/ECRM_Full_Box_S3407_To_200.ipynb). Attach the verified seed-3407 E100 output, HBFMID and BL00. Save both segment archives and the executed notebook under `07_runs/FULL_BOX/S3407/E200/`.
