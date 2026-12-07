@@ -1,6 +1,6 @@
 # ECRM-FracNet progress
 
-Current milestone: **Seed 123 has reached epoch 200 for both students. The final sequential run covers epochs 201–300.** Full-budget detectors completed: **1**. Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
+Current milestone: **Step 22 has a complete full-budget comparison for seed 123 (1 of 5 planned seeds). Seed 3407 is next.** Full-budget detectors completed: **3** (BL00 plus the first matched pair). Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
 
 | Phase | Deliverable | Status | Evidence or exit condition |
 |---|---|---|---|
@@ -19,7 +19,7 @@ Current milestone: **Seed 123 has reached epoch 200 for both students. The final
 
 ## How to read project progress
 
-The first twenty-one numbered Kaggle workflow steps are complete. Step 15 has a partial control notebook export and a complete result ZIP. D01 was a separate local analysis of saved predictions. The 12 research milestones above cover the full study. Three are verified (P01–P03), five are drafted or partly complete (P00, P04–P07), and four are pending (P08–P11). There is one full-budget detector and seventeen 30-epoch pilot detectors. The FP32 and AMP engineering fixtures are separate.
+The first twenty-one numbered Kaggle workflow steps are complete. Step 15 has a partial control notebook export and a complete result ZIP. D01 was a separate local analysis of saved predictions. The 12 research milestones above cover the full study. Three are verified (P01–P03), five are drafted or partly complete (P00, P04–P07), and four are pending (P08–P11). There are three full-budget detectors and seventeen 30-epoch pilot detectors. The FP32 and AMP engineering fixtures are separate.
 
 An epoch visits all 1,347 original training images once. The pilot budget was fixed at 30 epochs to screen augmentation choices at equal cost before longer comparisons. Each pilot uses 40,410 primary image presentations and 10,110 optimizer updates. The checkpoint with highest clean validation mAP50–95 is selected, with the earliest epoch breaking ties. The budget does not establish convergence. The 300-epoch BL00 baseline uses a different optimizer schedule and batch configuration.
 
@@ -260,3 +260,7 @@ Use the [epoch-200 launcher](../06_notebooks/ECRM_Full_Box_To_200.ipynb) for see
 ### Seed 123 · Epoch 200 verified
 
 Verified the E100 → E150 → E200 chain, both archive manifests and both cumulative histories. Each student completed 67,400 updates. The E100–E200 saved version took 7 h 34 min. [Segment evidence](../08_analysis/FULL_BOX_S123_E200.json). The final paired validation scores are pending.
+
+### Seed 123 · Full-budget comparison complete
+
+Verified E200 → E250 → E300 receipts, archives, shared exposure, epoch histories, updates, selected checkpoints and all 26 condition summaries. Both students trained for 101,100 updates. Earliest highest clean validation selected epoch 72 for supervised and 178 for selective. Clean mAP50–95 was 45.15% versus 45.51%, and the 12-condition mean was 40.19% versus 41.71%. Nine-fracture corrupted macro AP was 36.88% versus 38.96%. The +1.52-point primary difference and +0.36 clean difference met the practical target on this seed. Eleven conditions improved. Severe contrast contributed +11.55 points; the descriptive mean gain across the other eleven conditions was +0.61 points. [Verified results](../08_analysis/FULL_BOX_S123_E300.json). The next preplanned pair is seed 3407; full-study variability, profiling and held-out test evaluation remain pending.
