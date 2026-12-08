@@ -1,0 +1,81 @@
+{
+  "segments": [
+    {
+      "stage": "FULL_BOX",
+      "seed": 3407,
+      "budget": 300,
+      "teacher_checkpoint_sha256": "2c9424fc014dd9224444302e9f7eb2456e7b428e0387485af28277ad7281fd2d",
+      "source_commit": "af331bab4a7ce43155c673f30823392153dae17c",
+      "status": "PASS",
+      "start_epoch": 101,
+      "completed_epochs": 150,
+      "prior_plan_sha256": "9c36a3d46ec33df1bcc4830c12598e7e20a3846bf0274f742311992f3ba664db",
+      "plan_sha256": "028979498a7fc8c46083f87e406e906367075ed2459bddce09d48a1c764383aa",
+      "initial_sha256": "a072c6e2a3e5f23f41ec2f56fc5600ee7e851db8924f95566b17f584641c5a94",
+      "teacher_state_sha256": "6a174f4ffe0c1193b5b99030b523cabca22e993985a679aa927939ea76efc2f3",
+      "full_comparison_complete": false,
+      "archive_sha256": "32a72e438d133c8bd971a4feb141b44f0ccc4280d067fdaab59983fd77ad0333",
+      "verified_member_hashes": 17,
+      "arms": {
+        "control": {
+          "initial_sha256": "a072c6e2a3e5f23f41ec2f56fc5600ee7e851db8924f95566b17f584641c5a94",
+          "final_sha256": "55dbfae6820012b887e862d7cd78803cc2c2a61b672c12c5c702c8edb2c39853",
+          "steps": 50550,
+          "exposure_sha256": "7fc5d0e7c416464a76829a819dc109ae6658a25ea39865acbbdb842b1735c869",
+          "best_epoch": 136,
+          "best_clean_map50_95": 0.439258325363383,
+          "last_clean_map50_95": 0.40898191894424074
+        },
+        "weighted_box": {
+          "initial_sha256": "a072c6e2a3e5f23f41ec2f56fc5600ee7e851db8924f95566b17f584641c5a94",
+          "final_sha256": "f1bafc80ef55233e286704a155195609b29748e4ad9964736ba6a0870f7fcd76",
+          "steps": 50550,
+          "exposure_sha256": "7fc5d0e7c416464a76829a819dc109ae6658a25ea39865acbbdb842b1735c869",
+          "best_epoch": 88,
+          "best_clean_map50_95": 0.4341499189777847,
+          "last_clean_map50_95": 0.3997847776419057
+        }
+      }
+    },
+    {
+      "stage": "FULL_BOX",
+      "seed": 3407,
+      "budget": 300,
+      "teacher_checkpoint_sha256": "2c9424fc014dd9224444302e9f7eb2456e7b428e0387485af28277ad7281fd2d",
+      "source_commit": "af331bab4a7ce43155c673f30823392153dae17c",
+      "status": "PASS",
+      "start_epoch": 151,
+      "completed_epochs": 200,
+      "prior_plan_sha256": "028979498a7fc8c46083f87e406e906367075ed2459bddce09d48a1c764383aa",
+      "plan_sha256": "6c80cc37e35d43eb504c5a5dd77a8dbd19709b880f7d35d93e8e129b7d035ceb",
+      "initial_sha256": "a072c6e2a3e5f23f41ec2f56fc5600ee7e851db8924f95566b17f584641c5a94",
+      "teacher_state_sha256": "6a174f4ffe0c1193b5b99030b523cabca22e993985a679aa927939ea76efc2f3",
+      "full_comparison_complete": false,
+      "archive_sha256": "c8d0d6eefa2607503ba211a24bf43153fd203733e5458f04720b0a0507c0a101",
+      "verified_member_hashes": 17,
+      "arms": {
+        "control": {
+          "initial_sha256": "a072c6e2a3e5f23f41ec2f56fc5600ee7e851db8924f95566b17f584641c5a94",
+          "final_sha256": "22b7081357442ec96ddec7ec50556494b5f358b7099900f86307af579dcaf4dd",
+          "steps": 67400,
+          "exposure_sha256": "6c03d69d9c6fc810007fd9a6eff0b690866237d79a2427011cdb1cb3b2967fb1",
+          "best_epoch": 136,
+          "best_clean_map50_95": 0.439258325363383,
+          "last_clean_map50_95": 0.38896987018020296
+        },
+        "weighted_box": {
+          "initial_sha256": "a072c6e2a3e5f23f41ec2f56fc5600ee7e851db8924f95566b17f584641c5a94",
+          "final_sha256": "88c45de5b9ba43d73d95cefcf93f31b5968a5d8422fad5ae6a9b642eb9e0f20e",
+          "steps": 67400,
+          "exposure_sha256": "6c03d69d9c6fc810007fd9a6eff0b690866237d79a2427011cdb1cb3b2967fb1",
+          "best_epoch": 88,
+          "best_clean_map50_95": 0.4341499189777847,
+          "last_clean_map50_95": 0.3990166975214224
+        }
+      }
+    }
+  ],
+  "notebook_sha256": "8f7dddd89dbdd23affad0931a99e929a29b6c4b129840e81fc8d624cc0c0f3bf",
+  "saved_version_url": null,
+  "duration_seconds": 27083.167316
+}

@@ -1,6 +1,6 @@
 # ECRM-FracNet progress
 
-Current milestone: **Step 22 has a complete full-budget comparison for seed 123 (1 of 5 planned seeds). Seed 3407 has reached epoch 100 of 300 for both students.** Full-budget detectors completed: **3** (BL00 plus the first matched pair). Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
+Current milestone: **Step 22 has a complete full-budget comparison for seed 123 (1 of 5 planned seeds). Seed 3407 has reached epoch 200 of 300 for both students.** Full-budget detectors completed: **3** (BL00 plus the first matched pair). Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
 
 | Phase | Deliverable | Status | Evidence or exit condition |
 |---|---|---|---|
@@ -268,3 +268,7 @@ Verified E200 → E250 → E300 receipts, archives, shared exposure, epoch histo
 ### Seed 3407 · First 100 epochs verified
 
 Verified the executed notebook, both archive digests and member checksums, cumulative training plans and checkpoint histories, shared exposures and update indices. Each student completed 33,700 updates. Best clean validation mAP50–95 was 43.33% for supervised at epoch 64 and 43.41% for selective at epoch 88. Epoch-100 values were 41.80% and 40.18%. Primary corrupted validation is due at epoch 300. [Segment summaries](../08_analysis/FULL_BOX_S3407_E100.json).
+
+### Seed 3407 · Epoch 200 verified
+
+Both students completed 67,400 updates. Verified E100 → E150 → E200 plan continuity, matching exposure hashes, archive checksums, and both epoch and step histories. The saved version took 7 h 31 min. Best clean validation mAP50–95 was 43.93% for supervised (epoch 136) and 43.41% for selective (epoch 88). Epoch-200 scores were 38.90% and 39.90%, respectively. The final paired robustness evaluation is due at epoch 300. The Kaggle saved-version URL is pending. [Segment evidence](../08_analysis/FULL_BOX_S3407_E200.json).
