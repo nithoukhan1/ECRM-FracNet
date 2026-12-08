@@ -127,3 +127,5 @@ For the next planned seed, import [the seed-3407 notebook](06_notebooks/ECRM_Ful
 Continue seed 3407 with [the epochs 101–200 notebook](06_notebooks/ECRM_Full_Box_S3407_To_200.ipynb). Attach the verified seed-3407 E100 output, HBFMID and BL00. Save both segment archives and the executed notebook under `07_runs/FULL_BOX/S3407/E200/`.
 
 For seed 3407 epochs 201–300, import [the final continuation notebook](06_notebooks/ECRM_Full_Box_S3407_To_300.ipynb). Attach the saved output containing `FULL_BOX_S3407_E200_results.zip`, HBFMID and BL00. Select T4, enable Internet and use **Save Version → Save & Run All**. Save the E250 and E300 archives, executed notebook and version URL under `07_runs/FULL_BOX/S3407/E300/`. If the session stops after E250, attach that saved output and rerun the same notebook.
+
+Start the third matched pair with [the seed-2030 epochs 1–100 notebook](06_notebooks/ECRM_Full_Box_S2030_To_100.ipynb). Attach HBFMID and BL00, select T4, enable Internet and choose **Save Version → Save & Run All**. Leave the default settings for the fresh start. Save the executed notebook, E050 and E100 archives and version URL under `07_runs/FULL_BOX/S2030/E100/`.

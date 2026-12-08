@@ -1,6 +1,6 @@
 # ECRM-FracNet progress
 
-Current milestone: **Step 22 has a complete full-budget comparison for seed 123 (1 of 5 planned seeds). Seed 3407 has reached epoch 200 of 300 for both students.** Full-budget detectors completed: **3** (BL00 plus the first matched pair). Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
+Current milestone: **Step 22 has complete full-budget comparisons for seeds 123 and 3407 (2 of 5 planned seeds). Seed 2030 is next.** Full-budget detectors completed: **5** (BL00 plus two matched pairs). Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
 
 | Phase | Deliverable | Status | Evidence or exit condition |
 |---|---|---|---|
@@ -272,3 +272,7 @@ Verified the executed notebook, both archive digests and member checksums, cumul
 ### Seed 3407 · Epoch 200 verified
 
 Both students completed 67,400 updates. Verified E100 → E150 → E200 plan continuity, matching exposure hashes, archive checksums, and both epoch and step histories. The saved version took 7 h 31 min. Best clean validation mAP50–95 was 43.93% for supervised (epoch 136) and 43.41% for selective (epoch 88). Epoch-200 scores were 38.90% and 39.90%, respectively. The final paired robustness evaluation is due at epoch 300. The Kaggle saved-version URL is pending. [Segment evidence](../08_analysis/FULL_BOX_S3407_E200.json).
+
+### Seed 3407 · Full-budget comparison complete
+
+Both students reached 101,100 updates. Verified the archive manifests, plan and history continuity, matched exposures and final validation summaries. Supervised and selective clean-selected epochs were 136 and 88. Mean corrupted mAP50–95 increased from 37.77% to 38.50% (+0.72 points), with gains in seven of twelve conditions. Clean mAP50–95 changed from 43.93% to 43.41% (−0.51 points). Nine-fracture corrupted macro AP rose from 35.02% to 35.87%. The primary gain was below the +1.0-point target for this seed, with clean performance inside tolerance. Across seeds 123 and 3407 the interim mean gain is +1.12 points. Three seeds remain. Saved-version URL pending. [Verified results](../08_analysis/FULL_BOX_S3407_E300.json).
