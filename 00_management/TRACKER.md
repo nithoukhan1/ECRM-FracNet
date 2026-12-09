@@ -1,6 +1,6 @@
 # ECRM-FracNet progress
 
-Current milestone: **Step 22 has complete full-budget comparisons for seeds 123 and 3407 (2 of 5 planned seeds). Both seed-2030 students have reached epoch 100 of 300.** Full-budget detectors completed: **5** (BL00 plus two matched pairs). Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
+Current milestone: **Step 22 has complete full-budget comparisons for seeds 123 and 3407 (2 of 5 planned seeds). Both seed-2030 students have reached epoch 200 of 300.** Full-budget detectors completed: **5** (BL00 plus two matched pairs). Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
 
 | Phase | Deliverable | Status | Evidence or exit condition |
 |---|---|---|---|
@@ -280,3 +280,7 @@ Both students reached 101,100 updates. Verified the archive manifests, plan and 
 ### Seed 2030 · First 100 epochs verified
 
 Both students completed 33,700 optimizer updates. The archive checksums, cumulative plan, epoch histories, update sequences and matched exposure hashes passed verification. Best clean validation mAP50–95 was 41.74% for supervised at epoch 98 and 41.89% for selective at epoch 80. At epoch 100 the scores were 38.54% and 35.81%, respectively. The saved run took 7 h 45 min. Corruption evaluation is scheduled for epoch 300. Saved-version URL pending. [Verified segment record](../08_analysis/FULL_BOX_S2030_E100.json).
+
+### Seed 2030 · Epoch 200 verified
+
+Verified the E100 → E150 → E200 chain, archive checksums, epoch histories, step counts and matched exposure. Each student completed 67,400 updates. Best clean validation mAP50–95 was 42.13% for supervised (epoch 112) and 41.89% for selective (epoch 80). The primary robustness comparison is due at epoch 300. Saved-version URL pending. [Segment evidence](../08_analysis/FULL_BOX_S2030_E200.json).
