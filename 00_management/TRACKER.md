@@ -1,6 +1,6 @@
 # ECRM-FracNet progress
 
-Current milestone: **Step 22 has complete full-budget comparisons for seeds 123 and 3407 (2 of 5 planned seeds). Seed 2030 is next.** Full-budget detectors completed: **5** (BL00 plus two matched pairs). Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
+Current milestone: **Step 22 has complete full-budget comparisons for seeds 123 and 3407 (2 of 5 planned seeds). Both seed-2030 students have reached epoch 100 of 300.** Full-budget detectors completed: **5** (BL00 plus two matched pairs). Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
 
 | Phase | Deliverable | Status | Evidence or exit condition |
 |---|---|---|---|
@@ -276,3 +276,7 @@ Both students completed 67,400 updates. Verified E100 → E150 → E200 plan con
 ### Seed 3407 · Full-budget comparison complete
 
 Both students reached 101,100 updates. Verified the archive manifests, plan and history continuity, matched exposures and final validation summaries. Supervised and selective clean-selected epochs were 136 and 88. Mean corrupted mAP50–95 increased from 37.77% to 38.50% (+0.72 points), with gains in seven of twelve conditions. Clean mAP50–95 changed from 43.93% to 43.41% (−0.51 points). Nine-fracture corrupted macro AP rose from 35.02% to 35.87%. The primary gain was below the +1.0-point target for this seed, with clean performance inside tolerance. Across seeds 123 and 3407 the interim mean gain is +1.12 points. Three seeds remain. Saved-version URL pending. [Verified results](../08_analysis/FULL_BOX_S3407_E300.json).
+
+### Seed 2030 · First 100 epochs verified
+
+Both students completed 33,700 optimizer updates. The archive checksums, cumulative plan, epoch histories, update sequences and matched exposure hashes passed verification. Best clean validation mAP50–95 was 41.74% for supervised at epoch 98 and 41.89% for selective at epoch 80. At epoch 100 the scores were 38.54% and 35.81%, respectively. The saved run took 7 h 45 min. Corruption evaluation is scheduled for epoch 300. Saved-version URL pending. [Verified segment record](../08_analysis/FULL_BOX_S2030_E100.json).
