@@ -1,6 +1,6 @@
 # ECRM-FracNet progress
 
-Current milestone: **Step 22 has complete full-budget comparisons for seeds 123 and 3407 (2 of 5 planned seeds). Both seed-2030 students have reached epoch 200 of 300.** Full-budget detectors completed: **5** (BL00 plus two matched pairs). Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
+Current milestone: **Step 22 has complete full-budget comparisons for seeds 123, 3407 and 2030 (3 of 5 planned seeds). Seeds 0 and 42 remain.** Full-budget detectors completed: **7** (BL00 plus three matched pairs). Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
 
 | Phase | Deliverable | Status | Evidence or exit condition |
 |---|---|---|---|
@@ -13,13 +13,13 @@ Current milestone: **Step 22 has complete full-budget comparisons for seeds 123 
 | P06 | Paired views and flat teacher transfer | Augmentation controls piloted | C05/C06 verified at seeds 0 and 42. Clean repeat verified at both seeds. Teacher alignment verified on the T4. Isolated student update verified on Kaggle. Joint update check verified. The four-arm seed-0 comparison favored the supervised control. |
 | P07 | Hierarchical reliability weighting | Localization component passed the seed-0 training screen | Selective weighting passed the seed-42 screen against both controls. Full-budget practical gain remains open. Family/variant-weighted training is outside the current localization comparison. |
 | P08 | Model selection | Pending | Frozen validation decision and rationale |
-| P09 | Repeated seeds and efficiency | Pending | Paired runs and student-only profiling |
+| P09 | Repeated seeds and efficiency | Three of five pairs verified, profiling pending | Paired runs and student-only profiling |
 | P10 | Frozen publisher test evaluation | Pending | Model list and protocol locked before test inference |
 | P11 | Manuscript and reproducibility archive | Pending | Tables traceable to saved runs; target journal eligibility checked |
 
 ## How to read project progress
 
-The first twenty-one numbered Kaggle workflow steps are complete. Step 15 has a partial control notebook export and a complete result ZIP. D01 was a separate local analysis of saved predictions. The 12 research milestones above cover the full study. Three are verified (P01–P03), five are drafted or partly complete (P00, P04–P07), and four are pending (P08–P11). There are three full-budget detectors and seventeen 30-epoch pilot detectors. The FP32 and AMP engineering fixtures are separate.
+The first twenty-one numbered Kaggle workflow steps are complete. Step 15 has a partial control notebook export and a complete result ZIP. D01 was a separate local analysis of saved predictions. The 12 research milestones above cover the full study. Three are verified (P01–P03), six are drafted or partly complete (P00, P04–P07, P09), and three are pending (P08, P10, P11). There are seven full-budget detectors and seventeen 30-epoch pilot detectors. The FP32 and AMP engineering fixtures are separate.
 
 An epoch visits all 1,347 original training images once. The pilot budget was fixed at 30 epochs to screen augmentation choices at equal cost before longer comparisons. Each pilot uses 40,410 primary image presentations and 10,110 optimizer updates. The checkpoint with highest clean validation mAP50–95 is selected, with the earliest epoch breaking ties. The budget does not establish convergence. The 300-epoch BL00 baseline uses a different optimizer schedule and batch configuration.
 
@@ -284,3 +284,7 @@ Both students completed 33,700 optimizer updates. The archive checksums, cumulat
 ### Seed 2030 · Epoch 200 verified
 
 Verified the E100 → E150 → E200 chain, archive checksums, epoch histories, step counts and matched exposure. Each student completed 67,400 updates. Best clean validation mAP50–95 was 42.13% for supervised (epoch 112) and 41.89% for selective (epoch 80). The primary robustness comparison is due at epoch 300. Saved-version URL pending. [Segment evidence](../08_analysis/FULL_BOX_S2030_E200.json).
+
+### Seed 2030 · Full-budget comparison complete
+
+Verified both segment archives, the cumulative training plan, paired exposures, 101,100 updates per student, checkpoint selection and all 26 validation summaries. Best epochs were 112 for supervised and 80 for selective. The primary corruption mean rose from 36.54% to 37.25% (+0.72 points), with nine of twelve conditions improving. Clean mAP50–95 changed from 42.13% to 41.89% (−0.24 points). Nine-fracture corrupted macro AP rose from 33.83% to 34.25%. The gain fell short of the +1.0-point target on this seed and clean performance stayed within tolerance. The interim primary gain across three seeds is +0.99 points. Saved-version URL pending. [Verified results](../08_analysis/FULL_BOX_S2030_E300.json).
