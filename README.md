@@ -137,3 +137,5 @@ For seed 2030 epochs 201–300, import [the final continuation notebook](06_note
 Start the fourth full-budget pair with [the seed-0 epochs 1–100 notebook](06_notebooks/ECRM_Full_Box_S0_To_100.ipynb). Attach HBFMID and BL00, leave PREVIOUS_ZIP as None, select T4, enable Internet and choose Save Version → Save & Run All. Save the executed notebook, E050 and E100 ZIPs and version URL under `07_runs/FULL_BOX/S0/E100/`.
 
 Run [seed 42, epochs 1–100](06_notebooks/ECRM_Full_Box_S42_To_100.ipynb) in a separate Kaggle notebook alongside seed 0. Use the same HBFMID and BL00 inputs and fresh-start settings. Archive the executed notebook, E050 and E100 ZIPs and saved-version URL in `07_runs/FULL_BOX/S42/E100/`.
+
+Continue [seed 0](06_notebooks/ECRM_Full_Box_S0_To_200.ipynb) and [seed 42](06_notebooks/ECRM_Full_Box_S42_To_200.ipynb) in separate notebooks for epochs 101–200. Attach HBFMID, BL00 and the matching saved E100 notebook output to each. Save the E150 and E200 ZIPs, executed notebook and saved-version URL in each seed’s E200 folder.
