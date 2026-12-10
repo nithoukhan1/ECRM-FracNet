@@ -1,6 +1,6 @@
 # ECRM-FracNet progress
 
-Current milestone: **Step 22 has complete full-budget comparisons for seeds 123, 3407 and 2030 (3 of 5 planned seeds). Seeds 0 and 42 have both reached epoch 100 of 300.** Full-budget detectors completed: **7** (BL00 plus three matched pairs). Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
+Current milestone: **Step 22 has complete full-budget comparisons for seeds 123, 3407 and 2030 (3 of 5 planned seeds). Seeds 0 and 42 have both reached epoch 200 of 300.** Full-budget detectors completed: **7** (BL00 plus three matched pairs). Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
 
 | Phase | Deliverable | Status | Evidence or exit condition |
 |---|---|---|---|
@@ -292,3 +292,7 @@ Verified both segment archives, the cumulative training plan, paired exposures, 
 ### Seeds 0 and 42 · First 100 epochs verified
 
 Both pairs completed 33,700 updates per student. Verification covered archive hashes, continuity of the epoch and update histories, shared exposure within each pair and the training plans. Best clean validation mAP50–95 was 42.49% supervised and 40.69% selective for seed 0, and 43.63% supervised and 46.11% selective for seed 42. The primary robustness evaluation for each seed is due at epoch 300. Saved-version URLs pending. [Seed 0 evidence](../08_analysis/FULL_BOX_S0_E100.json) and [seed 42 evidence](../08_analysis/FULL_BOX_S42_E100.json).
+
+### Seeds 0 and 42 · Epoch 200 verified
+
+Both pairs completed 67,400 updates per student. Verified the E100 → E150 → E200 training plans, member checksums, shared exposure and complete epoch and step histories. Seed 42’s exported notebook output ends during weighted-box epoch 187. Its E200 archive contains the PASS receipt and complete histories for both students. Best clean validation mAP50–95 was 42.49% supervised and 40.69% selective for seed 0, and 43.99% supervised and 46.11% selective for seed 42. Final corruption evaluation is due at epoch 300. Saved-version URLs pending. [Seed 0 evidence](../08_analysis/FULL_BOX_S0_E200.json) and [seed 42 evidence](../08_analysis/FULL_BOX_S42_E200.json).
