@@ -145,3 +145,5 @@ For the final parallel round import the [seed-0](06_notebooks/ECRM_Full_Box_S0_T
 All five full-budget pairs have completed validation. The [five-seed record](08_analysis/FULL_BOX_five_seed_summary.json) contains the paired outcomes, dispersion, selected epochs and condition-level mean differences. See the [tracker](00_management/TRACKER.md) for the next evaluation phase.
 
 For student-only profiling, upload the local `07_runs/P09/P09_inputs.zip` as a private Kaggle dataset. Attach it to [the P09 notebook](06_notebooks/ECRM_P09_Profile.ipynb), select T4, enable Internet, and Save Version → Save & Run All. The package contains all ten locked student checkpoints and sixteen validation images. Download `P09_results.zip`, the executed notebook and the version URL into `07_runs/P09/`.
+
+For the [locked P10 publisher test run](06_notebooks/ECRM_P10_Test.ipynb), attach the P09 input package and the original HBFMID dataset. Select T4, enable Internet and Save & Run All. Save the executed notebook, P10_results.zip and saved-version URL under `07_runs/P10/`.
