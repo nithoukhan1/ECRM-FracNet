@@ -1,0 +1,142 @@
+{
+  "stage": "P08",
+  "locked_date": "2026-12-11",
+  "dataset": "HBFMID publisher original test split, 64 images",
+  "dataset_reference": {
+    "train_valid_manifest_sha256": "373e5a6f7df005aec272228b016d37069a93ffb76028848ca15e8c1e081efcc0",
+    "publisher_yaml_sha256": "a5395b10d4015ff0dc2c8c393e738f83d26530a369af132edf31a24e28e44ce5",
+    "images": {
+      "train": 1347,
+      "valid": 128,
+      "test": 64
+    }
+  },
+  "selection": "Earliest maximum clean validation mAP50-95 over 300 epochs per seed and arm.",
+  "models": [
+    {
+      "seed": 123,
+      "arm": "control",
+      "selected_epoch": 72,
+      "archive": "07_runs/FULL_BOX/S123/E300/FULL_BOX_S123_E300_results.zip",
+      "archive_sha256": "07a2f10409f993763893576cdc0560d595da8881ba349c147e1d44cb8ed50ca1",
+      "member": "control/best.pt",
+      "checkpoint_sha256": "8a32f765b3428890b41599cd09801dcc466d6aa0146a4f808898e8c815a86fa6"
+    },
+    {
+      "seed": 123,
+      "arm": "weighted_box",
+      "selected_epoch": 178,
+      "archive": "07_runs/FULL_BOX/S123/E300/FULL_BOX_S123_E300_results.zip",
+      "archive_sha256": "07a2f10409f993763893576cdc0560d595da8881ba349c147e1d44cb8ed50ca1",
+      "member": "weighted_box/best.pt",
+      "checkpoint_sha256": "5367a402ffda4526b63dec238971556941e635d62c3e0dfa8d6fce9dcef1cd5c"
+    },
+    {
+      "seed": 3407,
+      "arm": "control",
+      "selected_epoch": 136,
+      "archive": "07_runs/FULL_BOX/S3407/E300/FULL_BOX_S3407_E300_results.zip",
+      "archive_sha256": "6f1b1b2a2c9c8229e0573ef029e038de58fc774db053c643a300d55d52779e43",
+      "member": "control/best.pt",
+      "checkpoint_sha256": "8a79f705031467ed8870f4fb5bb1715663df76d976e0635d88de92455695f0d3"
+    },
+    {
+      "seed": 3407,
+      "arm": "weighted_box",
+      "selected_epoch": 88,
+      "archive": "07_runs/FULL_BOX/S3407/E300/FULL_BOX_S3407_E300_results.zip",
+      "archive_sha256": "6f1b1b2a2c9c8229e0573ef029e038de58fc774db053c643a300d55d52779e43",
+      "member": "weighted_box/best.pt",
+      "checkpoint_sha256": "a0cfcb03e4b241ef070d66aeca6bd6c5ebe4aee3bd66d9905c61c06911448f5c"
+    },
+    {
+      "seed": 2030,
+      "arm": "control",
+      "selected_epoch": 112,
+      "archive": "07_runs/FULL_BOX/S2030/E300/FULL_BOX_S2030_E300_results.zip",
+      "archive_sha256": "099443fe25e96b6aa0b7df1c1aaecd19e07ae1706f2daa6b8e05798c372010d1",
+      "member": "control/best.pt",
+      "checkpoint_sha256": "0cd9bc052253a4f2286c92885598ad14de2925e18aaa97a57ac58f9f9fc741ee"
+    },
+    {
+      "seed": 2030,
+      "arm": "weighted_box",
+      "selected_epoch": 80,
+      "archive": "07_runs/FULL_BOX/S2030/E300/FULL_BOX_S2030_E300_results.zip",
+      "archive_sha256": "099443fe25e96b6aa0b7df1c1aaecd19e07ae1706f2daa6b8e05798c372010d1",
+      "member": "weighted_box/best.pt",
+      "checkpoint_sha256": "346d00e0b9d89337a39db905c540fd04b73334fcc154657147c01505f9f2a856"
+    },
+    {
+      "seed": 0,
+      "arm": "control",
+      "selected_epoch": 71,
+      "archive": "07_runs/FULL_BOX/S0/E300/FULL_BOX_S0_E300_results.zip",
+      "archive_sha256": "275a0688eb465b7d1b3f235167d2648592105fa855150477c67d438c4edb1936",
+      "member": "control/best.pt",
+      "checkpoint_sha256": "5c1efab05a6a3516f9708e45ad455333bffbdde049ebad3664dc6408056ba0d7"
+    },
+    {
+      "seed": 0,
+      "arm": "weighted_box",
+      "selected_epoch": 62,
+      "archive": "07_runs/FULL_BOX/S0/E300/FULL_BOX_S0_E300_results.zip",
+      "archive_sha256": "275a0688eb465b7d1b3f235167d2648592105fa855150477c67d438c4edb1936",
+      "member": "weighted_box/best.pt",
+      "checkpoint_sha256": "a7512cfc2cffacd9accbc5c1dce4691549500b3e102dcd2102d73d6579fddad5"
+    },
+    {
+      "seed": 42,
+      "arm": "control",
+      "selected_epoch": 141,
+      "archive": "07_runs/FULL_BOX/S42/E300/FULL_BOX_S42_E300_results.zip",
+      "archive_sha256": "b7c9dc02ca7c9ab92e2785caec330246edb5294a306149486ea1bd5e6b590176",
+      "member": "control/best.pt",
+      "checkpoint_sha256": "911563876243acb723bea99eaca86bb212027ee21f8d048e27f43ce247b66a41"
+    },
+    {
+      "seed": 42,
+      "arm": "weighted_box",
+      "selected_epoch": 99,
+      "archive": "07_runs/FULL_BOX/S42/E300/FULL_BOX_S42_E300_results.zip",
+      "archive_sha256": "b7c9dc02ca7c9ab92e2785caec330246edb5294a306149486ea1bd5e6b590176",
+      "member": "weighted_box/best.pt",
+      "checkpoint_sha256": "bafe5c3a3629778de644c58622bd468f8fb8dd4ea0a0c0f9c46ee46a654f71b3"
+    }
+  ],
+  "conditions": [
+    "clean",
+    "blur_0.8",
+    "blur_1.6",
+    "blur_3.2",
+    "noise_0.01",
+    "noise_0.03",
+    "noise_0.06",
+    "contrast_0.85",
+    "contrast_0.65",
+    "contrast_0.4",
+    "resample_0.75",
+    "resample_0.5",
+    "resample_0.25"
+  ],
+  "implementation": {
+    "commit": "af331bab4a7ce43155c673f30823392153dae17c",
+    "source": "04_src/check_robustness.py",
+    "split_adapter": "Stage only publisher test images and their matching labels as the evaluator input for every condition. Record the sorted source file hashes and class support before inference.",
+    "precision": "FP32",
+    "settings": {
+      "imgsz": 640,
+      "batch": 16,
+      "workers": 2,
+      "device": 0,
+      "conf": 0.001,
+      "iou": 0.5,
+      "max_det": 300,
+      "rect": false,
+      "agnostic_nms": false
+    }
+  },
+  "primary": "For each seed and arm, take the unweighted mean of native detector mAP50-95 over the 12 corruptions. Subtract supervised from selective within seed and average all five paired differences. Multiply by 100 to report percentage points.",
+  "secondary": "Report clean mAP50-95, each condition, per-class AP and nine-fracture macro AP excluding Healthy (ID 2). Report class support. If any fracture class has zero ground truth, report its AP and the full nine-class macro as undefined and label the supported-class mean separately.",
+  "reporting": "Report every seed and arm, sample SD of paired differences and count of positive differences. Practical target: primary gain at least 1.0 percentage point and mean clean difference at least -1.0 point. Retain all seeds and conditions. Require 64 evaluated images per model-condition, preserve predictions and report incomplete runs before aggregation."
+}

@@ -149,3 +149,7 @@ Run both students in six consecutive 50-epoch segments per seed so that each sav
 ## Step 22 five-seed validation decision
 
 Report a positive mean validation gain and a missed practical target. The primary mean was +0.898 points against the preset +1.0, and the clean difference was −0.017 points against the −1.0 tolerance. Retain both matched methods and every planned seed in subsequent reporting. Carry the original clean-validation-selected checkpoints forward to the evaluation protocol. The next work is student-only profiling and a documented model list, metrics and aggregation rules before held-out inference. [Five-seed record](../08_analysis/FULL_BOX_five_seed_summary.json).
+
+## P08 · Held-out evaluation protocol locked
+
+Retain both arms of all five seeds and their earliest clean-validation maxima. Verified the ten selected checkpoint hashes against the five E300 archives and the recorded epoch histories. Use the same 12 validation corruptions and paired aggregation on the 64 publisher test images. Freeze the condition list, inference settings, class-support handling and practical target before test inference. The next execution phase is student-only efficiency profiling. [Frozen model list and evaluation rules](../03_environment/held_out_protocol.json).

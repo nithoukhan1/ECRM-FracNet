@@ -1,6 +1,6 @@
 # ECRM-FracNet progress
 
-Current milestone: **Step 22 complete. All five matched pairs finished 300 epochs. Mean corrupted validation improved by 0.90 points, below the +1.0-point practical target.** Full-budget detectors completed: **11** (BL00 plus five matched pairs). Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
+Current milestone: **P08 model selection and held-out protocol locked. Step 22 complete. All five matched pairs finished 300 epochs. Mean corrupted validation improved by 0.90 points, below the +1.0-point practical target.** Full-budget detectors completed: **11** (BL00 plus five matched pairs). Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
 
 | Phase | Deliverable | Status | Evidence or exit condition |
 |---|---|---|---|
@@ -12,14 +12,14 @@ Current milestone: **Step 22 complete. All five matched pairs finished 300 epoch
 | P05 | Compositional head | Seed-0 comparison verified; factorization-only head parked | Four-label macro AP fell 9.58 points and overall clean AP fell 5.70. Auxiliary supervision remains untested. |
 | P06 | Paired views and flat teacher transfer | Augmentation controls piloted | C05/C06 verified at seeds 0 and 42. Clean repeat verified at both seeds. Teacher alignment verified on the T4. Isolated student update verified on Kaggle. Joint update check verified. The four-arm seed-0 comparison favored the supervised control. |
 | P07 | Hierarchical reliability weighting | Localization component passed the seed-0 training screen | Selective weighting passed the seed-42 screen against both controls. Five-seed mean gain was +0.90 points, below the +1.0-point target. Family/variant-weighted training is outside the current localization comparison. |
-| P08 | Model selection | Pending | Frozen validation decision and rationale |
+| P08 | Model selection | Verified | [Ten checkpoint hashes and held-out protocol](../03_environment/held_out_protocol.json) |
 | P09 | Repeated seeds and efficiency | All five pairs verified, profiling pending | Paired runs and student-only profiling |
 | P10 | Frozen publisher test evaluation | Pending | Model list and protocol locked before test inference |
 | P11 | Manuscript and reproducibility archive | Pending | Tables traceable to saved runs; target journal eligibility checked |
 
 ## How to read project progress
 
-All twenty-two numbered Kaggle workflow steps through full-budget validation are complete. Step 15 has a partial control notebook export and a complete result ZIP. D01 was a separate local analysis of saved predictions. The 12 research milestones above cover the full study. Three are verified (P01–P03), six are drafted or partly complete (P00, P04–P07, P09), and three are pending (P08, P10, P11). There are eleven full-budget detectors and seventeen 30-epoch pilot detectors. The FP32 and AMP engineering fixtures are separate.
+All twenty-two numbered Kaggle workflow steps through full-budget validation are complete. Step 15 has a partial control notebook export and a complete result ZIP. D01 was a separate local analysis of saved predictions. The 12 research milestones above cover the full study. Four are verified (P01–P03, P08), six are drafted or partly complete (P00, P04–P07, P09), and two are pending (P10, P11). There are eleven full-budget detectors and seventeen 30-epoch pilot detectors. The FP32 and AMP engineering fixtures are separate.
 
 An epoch visits all 1,347 original training images once. The pilot budget was fixed at 30 epochs to screen augmentation choices at equal cost before longer comparisons. Each pilot uses 40,410 primary image presentations and 10,110 optimizer updates. The checkpoint with highest clean validation mAP50–95 is selected, with the earliest epoch breaking ties. The budget does not establish convergence. The 300-epoch BL00 baseline uses a different optimizer schedule and batch configuration.
 
