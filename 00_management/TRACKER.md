@@ -1,6 +1,6 @@
 # ECRM-FracNet progress
 
-Current milestone: **Step 22 has complete full-budget comparisons for seeds 123, 3407 and 2030 (3 of 5 planned seeds). Seeds 0 and 42 have both reached epoch 200 of 300.** Full-budget detectors completed: **7** (BL00 plus three matched pairs). Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
+Current milestone: **Step 22 complete. All five matched pairs finished 300 epochs. Mean corrupted validation improved by 0.90 points, below the +1.0-point practical target.** Full-budget detectors completed: **11** (BL00 plus five matched pairs). Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
 
 | Phase | Deliverable | Status | Evidence or exit condition |
 |---|---|---|---|
@@ -11,15 +11,15 @@ Current milestone: **Step 22 has complete full-budget comparisons for seeds 123,
 | P04 | Error diagnostics and novelty review | D01–D03 complete; N00 partial | [D03 paired results](../08_analysis/BL00_D03.json). Spatial sensitivity supports a matched augmentation pilot. Clean variant-confusion criterion unmet. Full HECC novelty audit pending. |
 | P05 | Compositional head | Seed-0 comparison verified; factorization-only head parked | Four-label macro AP fell 9.58 points and overall clean AP fell 5.70. Auxiliary supervision remains untested. |
 | P06 | Paired views and flat teacher transfer | Augmentation controls piloted | C05/C06 verified at seeds 0 and 42. Clean repeat verified at both seeds. Teacher alignment verified on the T4. Isolated student update verified on Kaggle. Joint update check verified. The four-arm seed-0 comparison favored the supervised control. |
-| P07 | Hierarchical reliability weighting | Localization component passed the seed-0 training screen | Selective weighting passed the seed-42 screen against both controls. Full-budget practical gain remains open. Family/variant-weighted training is outside the current localization comparison. |
+| P07 | Hierarchical reliability weighting | Localization component passed the seed-0 training screen | Selective weighting passed the seed-42 screen against both controls. Five-seed mean gain was +0.90 points, below the +1.0-point target. Family/variant-weighted training is outside the current localization comparison. |
 | P08 | Model selection | Pending | Frozen validation decision and rationale |
-| P09 | Repeated seeds and efficiency | Three of five pairs verified, profiling pending | Paired runs and student-only profiling |
+| P09 | Repeated seeds and efficiency | All five pairs verified, profiling pending | Paired runs and student-only profiling |
 | P10 | Frozen publisher test evaluation | Pending | Model list and protocol locked before test inference |
 | P11 | Manuscript and reproducibility archive | Pending | Tables traceable to saved runs; target journal eligibility checked |
 
 ## How to read project progress
 
-The first twenty-one numbered Kaggle workflow steps are complete. Step 15 has a partial control notebook export and a complete result ZIP. D01 was a separate local analysis of saved predictions. The 12 research milestones above cover the full study. Three are verified (P01–P03), six are drafted or partly complete (P00, P04–P07, P09), and three are pending (P08, P10, P11). There are seven full-budget detectors and seventeen 30-epoch pilot detectors. The FP32 and AMP engineering fixtures are separate.
+All twenty-two numbered Kaggle workflow steps through full-budget validation are complete. Step 15 has a partial control notebook export and a complete result ZIP. D01 was a separate local analysis of saved predictions. The 12 research milestones above cover the full study. Three are verified (P01–P03), six are drafted or partly complete (P00, P04–P07, P09), and three are pending (P08, P10, P11). There are eleven full-budget detectors and seventeen 30-epoch pilot detectors. The FP32 and AMP engineering fixtures are separate.
 
 An epoch visits all 1,347 original training images once. The pilot budget was fixed at 30 epochs to screen augmentation choices at equal cost before longer comparisons. Each pilot uses 40,410 primary image presentations and 10,110 optimizer updates. The checkpoint with highest clean validation mAP50–95 is selected, with the earliest epoch breaking ties. The budget does not establish convergence. The 300-epoch BL00 baseline uses a different optimizer schedule and batch configuration.
 
@@ -296,3 +296,7 @@ Both pairs completed 33,700 updates per student. Verification covered archive ha
 ### Seeds 0 and 42 · Epoch 200 verified
 
 Both pairs completed 67,400 updates per student. Verified the E100 → E150 → E200 training plans, member checksums, shared exposure and complete epoch and step histories. Seed 42’s exported notebook output ends during weighted-box epoch 187. Its E200 archive contains the PASS receipt and complete histories for both students. Best clean validation mAP50–95 was 42.49% supervised and 40.69% selective for seed 0, and 43.99% supervised and 46.11% selective for seed 42. Final corruption evaluation is due at epoch 300. Saved-version URLs pending. [Seed 0 evidence](../08_analysis/FULL_BOX_S0_E200.json) and [seed 42 evidence](../08_analysis/FULL_BOX_S42_E200.json).
+
+### Step 22 · Five-seed validation complete
+
+Both final runs passed the archive, training history, exposure and condition-summary checks. Each student completed 101,100 updates. The mean paired difference across 12 corruptions was +0.898 points (sample SD 1.144), positive for four of five seeds. Seed 0 reversed direction (−0.78), while seed 42 gave the largest gain (+2.30). Overall clean AP changed by −0.017 points, within tolerance. The nine-fracture corrupted macro AP difference was +1.19 points. Keep the full five-seed result for reporting. Next, document the checkpoint and evaluation protocol for both arms, profile student inference, and complete the locked publisher-test evaluation. Final saved-version URLs for seeds 0 and 42 remain pending. [Five-seed summary](../08_analysis/FULL_BOX_five_seed_summary.json).

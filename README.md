@@ -141,3 +141,5 @@ Run [seed 42, epochs 1–100](06_notebooks/ECRM_Full_Box_S42_To_100.ipynb) in a 
 Continue [seed 0](06_notebooks/ECRM_Full_Box_S0_To_200.ipynb) and [seed 42](06_notebooks/ECRM_Full_Box_S42_To_200.ipynb) in separate notebooks for epochs 101–200. Attach HBFMID, BL00 and the matching saved E100 notebook output to each. Save the E150 and E200 ZIPs, executed notebook and saved-version URL in each seed’s E200 folder.
 
 For the final parallel round import the [seed-0](06_notebooks/ECRM_Full_Box_S0_To_300.ipynb) and [seed-42](06_notebooks/ECRM_Full_Box_S42_To_300.ipynb) continuation notebooks into separate Kaggle sessions. Attach each matching E200 output alongside HBFMID and BL00. Save the E250 and E300 ZIPs, executed notebook and version URL in each seed’s E300 folder.
+
+All five full-budget pairs have completed validation. The [five-seed record](08_analysis/FULL_BOX_five_seed_summary.json) contains the paired outcomes, dispersion, selected epochs and condition-level mean differences. See the [tracker](00_management/TRACKER.md) for the next evaluation phase.
