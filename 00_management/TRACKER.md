@@ -1,6 +1,6 @@
 # ECRM-FracNet progress
 
-Current milestone: **P09 student profiling verified. P10 publisher test evaluation is next. Step 22 complete. All five matched pairs finished 300 epochs. Mean corrupted validation improved by 0.90 points, below the +1.0-point practical target.** Full-budget detectors completed: **11** (BL00 plus five matched pairs). Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
+Current milestone: **P10 publisher test evaluation verified. P11 comparison and manuscript work is next. Step 22 complete. All five matched pairs finished 300 epochs. Mean corrupted validation improved by 0.90 points, below the +1.0-point practical target.** Full-budget detectors completed: **11** (BL00 plus five matched pairs). Completed 30-epoch pilot detectors: **17** (six augmentation, nine teacher-transfer and two head-comparison models). The nearest-method review remains open.
 
 | Phase | Deliverable | Status | Evidence or exit condition |
 |---|---|---|---|
@@ -14,12 +14,12 @@ Current milestone: **P09 student profiling verified. P10 publisher test evaluati
 | P07 | Hierarchical reliability weighting | Localization component passed the seed-0 training screen | Selective weighting passed the seed-42 screen against both controls. Five-seed mean gain was +0.90 points, below the +1.0-point target. Family/variant-weighted training is outside the current localization comparison. |
 | P08 | Model selection | Verified | [Ten checkpoint hashes and held-out protocol](../03_environment/held_out_protocol.json) |
 | P09 | Repeated seeds and efficiency | Five pairs and T4 profiling verified | Paired runs and student-only profiling |
-| P10 | Frozen publisher test evaluation | Pending | Model list and protocol locked before test inference |
+| P10 | Frozen publisher test evaluation | Verified | Model list and protocol locked before test inference |
 | P11 | Manuscript and reproducibility archive | Pending | Tables traceable to saved runs; target journal eligibility checked |
 
 ## How to read project progress
 
-All twenty-two numbered Kaggle workflow steps through full-budget validation are complete. Step 15 has a partial control notebook export and a complete result ZIP. D01 was a separate local analysis of saved predictions. The 12 research milestones above cover the full study. Five are verified (P01–P03, P08–P09), five are drafted or partly complete (P00, P04–P07), and two are pending (P10, P11). There are eleven full-budget detectors and seventeen 30-epoch pilot detectors. The FP32 and AMP engineering fixtures are separate.
+All twenty-two numbered Kaggle workflow steps through full-budget validation are complete. Step 15 has a partial control notebook export and a complete result ZIP. D01 was a separate local analysis of saved predictions. The 12 research milestones above cover the full study. Six are verified (P01–P03, P08–P10), five are drafted or partly complete (P00, P04–P07), and one remains for manuscript and archiving (P11). There are eleven full-budget detectors and seventeen 30-epoch pilot detectors. The FP32 and AMP engineering fixtures are separate.
 
 An epoch visits all 1,347 original training images once. The pilot budget was fixed at 30 epochs to screen augmentation choices at equal cost before longer comparisons. Each pilot uses 40,410 primary image presentations and 10,110 optimizer updates. The checkpoint with highest clean validation mAP50–95 is selected, with the earliest epoch breaking ties. The budget does not establish convergence. The 300-epoch BL00 baseline uses a different optimizer schedule and batch configuration.
 
@@ -308,3 +308,7 @@ Prepared one input package with the ten P08-locked students and sixteen validati
 ### P09 · T4 profiling verified
 
 Verified the 10 selected checkpoints against the lock, the 16 fixture fingerprints and all 36,000 timing samples across 60 model/precision/repeat combinations and two scopes. Mean paired FP32 forward overhead was −0.114%, inside the 5% margin. All students had 2,591,790 parameters and an estimated 6.509 GFLOPs. All ten FP32 exports passed parity on the fixture. Saved-version URL pending. [Timing summary](../08_analysis/P09.json).
+
+### P10 · Locked publisher test complete
+
+Verified the executed notebook, archive hash, member checksums, 128 image/label file hashes, class support, checkpoint identities and all 130 condition summaries. Corrupted mAP50–95 increased from 34.58% to 36.69% (+2.11 points, paired SD 3.53). Clean increased from 39.74% to 40.36% (+0.62). Four of five seeds improved on the primary endpoint. Seven fracture classes had ground truth. Keep the missing Linear and Segmental AP values undefined. Validation and test outcomes must both appear in the paper. Exact saved-version URL pending. [Verified P10 results](../08_analysis/P10.json).
