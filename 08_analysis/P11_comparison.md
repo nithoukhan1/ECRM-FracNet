@@ -29,3 +29,25 @@ Each row pools three severities equally within seed, then averages across the fi
 | Resample | 37.84 | 39.90 | +2.06 |
 
 [Held-out scores](P10.json) · [Validation scores](FULL_BOX_five_seed_summary.json) · [BL00 and D02 evidence](../00_management/TRACKER.md)
+
+## Held-out corrupted AP by fracture class
+
+Box counts refer to original annotations on 64 images. AP averages the 12 conditions and five seeds. A missing ground-truth class has undefined AP.
+
+| Fracture | Boxes | Supervised (%) | Selective (%) | Difference (points) |
+|---|---:|---:|---:|---:|
+| Comminuted | 9 | 10.73 | 12.12 | +1.39 |
+| Greenstick | 1 | 50.15 | 55.69 | +5.54 |
+| Linear | 0 | undefined | undefined | undefined |
+| Oblique Displaced | 17 | 33.62 | 34.81 | +1.19 |
+| Oblique | 2 | 16.97 | 17.18 | +0.21 |
+| Segmental | 0 | undefined | undefined | undefined |
+| Spiral | 3 | 40.28 | 41.38 | +1.11 |
+| Transverse Displaced | 23 | 25.03 | 25.69 | +0.66 |
+| Transverse | 8 | 31.95 | 30.13 | -1.82 |
+
+## Method novelty and remaining evidence
+
+Localization distillation and selecting reliable teacher targets have published precedents. Our candidate contribution is the continuous product of clean teacher-to-annotation IoU and clean-to-altered teacher IoU at matched fracture locations under label-supervised YOLO11n training. Exact priority for this combination remains open. Compare the teacher signal and weighting equation directly with [Localization Distillation](https://arxiv.org/abs/2102.12252), [Soft Teacher box jittering](https://openaccess.thecvf.com/content/ICCV2021/papers/Xu_End-to-End_Semi-Supervised_Object_Detection_With_Soft_Teacher_ICCV_2021_paper.pdf) and [quality-guided supervised detector distillation](https://www.mdpi.com/2079-9292/15/23/5519).
+
+The five-seed full-budget comparison establishes the effect of adding selective transfer to matched supervision. The constant-weight comparison covers two 30-epoch pilots. For stronger attribution, predeclare a validation-only full-budget constant-weight arm using the existing paired seeds and frozen settings. Treat it as a follow-up conceived after the publisher test. A separate external evaluation would address generalization.
