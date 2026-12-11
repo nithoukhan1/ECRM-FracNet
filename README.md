@@ -143,3 +143,5 @@ Continue [seed 0](06_notebooks/ECRM_Full_Box_S0_To_200.ipynb) and [seed 42](06_n
 For the final parallel round import the [seed-0](06_notebooks/ECRM_Full_Box_S0_To_300.ipynb) and [seed-42](06_notebooks/ECRM_Full_Box_S42_To_300.ipynb) continuation notebooks into separate Kaggle sessions. Attach each matching E200 output alongside HBFMID and BL00. Save the E250 and E300 ZIPs, executed notebook and version URL in each seed’s E300 folder.
 
 All five full-budget pairs have completed validation. The [five-seed record](08_analysis/FULL_BOX_five_seed_summary.json) contains the paired outcomes, dispersion, selected epochs and condition-level mean differences. See the [tracker](00_management/TRACKER.md) for the next evaluation phase.
+
+For student-only profiling, upload the local `07_runs/P09/P09_inputs.zip` as a private Kaggle dataset. Attach it to [the P09 notebook](06_notebooks/ECRM_P09_Profile.ipynb), select T4, enable Internet, and Save Version → Save & Run All. The package contains all ten locked student checkpoints and sixteen validation images. Download `P09_results.zip`, the executed notebook and the version URL into `07_runs/P09/`.

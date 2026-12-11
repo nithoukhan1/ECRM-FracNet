@@ -300,3 +300,7 @@ Both pairs completed 67,400 updates per student. Verified the E100 → E150 → 
 ### Step 22 · Five-seed validation complete
 
 Both final runs passed the archive, training history, exposure and condition-summary checks. Each student completed 101,100 updates. The mean paired difference across 12 corruptions was +0.898 points (sample SD 1.144), positive for four of five seeds. Seed 0 reversed direction (−0.78), while seed 42 gave the largest gain (+2.30). Overall clean AP changed by −0.017 points, within tolerance. The nine-fracture corrupted macro AP difference was +1.19 points. Keep the full five-seed result for reporting. Next, document the checkpoint and evaluation protocol for both arms, profile student inference, and complete the locked publisher-test evaluation. Final saved-version URLs for seeds 0 and 42 remain pending. [Five-seed summary](../08_analysis/FULL_BOX_five_seed_summary.json).
+
+### P09 · Student profiling ready for Kaggle
+
+Prepared one input package with the ten P08-locked students and sixteen validation images in filename order. The T4 notebook measures FP32 and FP16 batch-one latency, model size, parameter count, estimated compute and peak GPU memory, and checks FP32 TorchScript parity. The primary latency comparison uses the arithmetic mean across seeds of the selective-to-supervised FP32 forward mean latency ratio minus one, expressed as a percentage, against the 5% overhead margin. T4 execution and verification pending. [Profiling notebook](../06_notebooks/ECRM_P09_Profile.ipynb).
