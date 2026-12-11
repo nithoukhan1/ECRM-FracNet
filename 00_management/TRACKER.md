@@ -15,7 +15,7 @@ Current milestone: **P10 publisher test evaluation verified. P11 comparison and 
 | P08 | Model selection | Verified | [Ten checkpoint hashes and held-out protocol](../03_environment/held_out_protocol.json) |
 | P09 | Repeated seeds and efficiency | Five pairs and T4 profiling verified | Paired runs and student-only profiling |
 | P10 | Frozen publisher test evaluation | Verified | Model list and protocol locked before test inference |
-| P11 | Manuscript and reproducibility archive | Pending | Tables traceable to saved runs; target journal eligibility checked |
+| P11 | Manuscript and reproducibility archive | In progress | Tables traceable to saved runs; target journal eligibility checked |
 
 ## How to read project progress
 
@@ -312,3 +312,5 @@ Verified the 10 selected checkpoints against the lock, the 16 fixture fingerprin
 ### P10 · Locked publisher test complete
 
 Verified the executed notebook, archive hash, member checksums, 128 image/label file hashes, class support, checkpoint identities and all 130 condition summaries. Corrupted mAP50–95 increased from 34.58% to 36.69% (+2.11 points, paired SD 3.53). Clean increased from 39.74% to 40.36% (+0.62). Four of five seeds improved on the primary endpoint. Seven fracture classes had ground truth. Keep the missing Linear and Segmental AP values undefined. Validation and test outcomes must both appear in the paper. Exact saved-version URL pending. [Verified P10 results](../08_analysis/P10.json).
+
+P11 comparison work has started. The [comparison table](../08_analysis/P11_comparison.md) includes matched results, published benchmarks and held-out degradation-family means. Next, review class support and representative failures before drafting the Results and Discussion.
