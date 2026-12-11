@@ -314,3 +314,5 @@ Verified the 10 selected checkpoints against the lock, the 16 fixture fingerprin
 Verified the executed notebook, archive hash, member checksums, 128 image/label file hashes, class support, checkpoint identities and all 130 condition summaries. Corrupted mAP50–95 increased from 34.58% to 36.69% (+2.11 points, paired SD 3.53). Clean increased from 39.74% to 40.36% (+0.62). Four of five seeds improved on the primary endpoint. Seven fracture classes had ground truth. Keep the missing Linear and Segmental AP values undefined. Validation and test outcomes must both appear in the paper. Exact saved-version URL pending. [Verified P10 results](../08_analysis/P10.json).
 
 P11 comparison work has started. The [comparison table](../08_analysis/P11_comparison.md) includes matched results, published benchmarks and held-out degradation-family means. Next, review class support and representative failures before drafting the Results and Discussion.
+
+The post-P10 constant-weight validation follow-up is predeclared for five matched seeds. First saved run: seed 123 through epoch 100. [Kaggle notebook](../06_notebooks/ECRM_Full_Constant.ipynb). Training results pending.
