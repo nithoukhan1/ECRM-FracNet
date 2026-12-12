@@ -50,4 +50,16 @@ Box counts refer to original annotations on 64 images. AP averages the 12 condit
 
 Localization distillation and selecting reliable teacher targets have published precedents. Our candidate contribution is the continuous product of clean teacher-to-annotation IoU and clean-to-altered teacher IoU at matched fracture locations under label-supervised YOLO11n training. Exact priority for this combination remains open. Compare the teacher signal and weighting equation directly with [Localization Distillation](https://arxiv.org/abs/2102.12252), [Soft Teacher box jittering](https://openaccess.thecvf.com/content/ICCV2021/papers/Xu_End-to-End_Semi-Supervised_Object_Detection_With_Soft_Teacher_ICCV_2021_paper.pdf) and [quality-guided supervised detector distillation](https://www.mdpi.com/2079-9292/15/23/5519).
 
-The five-seed full-budget comparison establishes the effect of adding selective transfer to matched supervision. The constant-weight comparison covers two 30-epoch pilots. For stronger attribution, predeclare a validation-only full-budget constant-weight arm using the existing paired seeds and frozen settings. Treat it as a follow-up conceived after the publisher test. A separate external evaluation would address generalization.
+## Completed full-budget constant-weight follow-up
+
+The post-P10 validation comparison used the five original seeds and the frozen pilot multiplier. Every constant-weight student completed 101,100 updates. All 18 new archives passed checksums, schedule, plan, exposure and history checks. The seed-3407 notebook carries S0 in its filename, but its settings, log and receipts identify seed 3407.
+
+| Seed | Constant corrupted AP (%) | Selective corrupted AP (%) | Selective minus constant (points) | Clean difference (points) |
+|---|---:|---:|---:|---:|
+| 123 | 41.62 | 41.71 | +0.09 | -1.11 |
+| 3407 | 40.23 | 38.50 | -1.74 | -1.73 |
+| 2030 | 39.10 | 37.25 | -1.85 | -1.90 |
+| 0 | 37.04 | 37.13 | +0.09 | -1.25 |
+| 42 | 38.42 | 40.36 | +1.95 | +1.86 |
+
+Constant weighting averaged 39.28% corrupted validation mAP50–95, selective weighting 38.99%, and supervised training 38.09%. The primary selective-minus-constant difference was −0.29 points (sample SD 1.57), with three positive seeds. The clean difference was −0.82 points. The 300-epoch results do not establish an incremental benefit from the selective rule over the calibrated constant. The previously locked publisher-test contrast covers selective versus supervised only. [Follow-up record](FULL_CONSTANT_five_seed_summary.json).

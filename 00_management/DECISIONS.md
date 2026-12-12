@@ -167,3 +167,7 @@ For P11, compare the base [HBFMID YOLOv8 study](https://doi.org/10.1007/s10489-0
 ## P11 follow-up · Full-budget constant-weight validation control
 
 Declared after P10 and before follow-up training. Add one constant-box student per original seed (123, 3407, 2030, 0, 42), retaining the frozen seed-0 pilot multiplier 0.8216501105412403, the same ramp, training recipe, teacher, initialization, exposure and 300-epoch checkpoint rule. Reuse the archived selective and supervised runs. Primary outcome is selective minus constant mean mAP50–95 across the original twelve validation corruptions. Report every signed seed difference, mean, sample SD, clean difference and count positive. A positive mean favors selective weighting. Report magnitude and variability. The multiplier matches the original pilot calibration and can yield different total loss strength later in training. Keep publisher test results frozen.
+
+### Full-budget validation follow-up complete
+
+All five constant-weight students reached epoch 300. Selective minus constant averaged −0.29 points on corrupted validation and −0.82 on clean. Report both the positive selective-versus-supervised held-out result and the absence of an average advantage over fixed weighting on validation. P11 manuscript synthesis is next. Final Kaggle version URLs pending. [Paired results](../08_analysis/FULL_CONSTANT_five_seed_summary.json).
