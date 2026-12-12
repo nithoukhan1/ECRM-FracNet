@@ -326,3 +326,5 @@ Verified the constant-weight follow-up through epoch 200 for seed 123 and epoch 
 ### Full-budget validation follow-up complete
 
 All five constant-weight students reached epoch 300. Selective minus constant averaged −0.29 points on corrupted validation and −0.82 on clean. Report both the positive selective-versus-supervised held-out result and the absence of an average advantage over fixed weighting on validation. P11 manuscript synthesis is next. Final Kaggle version URLs pending. [Paired results](../08_analysis/FULL_CONSTANT_five_seed_summary.json).
+
+P11 Results and Discussion drafted with a paired-seed figure. [Working draft](../08_analysis/P11_results_discussion.md). External dataset evaluation remains a separate possible extension.
