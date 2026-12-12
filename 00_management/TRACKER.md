@@ -316,3 +316,5 @@ Verified the executed notebook, archive hash, member checksums, 128 image/label 
 P11 comparison work has started. The [comparison table](../08_analysis/P11_comparison.md) includes matched results, published benchmarks and held-out degradation-family means. Next, review class support and representative failures before drafting the Results and Discussion.
 
 The post-P10 constant-weight validation follow-up is predeclared for five matched seeds. First saved run: seed 123 through epoch 100. [Kaggle notebook](../06_notebooks/ECRM_Full_Constant.ipynb). Training results pending.
+
+Seed 123 constant-weight validation follow-up reached 100/300 epochs and 33,700 updates in 3 h 45 min. Both segment checksums, paired plan and exposure, history and applied weights were verified. Next saved version targets epoch 300 with recovery every 50 epochs. Saved-version URL pending. [Record](../08_analysis/FULL_CONSTANT_S123_E100.json) · [Continuation](../06_notebooks/ECRM_Full_Constant_S123_To_300.ipynb).
