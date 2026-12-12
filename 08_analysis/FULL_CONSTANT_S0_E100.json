@@ -1,0 +1,67 @@
+{
+  "segments": [
+    {
+      "receipt": {
+        "stage": "FULL_CONSTANT",
+        "seed": 0,
+        "budget": 300,
+        "teacher_checkpoint_sha256": "2c9424fc014dd9224444302e9f7eb2456e7b428e0387485af28277ad7281fd2d",
+        "source_commit": "a665e896fa732502a7a5b293461415d0a268fd4b",
+        "fixed_weight": 0.8216501105412403,
+        "status": "PASS",
+        "start_epoch": 1,
+        "completed_epochs": 50,
+        "prior_plan_sha256": null,
+        "plan_sha256": "45fcbc7eef896d037e778586fe1c64c09c67c427056cbdba51139c17dd195af0",
+        "initial_sha256": "5925406be1ae26b4b3cd3d4b70b3936253628cbd64792d854ed2c56938583615",
+        "teacher_state_sha256": "6a174f4ffe0c1193b5b99030b523cabca22e993985a679aa927939ea76efc2f3",
+        "full_comparison_complete": false
+      },
+      "summary": {
+        "initial_sha256": "5925406be1ae26b4b3cd3d4b70b3936253628cbd64792d854ed2c56938583615",
+        "final_sha256": "3fbbcea68e85bd20c6c3ff1ecb98495e624c2b386bc4e46c68dee33a40b38531",
+        "steps": 16850,
+        "exposure_sha256": "eb42a89af65aa3c2071de88a105f637c491c67a2396544670904f352c2a44561",
+        "best_epoch": 50,
+        "best_clean_map50_95": 0.38437429854257393
+      },
+      "archive_sha256": "7a2eddc956b01db2b851e37c88502f2cb4404c7987168721c59a7ca6813757b1",
+      "verified_members": 11,
+      "hash_in_log": true,
+      "last_clean_map50_95": 0.38437429854257393
+    },
+    {
+      "receipt": {
+        "stage": "FULL_CONSTANT",
+        "seed": 0,
+        "budget": 300,
+        "teacher_checkpoint_sha256": "2c9424fc014dd9224444302e9f7eb2456e7b428e0387485af28277ad7281fd2d",
+        "source_commit": "a665e896fa732502a7a5b293461415d0a268fd4b",
+        "fixed_weight": 0.8216501105412403,
+        "status": "PASS",
+        "start_epoch": 51,
+        "completed_epochs": 100,
+        "prior_plan_sha256": "45fcbc7eef896d037e778586fe1c64c09c67c427056cbdba51139c17dd195af0",
+        "plan_sha256": "87266e7b5f7c9c0a6a2670d52b7521fe56f231e3e099d0615ca957ea8465b731",
+        "initial_sha256": "5925406be1ae26b4b3cd3d4b70b3936253628cbd64792d854ed2c56938583615",
+        "teacher_state_sha256": "6a174f4ffe0c1193b5b99030b523cabca22e993985a679aa927939ea76efc2f3",
+        "full_comparison_complete": false
+      },
+      "summary": {
+        "initial_sha256": "5925406be1ae26b4b3cd3d4b70b3936253628cbd64792d854ed2c56938583615",
+        "final_sha256": "2428f8c70ab0b9992abbbb737913c1e15978f9f51d81b785af50c8ec3375a74d",
+        "steps": 33700,
+        "exposure_sha256": "f10c24fc2c42407f77287dbec1d9e59ca27ff82796daba7ec6863b77e4b06710",
+        "best_epoch": 72,
+        "best_clean_map50_95": 0.4011222311998559
+      },
+      "archive_sha256": "6d1ebe900bdeee810e7ebd943983f111b05306799d9eb55fef51f529c44162c9",
+      "verified_members": 11,
+      "hash_in_log": true,
+      "last_clean_map50_95": 0.37384831123127776
+    }
+  ],
+  "notebook_sha256": "c4fb8d7b175881e93cd4067e47dc18d4b57ddb8b01e31d469ef4802af4ecfbbb",
+  "duration_seconds": 13474.868181,
+  "saved_version_url": null
+}
