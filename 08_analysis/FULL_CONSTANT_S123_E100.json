@@ -27,7 +27,8 @@
         "best_epoch": 45,
         "best_clean_map50_95": 0.4291966186254196
       },
-      "last_clean_map50_95": 0.4199450696287164
+      "last_clean_map50_95": 0.4199450696287164,
+      "hash_in_log": true
     },
     {
       "receipt": {
@@ -56,7 +57,8 @@
         "best_epoch": 76,
         "best_clean_map50_95": 0.44534226830862955
       },
-      "last_clean_map50_95": 0.4436044241737356
+      "last_clean_map50_95": 0.4436044241737356,
+      "hash_in_log": true
     }
   ],
   "notebook_sha256": "834fcab51d868d80c3e362003d6ea4956cca9f59b429f9f60c92a6dcaa2641f4",
